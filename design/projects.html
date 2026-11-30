@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All projects · Abhishek Jaiswar</title>
+  <meta name="description" content="Every project in one place: client work, my own products, and tools I made for other developers.">
+  <meta name="theme-color" content="#EFEBE3">
+  <!-- social preview: in the real build, og:image must be an absolute URL on the live domain -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="All projects · Abhishek Jaiswar">
+  <meta property="og:description" content="Every project in one place: client work, my own products, and tools I made for other developers.">
+  <meta property="og:image" content="img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('js'); }, 2500);
+      try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced-motion'); } catch (e) {}
+      try { if (localStorage.getItem('fn-theme') === 'dark') d.setAttribute('data-theme', 'dark'); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script defer src="js/core.js"></script>
+  <script defer src="js/game.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Section: Nav → components/Nav.tsx -->
+  <header class="nav" data-nav>
+    <div class="container nav-inner">
+      <a class="wordmark" href="index.html" aria-label="abhishek jaiswar, home">abhishek jaiswar<span aria-hidden="true">✦</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="projects.html" aria-current="page">projects</a>
+        <a href="notes/index.html">notes</a>        <a href="links.html">links</a>
+      </nav>
+      <div class="nav-tools">
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button class="icon-btn nav-cmdk" type="button" data-cmdk-open>⌘K<span class="visually-hidden"> open command menu</span></button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn--primary nav-cta" href="index.html#contact">Let's build yours</a>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Section: PageHead → components/PageHead.tsx -->
+    <section class="page-head">
+      <div class="container">
+        <h1 data-reveal-lines><span class="line"><span>Every page I've <span class="hl">filled in</span></span></span></h1>
+        <p class="lede" data-reveal data-delay="200">Client work, the products I run myself, and the small things I made for other developers.</p>
+      </div>
+    </section>
+
+    <!-- Section: Repos → components/RepoList.tsx (data: GitHub REST /users/{user}/repos) -->
+    <section class="section section--tight" aria-label="All projects">
+      <div class="container">
+        <div class="repo-bar" data-fn-repos>
+          <div class="repo-filter" role="group" aria-label="Show" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">all</button>
+            <button type="button" data-filter="client" aria-pressed="false">client work</button>
+            <button type="button" data-filter="product" aria-pressed="false">products</button>
+            <button type="button" data-filter="tool" aria-pressed="false">tools</button>
+          </div>
+          <p class="repo-count mono" aria-live="polite">11 projects</p>
+        </div>
+        <ul class="repo-grid" data-placeholder>
+          <li class="repo paper-card" data-kind="client">
+            <div class="repo-top"><h3>opsdesk</h3></div>
+            <p class="repo-desc">One operations dashboard for bookings, invoices and supplier payments.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>next.js</li><li>postgres</li><li>erp</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#3178C6" aria-hidden="true"></span>TypeScript</span><span>private repo</span><span>updated Oct 2026</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://opsdesk.example.com" target="_blank" rel="noopener">live ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="repo paper-card" data-kind="product">
+            <div class="repo-top"><h3>placeholder-kit</h3></div>
+            <p class="repo-desc">A UI kit for invoices and dashboards in Indian SaaS.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>react</li><li>design-system</li><li>tailwind</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#3178C6" aria-hidden="true"></span>TypeScript</span><span><span aria-hidden="true">★</span> 214<span class="visually-hidden"> stars</span></span><span>updated Sep 2026</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://placeholder-kit.example.com" target="_blank" rel="noopener">live ↗<span class="visually-hidden"> (opens in a new tab)</span></a><a class="link-mono" href="https://github.com/your-handle/placeholder-kit" target="_blank" rel="noopener">code ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="repo paper-card" data-kind="tool">
+            <div class="repo-top"><h3>use-upi</h3></div>
+            <p class="repo-desc">A React hook for UPI deep links and QR codes.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>react</li><li>upi</li><li>npm</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#3178C6" aria-hidden="true"></span>TypeScript</span><span><span aria-hidden="true">★</span> 87<span class="visually-hidden"> stars</span></span><span>updated Aug 2026</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://github.com/your-handle/use-upi" target="_blank" rel="noopener">code ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="repo paper-card" data-kind="product">
+            <div class="repo-top"><h3>quick-quote</h3></div>
+            <p class="repo-desc">Fixed-price estimates in ₹ for freelancers.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>next.js</li><li>pricing</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#3178C6" aria-hidden="true"></span>TypeScript</span><span><span aria-hidden="true">★</span> 56<span class="visually-hidden"> stars</span></span><span>updated Jul 2026</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://quick-quote.example.com" target="_blank" rel="noopener">live ↗<span class="visually-hidden"> (opens in a new tab)</span></a><a class="link-mono" href="https://github.com/your-handle/quick-quote" target="_blank" rel="noopener">code ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="repo paper-card" data-kind="tool">
+            <div class="repo-top"><h3>founder-mvp-starter</h3></div>
+            <p class="repo-desc">Next.js, auth, payments in ₹ and a dashboard, wired up.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>next.js</li><li>template</li><li>razorpay</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#3178C6" aria-hidden="true"></span>TypeScript</span><span><span aria-hidden="true">★</span> 132<span class="visually-hidden"> stars</span></span><span>updated May 2026</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://github.com/your-handle/founder-mvp-starter" target="_blank" rel="noopener">code ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="repo paper-card" data-kind="client">
+            <div class="repo-top"><h3>taskify-cloud</h3></div>
+            <p class="repo-desc">An offline-first task app that syncs across phone, laptop and office machine.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>react</li><li>firebase</li><li>pwa</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#F1E05A" aria-hidden="true"></span>JavaScript</span><span><span aria-hidden="true">★</span> 18<span class="visually-hidden"> stars</span></span><span>updated Mar 2025</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://taskify-cloud.example.com" target="_blank" rel="noopener">live ↗<span class="visually-hidden"> (opens in a new tab)</span></a><a class="link-mono" href="https://github.com/your-handle/taskify-cloud" target="_blank" rel="noopener">code ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="repo paper-card" data-kind="product">
+            <div class="repo-top"><h3>split-kar</h3></div>
+            <p class="repo-desc">Shared expenses for flatmates, settled over UPI.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>react-native</li><li>upi</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#3178C6" aria-hidden="true"></span>TypeScript</span><span><span aria-hidden="true">★</span> 41<span class="visually-hidden"> stars</span></span><span>updated Jan 2025</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://split-kar.example.com" target="_blank" rel="noopener">live ↗<span class="visually-hidden"> (opens in a new tab)</span></a><a class="link-mono" href="https://github.com/your-handle/split-kar" target="_blank" rel="noopener">code ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="repo paper-card" data-kind="client">
+            <div class="repo-top"><h3>the-shopping-booth</h3><p class="stamp is-archived">archived</p></div>
+            <p class="repo-desc">A custom storefront the owner runs herself: catalogue, cart and checkout.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>react</li><li>redux</li><li>stripe</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#F1E05A" aria-hidden="true"></span>JavaScript</span><span><span aria-hidden="true">★</span> 9<span class="visually-hidden"> stars</span></span><span>updated Aug 2024</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://github.com/your-handle/the-shopping-booth" target="_blank" rel="noopener">code ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="repo paper-card" data-kind="client">
+            <div class="repo-top"><h3>clinic-queue</h3></div>
+            <p class="repo-desc">A WhatsApp queue that pings patients ten minutes before their turn.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>next.js</li><li>supabase</li><li>whatsapp</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#3178C6" aria-hidden="true"></span>TypeScript</span><span>private repo</span><span>updated Jun 2023</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://clinic-queue.example.com" target="_blank" rel="noopener">live ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="repo paper-card" data-kind="client">
+            <div class="repo-top"><h3>fee-ledger</h3><p class="stamp is-archived">archived</p></div>
+            <p class="repo-desc">A fee ledger with UPI reminders and monthly reports for a coaching centre.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>spring</li><li>mysql</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#B07219" aria-hidden="true"></span>Java</span><span>private repo</span><span>updated Feb 2022</span></p>
+            
+          </li>
+          <li class="repo paper-card" data-kind="product">
+            <div class="repo-top"><h3>annapurnas</h3><p class="stamp is-archived">archived</p></div>
+            <p class="repo-desc">Restaurant ordering. My first real build.</p>
+            <ul class="repo-topics" aria-label="Topics"><li>node</li><li>express</li></ul>
+            <p class="repo-meta"><span class="lang"><span class="lang-dot" style="--lang:#F1E05A" aria-hidden="true"></span>JavaScript</span><span><span aria-hidden="true">★</span> 6<span class="visually-hidden"> stars</span></span><span>updated Jan 2022</span></p>
+            <p class="repo-links"><a class="link-mono" href="https://github.com/your-handle/annapurnas" target="_blank" rel="noopener">code ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Section: Footer → components/Footer.tsx -->
+  <footer class="footer">
+    <div class="container">
+      <section id="game" aria-label="Hurdle runner mini game"></section>
+      <div class="footer-grid">
+        <ul class="footer-links">
+          <li><a href="#" data-placeholder>GitHub</a></li>
+          <li><a href="#" data-placeholder>LinkedIn</a></li>
+          <li><a href="#" data-placeholder>Instagram</a></li>
+          <li><a href="links.html">all links</a></li>
+        </ul>
+        <div class="footer-meta">
+          <p class="mono">abhishek jaiswar · <span data-clock>--:-- IST</span></p>
+          <p class="mono" data-placeholder>kept in Pune, one page at a time · © <span data-year>2026</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

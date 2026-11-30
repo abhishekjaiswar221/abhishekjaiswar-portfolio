@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Links · Abhishek Jaiswar</title>
+  <meta name="description" content="Everything in one place: portfolio, work with me, notes, products, GitHub and what I code to.">
+  <meta name="theme-color" content="#EFEBE3">
+  <!-- social preview: in the real build, og:image must be an absolute URL on the live domain -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Links · Abhishek Jaiswar">
+  <meta property="og:description" content="Everything in one place: portfolio, work with me, notes, products, GitHub and what I code to.">
+  <meta property="og:image" content="img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('js'); }, 2500);
+      try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced-motion'); } catch (e) {}
+      try { if (localStorage.getItem('fn-theme') === 'dark') d.setAttribute('data-theme', 'dark'); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script defer src="js/core.js"></script>
+  <script defer src="js/game.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Section: Nav → components/Nav.tsx -->
+  <header class="nav" data-nav>
+    <div class="container nav-inner">
+      <a class="wordmark" href="index.html" aria-label="abhishek jaiswar, home">abhishek jaiswar<span aria-hidden="true">✦</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="projects.html">projects</a>
+        <a href="notes/index.html">notes</a>        <a href="links.html" aria-current="page">links</a>
+      </nav>
+      <div class="nav-tools">
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button class="icon-btn nav-cmdk" type="button" data-cmdk-open>⌘K<span class="visually-hidden"> open command menu</span></button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn--primary nav-cta" href="index.html#contact">Let's build yours</a>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Section: Links → app/links/page.tsx -->
+    <section class="links-page" aria-labelledby="links-title">
+      <div class="container links-col">
+        <div class="links-card" data-reveal>
+          <span class="links-avatar" aria-hidden="true">aj</span>
+          <h1 id="links-title">Abhishek Jaiswar</h1>
+          <p>developer · builds products for founders · writes it down</p>
+          <p class="ticket" data-placeholder><span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span>now playing · <b>Aruarian Dance</b></span><span class="sep" aria-hidden="true">/</span><span>watching · <b>Frieren</b></span></p>
+        </div>
+        <ul class="link-list">
+          <li data-reveal data-delay="0"><a class="link-row" href="index.html"><span><span class="link-title">portfolio</span><span class="link-sub">the whole notebook</span></span><span class="link-arrow" aria-hidden="true">→</span></a></li>
+          <li data-reveal data-delay="40"><a class="link-row" href="index.html#contact"><span><span class="link-title">work with me</span><span class="link-sub">start a project or book a call</span></span><span class="link-arrow" aria-hidden="true">→</span></a></li>
+          <li data-reveal data-delay="80"><a class="link-row" href="notes/index.html"><span><span class="link-title">notes</span><span class="link-sub">what I learn building</span></span><span class="link-arrow" aria-hidden="true">→</span></a></li>
+          <li data-reveal data-delay="120"><a class="link-row" href="projects.html#product"><span><span class="link-title">Quick Quote</span><span class="link-sub">my product: fixed-price estimates in ₹</span></span><span class="link-arrow" aria-hidden="true">→</span></a></li>
+          <li data-reveal data-delay="160"><a class="link-row" href="#" data-placeholder><span><span class="link-title">GitHub</span><span class="link-sub">code, side projects, experiments</span></span><span class="link-arrow" aria-hidden="true">→</span></a></li>
+          <li data-reveal data-delay="200"><a class="link-row" href="#" data-placeholder><span><span class="link-title">what I code to</span><span class="link-sub">my focus playlist on Spotify</span></span><span class="link-arrow" aria-hidden="true">→</span></a></li>
+          <li data-reveal data-delay="240"><a class="link-row" href="#" data-placeholder><span><span class="link-title">résumé</span><span class="link-sub">one page, pdf</span></span><span class="link-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+        <ul class="links-socials" data-placeholder>
+          <li><a class="link-mono" href="#">LinkedIn</a></li>
+          <li><a class="link-mono" href="#">Instagram</a></li>
+          <li><a class="link-mono" href="#">X</a></li>
+          <li><a class="link-mono" href="#">Email</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Section: Footer → components/Footer.tsx -->
+  <footer class="footer">
+    <div class="container">
+      <section id="game" aria-label="Hurdle runner mini game"></section>
+      <div class="footer-grid">
+        <ul class="footer-links">
+          <li><a href="#" data-placeholder>GitHub</a></li>
+          <li><a href="#" data-placeholder>LinkedIn</a></li>
+          <li><a href="#" data-placeholder>Instagram</a></li>
+          <li><a href="links.html">all links</a></li>
+        </ul>
+        <div class="footer-meta">
+          <p class="mono">abhishek jaiswar · <span data-clock>--:-- IST</span></p>
+          <p class="mono" data-placeholder>kept in Pune, one page at a time · © <span data-year>2026</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

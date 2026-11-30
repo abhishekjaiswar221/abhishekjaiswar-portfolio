@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Photo placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7DFD2"/><stop offset="1" stop-color="#D9CDBB"/></linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <circle cx="400" cy="400" r="150" fill="#CDBFA9"/>
+  <path d="M130 1000c0-190 120-330 270-330s270 140 270 330z" fill="#CDBFA9"/>
+  <text x="400" y="940" text-anchor="middle" font-family="monospace" font-size="26" fill="#9A8F7C">your photo · 4:5</text>
+</svg>

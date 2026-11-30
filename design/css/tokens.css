@@ -1,0 +1,74 @@
+/* =========================================================================
+   Field notebook, design tokens. Light (warm paper) is native; dark = warm
+   charcoal, the same paper with the lamp off. Highlighter yellow is only ever a background behind ink.
+   ========================================================================= */
+:root {
+  color-scheme: light;
+  --paper: #EFEBE3;
+  --paper-2: #FAF8F3;
+  --ink: #191817;
+  --ink-2: #55514A;
+  --ink-3: #6B665E;
+  --line: rgba(25, 24, 23, .14);
+  --line-strong: rgba(25, 24, 23, .32);
+  --accent: #2346D8;
+  --accent-ink: #2346D8;
+  --on-accent: #FFFFFF;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --hl: #FFD43B;
+  --on-hl: #191817;
+  --ok: #1E7A3C;
+  --mute: #6B665E;
+  --tape: rgba(255, 236, 170, .72);
+  --grain-opacity: .35;
+  --shadow-float: 0 22px 50px -20px rgba(40, 32, 20, .35);
+  --shadow-paper: 0 1px 0 rgba(25, 24, 23, .06), 0 10px 24px -18px rgba(40, 32, 20, .45);
+
+  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-base: 1rem;
+  --fs-intro: clamp(1rem, .96rem + .15vw, 1.0625rem); /* intro paragraphs and blog text: 16px to 17px */
+  --fs-md: clamp(1.0625rem, .98rem + .3vw, 1.1875rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --fs-2xl: clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem);
+  --tracking-tight: -.04em;
+
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4rem;
+  --space-section: var(--space-7); /* above and below each section: 96px between neighbours */
+  --container: 960px;
+  --prose: 680px;
+  --gutter: clamp(1rem, .5rem + 2.5vw, 2.5rem);
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --dur-settle: .85s;
+  --dur-fade: .7s;
+  --stagger: 80ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1A1917;
+  --paper-2: #24221F;
+  --ink: #EDE8DE;
+  --ink-2: #BDB6AA;
+  --ink-3: #A29B8F;
+  --line: rgba(237, 232, 222, .14);
+  --line-strong: rgba(237, 232, 222, .3);
+  --accent: #8FA6FF;
+  --accent-ink: #9DB1FF;
+  --on-accent: #14161F;
+  --ok: #6BD38E;
+  --mute: #A29B8F;
+  --tape: rgba(255, 236, 170, .28);
+  --grain-opacity: .18;
+  --shadow-float: 0 22px 50px -20px rgba(0, 0, 0, .7);
+  --shadow-paper: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 24px -18px rgba(0, 0, 0, .8);
+}

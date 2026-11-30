@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What I ask founders before writing a single line of code · Abhishek Jaiswar</title>
+  <meta name="description" content="Five questions that decide whether the first version is worth building.">
+  <meta name="theme-color" content="#EFEBE3">
+  <!-- social preview: in the real build, og:image must be an absolute URL on the live domain -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What I ask founders before writing a single line of code · Abhishek Jaiswar">
+  <meta property="og:description" content="Five questions that decide whether the first version is worth building.">
+  <meta property="og:image" content="../img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('js'); }, 2500);
+      try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced-motion'); } catch (e) {}
+      try { if (localStorage.getItem('fn-theme') === 'dark') d.setAttribute('data-theme', 'dark'); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/features.css">
+  <script defer src="../js/core.js"></script>
+  <script defer src="../js/game.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Section: Nav → components/Nav.tsx -->
+  <header class="nav" data-nav>
+    <div class="container nav-inner">
+      <a class="wordmark" href="../index.html" aria-label="abhishek jaiswar, home">abhishek jaiswar<span aria-hidden="true">✦</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../projects.html">projects</a>
+        <a href="../notes/index.html" aria-current="page">notes</a>        <a href="../links.html">links</a>
+      </nav>
+      <div class="nav-tools">
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button class="icon-btn nav-cmdk" type="button" data-cmdk-open>⌘K<span class="visually-hidden"> open command menu</span></button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn--primary nav-cta" href="../index.html#contact">Let's build yours</a>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Section: Post → app/notes/[slug]/page.tsx (MDX output) -->
+    <article class="post">
+      <div class="container post-col">
+        <a class="link-mono" href="index.html">← all notes</a>
+        <p class="mono post-meta" data-placeholder>12 Nov 2026 · 6 min read · process</p>
+        <h1 data-placeholder>What I ask founders before writing a single line of code</h1>
+        <div class="prose notebook-page" data-placeholder>
+          <p>Most projects that go wrong were wrong before anyone opened an editor. The fix is cheap: a few honest questions in the first call.</p>
+          <h2>1. Who uses it on day one?</h2>
+          <p>Not "users". A name, a role, a Tuesday morning. If we can't picture the first ten people, we're building for nobody.</p>
+          <h2>2. What happens today instead?</h2>
+          <p>There is always a current solution, usually a spreadsheet and a WhatsApp group. Your product competes with that, not with other startups.</p>
+          <blockquote>The best scope document I ever got was a photo of a whiteboard and the sentence "make this stop happening".</blockquote>
+          <h2>3. What can we leave out?</h2>
+          <p>I write a cut list next to the feature list. Things on it aren't rejected, just not first. Here's how a cut list looks in the repo:</p>
+          <pre><code>// scope.ts: the first version ships with exactly these
+export const v1 = ['signup', 'create-booking', 'whatsapp-reminder'];
+export const later = ['payments', 'reports', 'multi-clinic'];</code></pre>
+          <p>The <code>later</code> list is a promise, not a graveyard.</p>
+          <figure>
+            <div class="ph taped"><img src="../img/shot-project-one.svg" alt="A scope board with v1 and later columns (placeholder)" width="1600" height="1000" loading="lazy"></div>
+            <figcaption class="mono">The scope board for OpsDesk after the first call.</figcaption>
+          </figure>
+          <h2>4. How will we know it worked?</h2>
+          <p>One number, agreed before building. Hours saved, bookings made, fees collected. It keeps every later decision honest.</p>
+        </div>
+        <aside class="post-cta ticket-card">
+          <p>Building something and want these questions asked properly?</p>
+          <a class="btn btn--primary" href="../index.html#contact">Let's build yours</a>
+        </aside>
+        <a class="next-project ticket-card" href="post.html" data-placeholder><span class="mono">next post · 8 min read</span><span class="next-name">Replacing a spreadsheet with software, without a revolt <span class="next-arrow" aria-hidden="true">→</span></span></a>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Section: Footer → components/Footer.tsx -->
+  <footer class="footer">
+    <div class="container">
+      <section id="game" aria-label="Hurdle runner mini game"></section>
+      <div class="footer-grid">
+        <ul class="footer-links">
+          <li><a href="#" data-placeholder>GitHub</a></li>
+          <li><a href="#" data-placeholder>LinkedIn</a></li>
+          <li><a href="#" data-placeholder>Instagram</a></li>
+          <li><a href="../links.html">all links</a></li>
+        </ul>
+        <div class="footer-meta">
+          <p class="mono">abhishek jaiswar · <span data-clock>--:-- IST</span></p>
+          <p class="mono" data-placeholder>kept in Pune, one page at a time · © <span data-year>2026</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

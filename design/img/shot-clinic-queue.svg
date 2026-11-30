@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Placeholder screenshot: clinic queue">
+  <rect width="1600" height="1000" fill="#E6DFD3"/>
+  <rect x="300" y="90" width="1000" height="910" rx="26" fill="#FBF8F3"/>
+  <rect x="380" y="170" width="340" height="34" rx="17" fill="#191817" opacity=".85"/>
+  <rect x="380" y="226" width="240" height="14" rx="7" fill="#CFC5B5"/>
+  <circle cx="1180" cy="190" r="34" fill="#2346D8"/>
+  <rect x="380" y="300" width="260" height="190" rx="16" fill="#2346D8"/><rect x="420" y="340" width="90" height="14" rx="7" fill="#FBF8F3" opacity=".7"/><rect x="420" y="390" width="150" height="56" rx="12" fill="#FBF8F3"/>
+  <rect x="670" y="300" width="550" height="86" rx="16" fill="#EFEBE3"/><circle cx="720" cy="343" r="16" fill="#2346D8"/><rect x="760" y="334" width="300" height="18" rx="9" fill="#191817" opacity=".75"/>
+  <rect x="670" y="402" width="550" height="86" rx="16" fill="#EFEBE3"/><circle cx="720" cy="445" r="16" fill="#BDB2A1"/><rect x="760" y="436" width="240" height="18" rx="9" fill="#CFC5B5"/>
+  <rect x="380" y="530" width="840" height="86" rx="16" fill="#EFEBE3"/><circle cx="430" cy="573" r="16" fill="#BDB2A1"/><rect x="470" y="564" width="380" height="18" rx="9" fill="#CFC5B5"/>
+  <rect x="380" y="632" width="840" height="86" rx="16" fill="#EFEBE3"/><circle cx="430" cy="675" r="16" fill="#BDB2A1"/><rect x="470" y="666" width="320" height="18" rx="9" fill="#CFC5B5"/>
+</svg>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes · Abhishek Jaiswar</title>
+  <meta name="description" content="The notebook: process, engineering, pricing, and what running and travel taught me about building.">
+  <meta name="theme-color" content="#EFEBE3">
+  <!-- social preview: in the real build, og:image must be an absolute URL on the live domain -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Notes · Abhishek Jaiswar">
+  <meta property="og:description" content="The notebook: process, engineering, pricing, and what running and travel taught me about building.">
+  <meta property="og:image" content="../img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('js'); }, 2500);
+      try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced-motion'); } catch (e) {}
+      try { if (localStorage.getItem('fn-theme') === 'dark') d.setAttribute('data-theme', 'dark'); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/features.css">
+  <script defer src="../js/core.js"></script>
+  <script defer src="../js/game.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Section: Nav → components/Nav.tsx -->
+  <header class="nav" data-nav>
+    <div class="container nav-inner">
+      <a class="wordmark" href="../index.html" aria-label="abhishek jaiswar, home">abhishek jaiswar<span aria-hidden="true">✦</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../projects.html">projects</a>
+        <a href="../notes/index.html" aria-current="page">notes</a>        <a href="../links.html">links</a>
+      </nav>
+      <div class="nav-tools">
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button class="icon-btn nav-cmdk" type="button" data-cmdk-open>⌘K<span class="visually-hidden"> open command menu</span></button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn--primary nav-cta" href="../index.html#contact">Let's build yours</a>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Section: PageHead → components/PageHead.tsx -->
+    <section class="page-head">
+      <div class="container">
+        <h1 data-reveal-lines><span class="line"><span>Things I <span class="hl">wrote down</span></span></span></h1>
+        <p class="lede" data-reveal data-delay="200">What I learn building products for founders, written down so I stop relearning it.</p>
+      </div>
+    </section>
+
+    <!-- Section: NotesList → components/NotesList.tsx -->
+    <section class="section section--tight" aria-label="All notes">
+      <div class="container">
+        <ul class="post-list post-list--full" data-reveal data-placeholder>
+          <li><a href="post.html"><span class="mono">12 Nov 2026</span><span class="post-main"><span class="post-cat mono">process</span><span class="post-title">What I ask founders before writing a single line of code</span><span class="post-sum">Five questions that decide whether the first version is worth building.</span></span><span class="mono">6 min</span></a></li>
+          <li><a href="post.html"><span class="mono">28 Oct 2026</span><span class="post-main"><span class="post-cat mono">building</span><span class="post-title">Replacing a spreadsheet with software, without a revolt</span><span class="post-sum">The team loved their sheet. Here is how we moved them off it anyway.</span></span><span class="mono">8 min</span></a></li>
+          <li><a href="post.html"><span class="mono">03 Oct 2026</span><span class="post-main"><span class="post-cat mono">engineering</span><span class="post-title">Offline-first is a feeling, not a feature</span><span class="post-sum">Why "it works on the train" matters more than any sync algorithm.</span></span><span class="mono">4 min</span></a></li>
+          <li><a href="post.html"><span class="mono">14 Sep 2026</span><span class="post-main"><span class="post-cat mono">pricing</span><span class="post-title">Fixed price in ₹: how I estimate without padding</span><span class="post-sum">Scope in writing, cut lists, and the one buffer I always keep.</span></span><span class="mono">5 min</span></a></li>
+          <li><a href="post.html"><span class="mono">22 Aug 2026</span><span class="post-main"><span class="post-cat mono">engineering</span><span class="post-title">Postgres before microservices</span><span class="post-sum">Most early products need one good database, not six services.</span></span><span class="mono">7 min</span></a></li>
+          <li><a href="post.html"><span class="mono">30 Jul 2026</span><span class="post-main"><span class="post-cat mono">building</span><span class="post-title">Shipping my own product on weekends</span><span class="post-sum">What a side product taught me about client work, and the reverse.</span></span><span class="mono">5 min</span></a></li>
+          <li><a href="post.html"><span class="mono">02 Jul 2026</span><span class="post-main"><span class="post-cat mono">off-screen</span><span class="post-title">Running taught me how to estimate</span><span class="post-sum">Pace, rest days, and why a 10% rule works for projects too.</span></span><span class="mono">4 min</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Section: Footer → components/Footer.tsx -->
+  <footer class="footer">
+    <div class="container">
+      <section id="game" aria-label="Hurdle runner mini game"></section>
+      <div class="footer-grid">
+        <ul class="footer-links">
+          <li><a href="#" data-placeholder>GitHub</a></li>
+          <li><a href="#" data-placeholder>LinkedIn</a></li>
+          <li><a href="#" data-placeholder>Instagram</a></li>
+          <li><a href="../links.html">all links</a></li>
+        </ul>
+        <div class="footer-meta">
+          <p class="mono">abhishek jaiswar · <span data-clock>--:-- IST</span></p>
+          <p class="mono" data-placeholder>kept in Pune, one page at a time · © <span data-year>2026</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
