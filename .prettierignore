@@ -1,6 +1,12 @@
 .next
+.open-next
+.turbo
+.wrangler
 out
 build
+dist
+coverage
 node_modules
 pnpm-lock.yaml
 next-env.d.ts
+design

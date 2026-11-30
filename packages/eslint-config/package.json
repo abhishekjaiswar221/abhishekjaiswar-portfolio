@@ -1,0 +1,17 @@
+{
+  "name": "@repo/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    "./next": "./next.js"
+  },
+  "dependencies": {
+    "eslint-config-next": "16.3.0",
+    "eslint-config-prettier": "^10.1.9"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5"
+  }
+}

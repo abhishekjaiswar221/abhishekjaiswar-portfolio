@@ -5,7 +5,15 @@
   "bracketSpacing": true,
   "printWidth": 80,
   "tabWidth": 2,
-  "plugins": [
-    "prettier-plugin-tailwindcss"
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "overrides": [
+    {
+      "files": "apps/web/**",
+      "options": { "tailwindStylesheet": "./apps/web/src/app/globals.css" }
+    },
+    {
+      "files": "apps/admin/**",
+      "options": { "tailwindStylesheet": "./apps/admin/src/app/globals.css" }
+    }
   ]
 }

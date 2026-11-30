@@ -1,21 +1,21 @@
-import { defineConfig, globalIgnores } from "eslint/config";
+import { globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import eslintConfigPrettier from "eslint-config-prettier";
 
-const eslintConfig = defineConfig([
+/**
+ * Shared ESLint config for the Next.js apps (web, admin).
+ * Prettier's config must stay last: it switches off rules that fight the formatter.
+ */
+export const nextConfig = [
   ...nextVitals,
   ...nextTs,
-  // Must stay last: disables ESLint formatting rules that conflict with Prettier.
   eslintConfigPrettier,
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
     "build/**",
+    ".open-next/**",
     "next-env.d.ts",
   ]),
-]);
-
-export default eslintConfig;
+];
