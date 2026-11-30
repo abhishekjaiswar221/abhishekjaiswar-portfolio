@@ -1,0 +1,251 @@
+/* Globe (components/globe/Globe.tsx). Ported from design/css/home.css and
+   design/css/features.css: the copy and passport-stamp pins beside a WebGL
+   globe that stands in for a static image once it is ready. */
+@layer components {
+  .globe-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .globe-copy {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .globe-copy h2 {
+    font-size: var(--fs-xl);
+  }
+  .globe-copy p {
+    max-width: 34rem;
+    color: var(--ink-2);
+  }
+  .globe-stage {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 1;
+  }
+  .globe-static {
+    width: 100%;
+    height: auto;
+  }
+  .globe-stage.is-live .globe-static {
+    display: none;
+  }
+  :root[data-theme="dark"] .globe-static {
+    filter: invert(0.85) hue-rotate(180deg);
+  }
+  /* paper grain over the sphere (decorative, never interactive) */
+  .globe-stage.is-live::after {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="dark"] .globe-stage.is-live::after {
+    mix-blend-mode: screen;
+    opacity: 0.12;
+  }
+  .globe-gl[hidden],
+  .globe-labels[hidden] {
+    display: none;
+  }
+  #fn-globe-canvas {
+    display: block;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  #fn-globe-canvas.is-grabbing {
+    cursor: grabbing;
+  }
+  .globe-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .globe-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: -12px 0 0 10px;
+    padding: 4px 7px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--paper-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--ink);
+    transform-origin: left center;
+  }
+  .globe-label--me {
+    background: var(--hl);
+    color: var(--on-hl);
+  }
+  .globe-label[hidden] {
+    display: none;
+  }
+
+  /* place chips as postage stamps: perforated edges via a radial-gradient mask */
+  .pin-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-1);
+  }
+  /* the mask clips the button's own outline, so the visible ring sits on its li */
+  .pin-list li {
+    border-radius: 3px;
+  }
+  .pin-list li:has(.pin-btn:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .pin-btn {
+    display: grid;
+    justify-items: start;
+    gap: 2px;
+    min-width: 76px;
+    min-height: 52px;
+    padding: 6px;
+    border: 0;
+    background: var(--paper-2);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    /* solid content box + a band of 3px holes in the 6px padding = perforated edge */
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      radial-gradient(circle, transparent 2.4px, #000 2.8px) -4px -4px / 8px 8px
+        round;
+    box-shadow:
+      inset 0 0 0 7px var(--paper-2),
+      inset 0 0 0 8.5px var(--accent);
+    transition:
+      translate 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .pin-btn > span {
+    padding: 0 0.55rem;
+  }
+  .pin-btn > span:first-child {
+    padding-top: 0.35rem;
+  }
+  .pin-btn > span:last-child {
+    padding-bottom: 0.3rem;
+  }
+  .pin-btn .mono {
+    font-size: var(--fs-xs);
+    color: var(--accent-ink);
+  }
+  /* each button is its li's only child, so alternate on the li */
+  .pin-list li:nth-child(odd) .pin-btn {
+    rotate: -1deg;
+  }
+  .pin-list li:nth-child(even) .pin-btn {
+    rotate: 1deg;
+  }
+  /* hover: the frame darkens and the stamp lifts a touch; chosen: a soft yellow tint and frame */
+  .pin-btn:hover {
+    box-shadow:
+      inset 0 0 0 7px var(--paper-2),
+      inset 0 0 0 9px var(--ink);
+  }
+  html:not(.reduced-motion) .pin-btn:hover {
+    translate: 0 -2px;
+  }
+  .pin-btn[aria-pressed="true"] {
+    --pin-bg: color-mix(in srgb, var(--hl) 22%, var(--paper-2));
+    background: var(--pin-bg);
+    box-shadow:
+      inset 0 0 0 7px var(--pin-bg),
+      inset 0 0 0 9px var(--hl);
+  }
+  :root[data-theme="dark"] .pin-btn[aria-pressed="true"] {
+    --pin-bg: color-mix(in srgb, var(--hl) 10%, var(--paper-2));
+  }
+  .pin-btn:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 7px var(--paper-2),
+      inset 0 0 0 10px var(--accent);
+  }
+
+  /* pin card: a taped photo that follows its place on the globe */
+  .pin-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    gap: 2px;
+    width: 184px;
+    margin: 16px 0 0 -24px;
+    padding: 8px 8px 10px;
+    background: var(--paper-2);
+    box-shadow: var(--shadow-float);
+    transform-origin: top left;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .pin-card::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 60px;
+    height: 18px;
+    margin-left: -30px;
+    background: var(--tape);
+    transform: rotate(-4deg);
+  }
+  .pin-card[hidden] {
+    display: none;
+  }
+  .pin-card.is-behind {
+    opacity: 0.35;
+  }
+  .pin-card img {
+    width: 100%;
+    height: 96px;
+    margin-bottom: var(--space-2);
+    object-fit: cover;
+  }
+  .pin-name {
+    font-weight: 700;
+  }
+  .pin-year {
+    color: var(--accent-ink);
+  }
+  .pin-note {
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  /* without the live globe there are no projected positions: pin the card to
+     the bottom of the stage */
+  .globe-stage:not(.is-live) .pin-card {
+    top: auto;
+    bottom: 4%;
+    left: 50%;
+    margin: 0 0 0 -92px;
+    transform: none !important;
+  }
+  .globe-privacy {
+    max-width: 34rem;
+  }
+  @media (max-width: 859px) {
+    .globe-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
