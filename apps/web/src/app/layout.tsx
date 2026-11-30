@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Mono } from "next/font/google";
+import { Nav } from "@/components/nav/Nav";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <Nav />
         {children}
       </body>
     </html>

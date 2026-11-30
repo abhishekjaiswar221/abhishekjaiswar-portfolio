@@ -3,7 +3,7 @@
 export default function Home() {
   return (
     <main id="main" className="section">
-      <div className="container grid gap-12">
+      <div className="wrap grid gap-12">
         <header className="section-head">
           <p className="kicker">Field notebook · base kit</p>
           <h1 className="text-2xl">

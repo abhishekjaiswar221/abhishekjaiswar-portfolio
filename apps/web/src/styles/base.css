@@ -178,8 +178,8 @@
 }
 
 @layer components {
-  /* Tailwind's own container utility is switched off in app/globals.css */
-  .container {
+  /* the 960px content column; named wrap so it never meets Tailwind's container */
+  .wrap {
     width: 100%;
     max-width: calc(var(--container) + 2 * var(--gutter));
     margin-inline: auto;
