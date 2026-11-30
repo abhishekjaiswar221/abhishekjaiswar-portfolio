@@ -39,3 +39,6 @@ npm-debug.log*
 
 # typescript
 *.tsbuildinfo
+
+# playwright mcp screenshots and logs
+.playwright-mcp/

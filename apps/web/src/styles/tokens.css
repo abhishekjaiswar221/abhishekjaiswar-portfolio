@@ -1,0 +1,93 @@
+/* =========================================================================
+   Field notebook, design tokens. Light (warm paper) is native; dark = warm
+   charcoal, the same paper with the lamp off. Highlighter yellow is only ever
+   a background behind ink. Ported from design/css/tokens.css; fonts come from
+   next/font (see app/layout.tsx). Mapped to Tailwind in app/globals.css.
+   ========================================================================= */
+:root {
+  color-scheme: light;
+  --paper: #efebe3;
+  --paper-2: #faf8f3;
+  --ink: #191817;
+  --ink-2: #55514a;
+  --ink-3: #6b665e;
+  --line: rgba(25, 24, 23, 0.14);
+  --line-strong: rgba(25, 24, 23, 0.32);
+  --accent: #2346d8;
+  --accent-ink: #2346d8;
+  --on-accent: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --hl: #ffd43b;
+  --on-hl: #191817;
+  --ok: #1e7a3c;
+  --mute: #6b665e;
+  --tape: rgba(255, 236, 170, 0.72);
+  --grain-opacity: 0.35;
+  --shadow-float: 0 22px 50px -20px rgba(40, 32, 20, 0.35);
+  --shadow-paper:
+    0 1px 0 rgba(25, 24, 23, 0.06), 0 10px 24px -18px rgba(40, 32, 20, 0.45);
+
+  --font-sans:
+    var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-mono:
+    var(--font-dm-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-intro: clamp(
+    1rem,
+    0.96rem + 0.15vw,
+    1.0625rem
+  ); /* intro paragraphs and blog text: 16px to 17px */
+  --fs-md: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --fs-2xl: clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem);
+  --tracking-tight: -0.04em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: var(
+    --space-7
+  ); /* above and below each section: 96px between neighbours */
+  --container: 960px;
+  --prose: 680px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dur-settle: 0.85s;
+  --dur-fade: 0.7s;
+  --stagger: 80ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1a1917;
+  --paper-2: #24221f;
+  --ink: #ede8de;
+  --ink-2: #bdb6aa;
+  --ink-3: #a29b8f;
+  --line: rgba(237, 232, 222, 0.14);
+  --line-strong: rgba(237, 232, 222, 0.3);
+  --accent: #8fa6ff;
+  --accent-ink: #9db1ff;
+  --on-accent: #14161f;
+  --ok: #6bd38e;
+  --mute: #a29b8f;
+  --tape: rgba(255, 236, 170, 0.28);
+  --grain-opacity: 0.18;
+  --shadow-float: 0 22px 50px -20px rgba(0, 0, 0, 0.7);
+  --shadow-paper:
+    0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 24px -18px rgba(0, 0, 0, 0.8);
+}

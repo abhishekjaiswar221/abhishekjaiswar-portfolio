@@ -1,26 +1,60 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Theme is set by data-theme on <html> (stored as fn-theme), not by the OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Tailwind names for the design tokens. The tokens themselves live in
+   styles/tokens.css and switch with the theme; these only point at them. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-hl: var(--hl);
+  --color-on-hl: var(--on-hl);
+  --color-ok: var(--ok);
+  --color-mute: var(--mute);
+  --color-tape: var(--tape);
+
+  --text-*: initial;
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-base: var(--fs-base);
+  --text-intro: var(--fs-intro);
+  --text-md: var(--fs-md);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+
+  --radius-sm: var(--radius-s);
+  --radius-md: var(--radius-m);
+
+  --shadow-*: initial;
+
+  --ease-notebook: var(--ease);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* The tokens already use these names, so they are utilities, not theme keys
+   (a theme key would point at itself). */
+@utility shadow-paper {
+  box-shadow: var(--shadow-paper);
+}
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* .container is the design's 960px column (styles/base.css); Tailwind's
+   breakpoint container would override it, so never generate that one. */
+@source not inline("container");
