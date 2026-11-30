@@ -6,7 +6,7 @@ export type Social = { label: string; href: string };
 export const socials: Social[] = [
   { label: "GitHub", href: "https://github.com/abhishekjaiswar221" },
   { label: "LinkedIn", href: "https://linkedin.com/in/abhishekjai221" },
-  // Instagram: add once the handle is confirmed
+  { label: "X", href: "https://x.com/abhishekjai221" },
 ];
 
 export const footerLine = "kept in Pune, one page at a time";
