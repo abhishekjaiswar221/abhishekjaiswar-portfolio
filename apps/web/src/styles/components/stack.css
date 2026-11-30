@@ -1,0 +1,112 @@
+/* Stack (components/stack/Stack.tsx). Ported from design/css/home.css. */
+@layer components {
+  /* hidden name tags must not widen the page */
+  #stack {
+    overflow-x: clip;
+  }
+  .stack-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7);
+  }
+  .stack-label {
+    margin-bottom: var(--space-4);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .stack-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .stack-tile {
+    --brand-now: var(--brand);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    color: var(--ink-2);
+    transition:
+      transform 0.2s var(--ease),
+      border-color 0.2s,
+      color 0.2s;
+  }
+  :root[data-theme="dark"] .stack-tile {
+    --brand-now: var(--brand-dark);
+  }
+  .stack-tile svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+  }
+  .stack-name {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    translate: calc(-50% + var(--nudge, 0px)) 0.25rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--ink);
+    border-radius: var(--radius-s);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--paper-2);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      translate 0.2s var(--ease);
+  }
+  /* the pointer can move up onto the tag */
+  .stack-name::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 -0.75rem;
+  }
+  /* the list item takes the hover, so a lifted tile never slips out from under the pointer */
+  .stack-grid li:hover .stack-tile,
+  .stack-tile:focus-visible {
+    z-index: 1;
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    color: var(--brand-now);
+  }
+  .stack-grid li:hover .stack-name,
+  .stack-tile:focus-visible .stack-name {
+    translate: calc(-50% + var(--nudge, 0px)) 0;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* on touch screens a tap focuses the tile, which may not count as hover */
+  @media (hover: none) {
+    .stack-tile:focus {
+      z-index: 1;
+      border-color: var(--line-strong);
+      color: var(--brand-now);
+    }
+    .stack-tile:focus .stack-name {
+      translate: calc(-50% + var(--nudge, 0px)) 0;
+      opacity: 1;
+    }
+  }
+  @media (max-width: 639px) {
+    .stack-groups {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stack-grid li:hover .stack-tile,
+    .stack-tile:focus-visible {
+      transform: none;
+    }
+  }
+}
