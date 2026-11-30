@@ -1,0 +1,119 @@
+/* Experience (components/experience/Experience.tsx). Ported from
+   design/css/home.css: a list that switches to a timeline. */
+@layer components {
+  .fn-exp-toggle {
+    display: inline-flex;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-m);
+    padding: 2px;
+    background: var(--paper-2);
+  }
+  .fn-exp-toggle button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 0.9rem;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .fn-exp-toggle button[aria-pressed="true"] {
+    background: var(--hl);
+    color: var(--on-hl);
+  }
+  .exp-list {
+    border-top: 1.5px solid var(--ink);
+  }
+  .exp {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-5);
+    align-items: center;
+    padding: var(--space-4) 0;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  /* shorter than this and the names in the logos drop under 12px */
+  .exp img {
+    height: 24px;
+    width: auto;
+    opacity: 0.75;
+  }
+  :root[data-theme="dark"] .exp img {
+    filter: invert(1);
+  }
+  .exp-line {
+    grid-column: 2 / -1;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .exp-axis {
+    display: none;
+  }
+  .fn-exp[data-view="timeline"] .exp {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  }
+  .fn-exp[data-view="timeline"] .exp img,
+  .fn-exp[data-view="timeline"] .exp-line {
+    display: none;
+  }
+  .fn-exp[data-view="timeline"] .exp-years {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .fn-exp[data-view="timeline"] .exp::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--hl);
+    border: 1.5px solid var(--ink);
+    margin-left: calc(var(--from) * 100%);
+    width: calc((var(--to) - var(--from)) * 100%);
+  }
+  /* bars grow left to right when the timeline opens, earliest job first */
+  html:not(.reduced-motion) .fn-exp[data-view="timeline"] .exp::after {
+    transform-origin: left;
+    animation: bar-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--from) * 500ms);
+  }
+  .fn-exp[data-view="timeline"] .exp-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-left: calc(15rem + var(--space-5));
+    padding-top: var(--space-2);
+  }
+  @media (max-width: 599px) {
+    .exp {
+      grid-template-columns: 1fr auto;
+    }
+    .exp img {
+      display: none;
+    }
+    .exp-line {
+      grid-column: 1 / -1;
+    }
+    .fn-exp[data-view="timeline"] .exp {
+      grid-template-columns: 1fr;
+    }
+    .fn-exp[data-view="timeline"] .exp::after {
+      grid-column: 1;
+      grid-row: 3;
+    }
+    .fn-exp[data-view="timeline"] .exp-axis {
+      margin-left: 0;
+    }
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

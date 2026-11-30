@@ -1,4 +1,5 @@
 import { FieldEntries } from "@/components/entries/FieldEntries";
+import { Experience } from "@/components/experience/Experience";
 import { Hero } from "@/components/hero/Hero";
 import { OwnProducts } from "@/components/products/OwnProducts";
 import { Services } from "@/components/services/Services";
@@ -12,6 +13,7 @@ export default function Home() {
       <OwnProducts />
       <Services />
       <Testimonials />
+      <Experience />
     </main>
   );
 }

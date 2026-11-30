@@ -8,6 +8,7 @@
 @import "../styles/components/products.css";
 @import "../styles/components/services.css";
 @import "../styles/components/testimonials.css";
+@import "../styles/components/experience.css";
 
 /* Theme is set by data-theme on <html> (stored as fn-theme), not by the OS. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
