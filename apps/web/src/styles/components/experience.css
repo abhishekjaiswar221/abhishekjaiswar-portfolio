@@ -35,10 +35,9 @@
     padding: var(--space-4) 0;
     border-bottom: 1px dashed var(--line-strong);
   }
-  /* shorter than this and the names in the logos drop under 12px */
+  /* Logos are sized by their width/height attributes (24px tall, set in
+     content/experience.ts); shorter and the names in them drop under 12px. */
   .exp img {
-    height: 24px;
-    width: auto;
     opacity: 0.75;
   }
   :root[data-theme="dark"] .exp img {
