@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Mono } from "next/font/google";
 import { Footer } from "@/components/footer/Footer";
+import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/nav/Nav";
 import "./globals.css";
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         {children}
         <Footer />
+        <Motion />
       </body>
     </html>
   );
