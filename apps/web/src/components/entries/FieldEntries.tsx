@@ -26,7 +26,13 @@ function Entry({ project: p, delay }: { project: Project; delay?: number }) {
         tabIndex={-1}
         aria-hidden="true"
       >
-        <Image src={p.shot} alt="" width={1600} height={1000} />
+        <Image
+          src={p.shot}
+          alt=""
+          width={1600}
+          height={1000}
+          sizes="(max-width: 799px) 100vw, 560px"
+        />
       </a>
       <header className="entry-top">
         <p className="entry-no mono">

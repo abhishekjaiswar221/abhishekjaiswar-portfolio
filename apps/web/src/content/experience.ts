@@ -6,6 +6,7 @@ export type Job = {
   org: string;
   years: string;
   line: string;
+  /* width and height are the size shown (24px tall); next/image serves 1x and 2x from them */
   logo: { src: string; width: number; height: number };
   /* bar on the timeline, in years; `to` is exclusive, so a 2022-only job is 2022 → 2023 */
   span: { from: number; to: number };
@@ -24,7 +25,7 @@ export const jobs: Job[] = [
     org: "Placeholder Tech",
     years: "2024 → now",
     line: "Shipped the client portal used by 30+ businesses; halved page load times.",
-    logo: { src: "/img/northwind.svg", width: 66, height: 16 },
+    logo: { src: "/img/northwind.webp", width: 99, height: 24 },
     span: { from: 2024, to: 2026 },
   },
   {
@@ -32,7 +33,7 @@ export const jobs: Job[] = [
     org: "8 clients",
     years: "2022 → now",
     line: "MVPs, dashboards and storefronts. Every one launched.",
-    logo: { src: "/img/orbit.svg", width: 48, height: 16 },
+    logo: { src: "/img/orbit.webp", width: 72, height: 24 },
     span: { from: 2022, to: 2026 },
   },
   {
@@ -40,7 +41,7 @@ export const jobs: Job[] = [
     org: "Placeholder Studio",
     years: "2022",
     line: "Rebuilt the marketing site's component library in React.",
-    logo: { src: "/img/kestrel.svg", width: 59, height: 16 },
+    logo: { src: "/img/kestrel.webp", width: 89, height: 24 },
     span: { from: 2022, to: 2023 },
   },
   {
@@ -48,7 +49,7 @@ export const jobs: Job[] = [
     org: "B.Tech, Placeholder University",
     years: "2020 → 2022",
     line: "First paid project in year two; never stopped since.",
-    logo: { src: "/img/lumen.svg", width: 56, height: 16 },
+    logo: { src: "/img/lumen.webp", width: 78, height: 24 },
     span: { from: 2020, to: 2022 },
   },
 ];
