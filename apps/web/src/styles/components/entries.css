@@ -1,0 +1,88 @@
+/* Field entries (components/entries/FieldEntries.tsx). Ported from
+   design/css/home.css: compact paper cards, two by two. */
+@layer components {
+  .entry-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+  .entry-list li {
+    display: grid;
+  }
+  .field-entry {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 1.25rem;
+    background-color: var(--paper-2);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-paper);
+  }
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .field-entry h3 {
+    font-size: 1.25rem;
+  }
+  .field-entry h3 a:hover {
+    color: var(--accent-ink);
+  }
+  .entry-outcome {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--ink) !important;
+    font-weight: 500;
+  }
+  /* a wide 2:1 frame keeps the cards short; the picture is cropped from the bottom */
+  .entry-shot {
+    display: block;
+    aspect-ratio: 2 / 1;
+    min-height: 0;
+    margin-bottom: var(--space-2);
+    transform: rotate(1.5deg);
+    box-shadow: var(--shadow-paper);
+    overflow: visible;
+  }
+  .entry-shot img {
+    position: absolute;
+    inset: 0;
+    object-position: 50% 0;
+    border-radius: var(--radius-s);
+  }
+  .entry-list li:nth-child(even) .entry-shot {
+    transform: rotate(-1.5deg);
+  }
+  .entry-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-2);
+    border-top: 1px dashed var(--line-strong);
+  }
+  .entry-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+  }
+  @media (max-width: 799px) {
+    .entry-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+  @media (max-width: 767px) {
+    .field-entry {
+      padding: var(--space-4);
+    }
+    .entry-list li .entry-shot {
+      transform: none;
+    }
+  }
+}
