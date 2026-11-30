@@ -1,0 +1,28 @@
+/* Hero (components/hero/Hero.tsx). Ported from design/css/home.css. */
+@layer components {
+  .fn-hero {
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) var(--space-section);
+  }
+  .hero-copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    container-type: inline-size;
+  }
+  /* Always two lines: each .line never wraps and the size follows the column.
+     The longer line is up to 10.8em wide, so 9cqi (11.1em per column) fits it.
+     Re-measure if the headline text changes. */
+  .fn-hero h1 {
+    font-size: min(var(--fs-2xl), 9cqi);
+    white-space: nowrap;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+  .fn-hero .ticket {
+    margin-top: var(--space-3);
+  }
+}

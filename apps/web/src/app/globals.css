@@ -3,6 +3,7 @@
 @import "../styles/base.css";
 @import "../styles/components/nav.css";
 @import "../styles/components/footer.css";
+@import "../styles/components/hero.css";
 
 /* Theme is set by data-theme on <html> (stored as fn-theme), not by the OS. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
