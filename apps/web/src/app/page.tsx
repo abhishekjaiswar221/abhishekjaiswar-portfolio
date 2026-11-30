@@ -2,6 +2,7 @@ import { FieldEntries } from "@/components/entries/FieldEntries";
 import { Hero } from "@/components/hero/Hero";
 import { OwnProducts } from "@/components/products/OwnProducts";
 import { Services } from "@/components/services/Services";
+import { Testimonials } from "@/components/testimonials/Testimonials";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <FieldEntries />
       <OwnProducts />
       <Services />
+      <Testimonials />
     </main>
   );
 }

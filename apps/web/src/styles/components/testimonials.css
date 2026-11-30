@@ -1,0 +1,50 @@
+/* Testimonials (components/testimonials/Testimonials.tsx). Ported from
+   design/css/home.css: quotes clipped to the page at slight angles. */
+@layer components {
+  .clip-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .clipped {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    background: var(--paper-2);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-paper);
+  }
+  .clipped:nth-child(2) {
+    margin-top: var(--space-5);
+  }
+  /* same as the process cards: `rotate` survives the scroll reveal, desktop only */
+  @media (min-width: 860px) {
+    .clipped:nth-child(1) {
+      rotate: -1.2deg;
+    }
+    .clipped:nth-child(2) {
+      rotate: 1deg;
+    }
+    .clipped:nth-child(3) {
+      rotate: -0.6deg;
+    }
+  }
+  .clipped blockquote {
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+  .clipped figcaption {
+    display: grid;
+    font-size: var(--fs-sm);
+  }
+  @media (max-width: 859px) {
+    .clip-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-7);
+    }
+    .clipped:nth-child(2) {
+      margin-top: 0;
+    }
+  }
+}
