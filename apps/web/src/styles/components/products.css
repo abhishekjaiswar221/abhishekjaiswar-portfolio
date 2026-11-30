@@ -1,0 +1,41 @@
+/* Own products (components/products/OwnProducts.tsx). Ported from
+   design/css/home.css. */
+@layer components {
+  .ticket-card {
+    background: var(--paper-2);
+    border: 1.5px dashed var(--ink);
+    border-radius: var(--radius-m);
+    padding: var(--space-5);
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .product {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    justify-items: start;
+  }
+  .product h3 {
+    font-size: var(--fs-md);
+  }
+  .product p:not(.stamp) {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .product .stamp {
+    margin-top: var(--space-2);
+  }
+  @media (max-width: 959px) {
+    .product-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 479px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
