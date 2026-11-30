@@ -1,0 +1,74 @@
+/* Services (components/services/Services.tsx). Ported from design/css/home.css. */
+@layer components {
+  /* services are a plain list: name, then one sentence, a thin rule between rows */
+  .service-grid {
+    border-top: 1px solid var(--line);
+  }
+  .service {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: baseline;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .service h3 {
+    font-size: var(--fs-md);
+  }
+  .service p:last-child {
+    color: var(--ink-2);
+  }
+  @media (max-width: 639px) {
+    .service {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-1);
+    }
+    .service p:last-child {
+      font-size: var(--fs-sm);
+    }
+  }
+
+  /* the process stays as paper cards */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+  .step {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+    padding: var(--space-4);
+    background: var(--paper-2);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-paper);
+  }
+  /* tilt with `rotate`, not `transform`, so the scroll reveal cannot reset it; desktop only */
+  @media (min-width: 860px) {
+    .step:nth-child(odd) {
+      rotate: -1deg;
+    }
+    .step:nth-child(even) {
+      rotate: 1deg;
+    }
+  }
+  .step h3 {
+    font-size: var(--fs-md);
+  }
+  .step p {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  @media (max-width: 859px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 479px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+}
