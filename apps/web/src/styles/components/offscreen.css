@@ -1,0 +1,117 @@
+/* Off screen (components/offscreen/OffScreen.tsx). Ported from
+   design/css/home.css: travel photos, shows, a run week and a track. */
+@layer components {
+  .off-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+  .off-block h3 {
+    margin-bottom: var(--space-4);
+    color: var(--accent-ink);
+  }
+  .off-block .link {
+    display: inline-block;
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+  }
+  .off-travel {
+    grid-column: 1 / -1;
+  }
+  .photo-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+  .photo {
+    display: grid;
+    gap: var(--space-2);
+    padding: 8px 8px 10px;
+    background: var(--paper-2);
+    box-shadow: var(--shadow-paper);
+  }
+  /* tilts use rotate, so the reveal's transform can't reset them */
+  .photo:nth-child(1) {
+    rotate: -2deg;
+  }
+  .photo:nth-child(2) {
+    rotate: 1.5deg;
+  }
+  .photo:nth-child(3) {
+    rotate: -1deg;
+  }
+  .photo:nth-child(4) {
+    rotate: 2deg;
+  }
+  /* tape put on by hand, not stamped */
+  .photo:nth-child(2)::before {
+    transform: rotate(3deg);
+  }
+  .photo:nth-child(3)::before {
+    transform: rotate(-7deg);
+    margin-left: -44px;
+  }
+  .photo:nth-child(4)::before {
+    transform: rotate(5deg);
+    margin-left: -28px;
+  }
+  .photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .watch-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .watch-list li {
+    display: grid;
+    gap: 2px;
+  }
+  .week-total b {
+    font-size: var(--fs-xl);
+    letter-spacing: var(--tracking-tight);
+  }
+  .week-chart {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    align-items: end;
+    height: 96px;
+    margin-top: var(--space-4);
+  }
+  .bar {
+    position: relative;
+    display: grid;
+    align-content: end;
+    justify-items: center;
+    gap: 4px;
+    height: 100%;
+  }
+  .bar::before {
+    content: "";
+    width: 100%;
+    height: calc(var(--v) * 72px + 2px);
+    background: var(--hl);
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+  }
+  .now-track {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+  .now-track > span:last-child {
+    display: grid;
+  }
+  @media (max-width: 859px) {
+    .off-grid {
+      grid-template-columns: 1fr;
+    }
+    .photo-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}

@@ -1,0 +1,123 @@
+import type { CSSProperties } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { listening, photos, runWeek, watching } from "@/content/offscreen";
+
+const days = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+/* the tallest bar stands for 9 km */
+const chartTop = 9;
+
+export function OffScreen() {
+  const total = runWeek.km.reduce((sum, km) => sum + km, 0);
+  const runs = runWeek.km.filter(Boolean).length;
+
+  return (
+    <section
+      className="section"
+      id="offscreen"
+      aria-labelledby="offscreen-title"
+    >
+      <div className="wrap">
+        <header className="section-head" data-reveal>
+          <h2 id="offscreen-title">
+            When I&apos;m <em>not building</em>
+          </h2>
+          <p>
+            Travel, a camera, too much anime, early runs, and whatever is in my
+            headphones.
+          </p>
+        </header>
+        <div className="off-grid">
+          <div className="off-block off-travel" data-reveal>
+            <h3 className="mono">travel · photos</h3>
+            <div className="photo-row">
+              {photos.map((photo) => (
+                <figure key={photo.src} className="photo taped">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={1200}
+                    height={800}
+                    sizes="(max-width: 859px) 50vw, 280px"
+                  />
+                  <figcaption className="mono">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <div className="off-block ticket-card" data-reveal data-delay="60">
+            <h3 className="mono">watching</h3>
+            <ul className="watch-list">
+              {watching.map((show) => (
+                <li key={show.title}>
+                  <span>{show.title}</span>
+                  <span className="mono">{show.note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="off-block ticket-card" data-reveal data-delay="120">
+            <h3 className="mono">this week · running</h3>
+            <p className="week-total">
+              <b>{total} km</b>{" "}
+              <span className="mono">
+                {runs} runs · {runWeek.pace}
+              </span>
+            </p>
+            <ol
+              className="week-chart"
+              aria-label="Kilometres per day this week"
+            >
+              {runWeek.km.map((km, i) => (
+                <li
+                  key={days[i]}
+                  className="bar"
+                  style={{ "--v": km / chartTop } as CSSProperties}
+                >
+                  <span className="visually-hidden">
+                    {days[i]} {km ? `${km} km` : "rest"}
+                  </span>
+                  <span className="mono" aria-hidden="true">
+                    {days[i]?.[0]}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="off-block ticket-card" data-reveal data-delay="180">
+            <h3 className="mono">listening</h3>
+            <p className="now-track">
+              <span className="eq" aria-hidden="true">
+                <b />
+                <b />
+                <b />
+                <b />
+              </span>
+              <span>
+                <b>{listening.track}</b>
+                <span className="mono">{listening.artist}</span>
+              </span>
+            </p>
+            <p className="mono">
+              on repeat while I code ·{" "}
+              <Link className="link" href="/links">
+                the playlist
+              </Link>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
