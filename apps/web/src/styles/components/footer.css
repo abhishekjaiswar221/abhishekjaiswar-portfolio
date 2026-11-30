@@ -1,0 +1,41 @@
+/* Footer (components/footer/Footer.tsx). Ported from design/css/home.css. */
+@layer components {
+  .footer {
+    border-top: 1.5px dashed var(--line-strong);
+    padding-block: var(--space-7) var(--space-6);
+  }
+  .footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-5);
+    align-items: flex-end;
+    margin-top: var(--space-6);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .footer-links a:hover {
+    color: var(--accent-ink);
+  }
+  .footer-meta {
+    text-align: right;
+    display: grid;
+    gap: var(--space-1);
+  }
+  @media (max-width: 599px) {
+    .footer-meta {
+      text-align: left;
+    }
+  }
+}
