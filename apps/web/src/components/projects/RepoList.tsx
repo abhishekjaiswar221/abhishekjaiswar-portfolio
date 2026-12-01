@@ -1,0 +1,115 @@
+"use client";
+
+import { useEffect, useState, type CSSProperties } from "react";
+import {
+  formatMonth,
+  isRepoKind,
+  LANG_COLORS,
+  REPO_FILTERS,
+  type Repo,
+  type RepoKind,
+} from "@/content/repos";
+
+type Filter = RepoKind | "all";
+
+/* The hash picks the starting filter, so /projects#client opens on client
+   work. It is read after mount: the server renders everything. */
+function filterFromHash(): Filter {
+  const h = window.location.hash.slice(1);
+  return isRepoKind(h) ? h : "all";
+}
+
+export function RepoList({ repos }: { repos: Repo[] }) {
+  const [filter, setFilter] = useState<Filter>("all");
+
+  useEffect(() => {
+    const sync = () => setFilter(filterFromHash());
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  const n = repos.filter((r) => filter === "all" || r.kind === filter).length;
+
+  return (
+    <>
+      <div className="repo-bar">
+        <div className="repo-filter" role="group" aria-label="Show">
+          {REPO_FILTERS.map((f) => (
+            <button
+              key={f.kind}
+              type="button"
+              aria-pressed={filter === f.kind}
+              onClick={() => setFilter(f.kind)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <p className="repo-count mono" aria-live="polite">
+          {n} {n === 1 ? "project" : "projects"}
+        </p>
+      </div>
+      <ul className="repo-grid">
+        {repos.map((r) => (
+          <RepoCard
+            key={r.name}
+            repo={r}
+            hidden={filter !== "all" && r.kind !== filter}
+          />
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function OutLink({ href, label }: { href: string; label: string }) {
+  return (
+    <a className="link-mono" href={href} target="_blank" rel="noopener">
+      {label} ↗<span className="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+function RepoCard({ repo: r, hidden }: { repo: Repo; hidden: boolean }) {
+  const color = LANG_COLORS[r.language];
+  return (
+    <li className="repo paper-card" hidden={hidden}>
+      <div className="repo-top">
+        <h3>{r.name}</h3>
+        {r.archived && <p className="stamp is-archived">archived</p>}
+      </div>
+      <p className="repo-desc">{r.description}</p>
+      <ul className="repo-topics" aria-label="Topics">
+        {r.topics.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+      <p className="repo-meta">
+        <span className="lang">
+          <span
+            className="lang-dot"
+            style={color ? ({ "--lang": color } as CSSProperties) : {}}
+            aria-hidden="true"
+          />
+          {r.language}
+        </span>
+        {r.stars === null ? (
+          <span>private repo</span>
+        ) : (
+          <span>
+            <span aria-hidden="true">★</span> {r.stars}
+            <span className="visually-hidden"> stars</span>
+          </span>
+        )}
+        <span>updated {formatMonth(r.updated)}</span>
+      </p>
+      {(r.homepage || r.code) && (
+        <p className="repo-links">
+          {r.homepage && <OutLink href={r.homepage} label="live" />}
+          {r.code && <OutLink href={r.code} label="code" />}
+        </p>
+      )}
+    </li>
+  );
+}

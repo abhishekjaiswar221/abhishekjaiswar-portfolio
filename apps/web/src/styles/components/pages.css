@@ -1,0 +1,18 @@
+/* Shared by the inner pages (projects, notes, links, 404): the page head and
+   a tighter section. Ported from design/css/pages.css. */
+@layer components {
+  .page-head {
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 5.5rem) var(--space-6);
+  }
+  .page-head h1 {
+    font-size: var(--fs-2xl);
+    max-width: 16ch;
+    margin-top: var(--space-3);
+  }
+  .page-head .lede {
+    margin-top: var(--space-5);
+  }
+  .section--tight {
+    padding-block: var(--space-7);
+  }
+}
