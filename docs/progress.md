@@ -1,14 +1,20 @@
 # Portfolio v2: progress update
 
-As of 2026-12-01
+As of 2026-12-02
+
+## Where to resume
+
+Next is [step 2, the contact form](#2-make-the-contact-form-work). Saving messages to the admin inbox needs no new account. Email notifications need a Resend account and API key.
+
+To run the apps: `pnpm --filter web dev --port 3000` and `pnpm --filter admin dev --port 3001`.
 
 ## Summary
 
 Every page in the static Field Notebook design (`design/`) is now ported to `apps/web` (Next 16.4, React 19.2, Tailwind 4): the home page, projects, links, the notes index, the note post and the 404 page. All work is on branch `dev-v2`, one conventional commit per feature. Lint and typecheck pass, and each part was checked in the browser.
 
-`packages/db` holds the schema, three migrations and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) has the 20 tables, all three migrations and the current content. **The site now reads that content from the database**, and the admin tells it to rebuild its pages after a change. This was tested with a local production build, not yet on Cloudflare or with edits from a signed-in admin.
+`packages/db` holds the schema, three migrations and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) has the 20 tables, all three migrations and the current content. **The site now reads that content from the database**, and the admin tells it to rebuild its pages after a change. This was tested with a local production build, and on 2026-12-02 the owner confirmed that an admin change works on this PC. It has not been tried on Cloudflare.
 
-The admin app (`apps/admin`) can now edit all the content and read contact messages, but **nobody can sign in yet**: it needs a GitHub OAuth app (see [Admin](#admin)). Its screens have been tested against an in-memory database, not yet with a real sign-in on the live one.
+The admin app (`apps/admin`) can edit all the content and read contact messages. **GitHub sign-in is set up on this PC** (see [Admin](#admin)). Not every editing screen has been tried on the live database yet. The R2 settings are filled in too, but image uploads are not built, so the connection to R2 is untested.
 
 The site is not ready to launch. Much of the content is still placeholder, and **the contact form does not send anything yet**: it checks the fields and shows a thank-you.
 
@@ -129,6 +135,8 @@ Two limits: images are entered as a path or address, with no upload yet, and no 
 
 ### First-time setup
 
+This is done on this PC. These steps are for setting up another machine.
+
 1. On GitHub, open Settings, Developer settings, OAuth Apps, New OAuth App. Homepage URL: `http://localhost:3001`. Callback URL: `http://localhost:3001/api/auth/callback/github`.
 2. Copy the client ID, then generate a client secret.
 3. Open `https://api.github.com/users/<username>` and copy the number in the `id` field.
@@ -139,7 +147,7 @@ An OAuth app has one callback URL, so the deployed admin needs a second app and 
 
 ## Before launch
 
-The two biggest items are the contact form, which loses every message, and the testimonials, which are invented quotes. Apart from the form, replace the content in the admin once you can sign in.
+The two biggest items are the contact form, which loses every message, and the testimonials, which are invented quotes. Apart from the form, replace the content in the admin.
 
 - [ ] Make the contact form send (`components/contact/ContactForm.tsx`)
 - [ ] Replace the placeholder contact email (Footer and contact)
@@ -157,7 +165,7 @@ The globe calls two outside services from the visitor's browser, as in the desig
 
 ## Next up
 
-In order. Step 1 is done. Step 2 doesn't depend on the admin sign-in.
+In order. Step 1 is done, and so is the sign-in setup in step 3.
 
 ### 1. Read the site from the database (done)
 
@@ -182,12 +190,12 @@ On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot 
 
 ### 3. Admin sign-in
 
-- [ ] Create the GitHub OAuth app and fill in the three empty values (see [First-time setup](#first-time-setup))
+- [x] Create the GitHub OAuth app and fill in its three values (see [First-time setup](#first-time-setup))
 - [ ] Try every editing screen and the inbox on the live database
 
 ### 4. Images and outside services
 
-- [ ] Upload images from the admin to Cloudflare R2, and let the site load them
+- [ ] Upload images from the admin to Cloudflare R2, and let the site load them. The five R2 settings are in `apps/admin/.env.local`. When testing, check that the bucket's CORS rule allows `PUT` with `Content-Type` from `http://localhost:3001`
 - [ ] Show live repos from GitHub on the projects page
 - [ ] Fill the running week from Strava
 - [ ] Set up booking with Cal.com
@@ -204,7 +212,7 @@ The track on repeat and the watching list stay hand-edited for now.
 - [ ] Create a second GitHub OAuth app for the deployed admin
 - [ ] Add Cloudflare Web Analytics
 
-The content under [Before launch](#before-launch) can be replaced at any point after sign-in works. Editing the files in `apps/web/scripts` doesn't change a database that already has content.
+The content under [Before launch](#before-launch) can be replaced in the admin at any point. Editing the files in `apps/web/scripts` doesn't change a database that already has content.
 
 ## Gaps
 
