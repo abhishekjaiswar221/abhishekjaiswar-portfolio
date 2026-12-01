@@ -12,3 +12,5 @@ next-env.d.ts
 design
 # written by drizzle-kit
 packages/db/migrations
+# note bodies are content; keep their code samples as written
+apps/web/scripts/notes
