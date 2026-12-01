@@ -6,7 +6,7 @@ As of 2026-12-01
 
 Every page in the static Field Notebook design (`design/`) is now ported to `apps/web` (Next 16.3, React 19.2, Tailwind 4): the home page, projects, links, the notes index, the note post and the 404 page. All work is on branch `dev-v2`, one conventional commit per feature. Lint and typecheck pass, and each part was checked in the browser.
 
-The database stage has started. `packages/db` holds the schema, the first migration and a seed script, all tested against an in-memory Postgres. No real database exists yet, and the site still reads its content from `src/content`.
+The database stage has started. `packages/db` holds the schema, the first migration and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) now has the 16 tables and the current content, loaded on 2026-12-01. The site still reads from `src/content`, so edits to the database don't show on the site yet.
 
 The site is not ready to launch. Much of the content is still placeholder, and **the contact form does not send anything yet**: it checks the fields and shows a thank-you.
 
@@ -76,6 +76,8 @@ All content has a table in `packages/db/src/schema`. Values that exist once (her
 
 The last two need `DATABASE_URL` in `packages/db/.env` (see `.env.example` beside it).
 
+If a command fails to connect with `ENOTFOUND`, check the network's DNS. The home router's DNS (Reliance) refused Neon's database addresses, so this PC uses 1.1.1.1 and 1.0.0.1.
+
 ## Before launch
 
 The two biggest items are the contact form, which loses every message, and the testimonials, which are invented quotes.
@@ -98,10 +100,9 @@ The globe calls two outside services from the visitor's browser, as in the desig
 
 What remains is the rest of the backend and release work.
 
-1. Create the Neon database, then run `migrate` and `seed`
-2. The admin app with GitHub sign-in
-3. Have the site read from the database, and move images to R2
-4. Contact sending with Resend, booking with Cal.com, live repos from GitHub
-5. Deployment to Cloudflare with OpenNext
+1. The admin app with GitHub sign-in
+2. Have the site read from the database, and move images to R2
+3. Contact sending with Resend, booking with Cal.com, live repos from GitHub
+4. Deployment to Cloudflare with OpenNext
 
 On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot be evaluated when a page is requested. Bodies are therefore stored as plain Markdown, which can be rendered without `eval`. The one written note needs nothing that Markdown lacks.
