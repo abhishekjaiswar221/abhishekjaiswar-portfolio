@@ -10,3 +10,5 @@ node_modules
 pnpm-lock.yaml
 next-env.d.ts
 design
+# written by drizzle-kit
+packages/db/migrations

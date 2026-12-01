@@ -5,7 +5,8 @@
   "license": "UNLICENSED",
   "type": "module",
   "exports": {
-    "./next": "./next.js"
+    "./next": "./next.js",
+    "./library": "./library.js"
   },
   "dependencies": {
     "eslint-config-next": "16.3.0",
