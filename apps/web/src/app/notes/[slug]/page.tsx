@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { noteBodies } from "@/content/note-bodies";
+import { NoteBody } from "@/components/notes/NoteBody";
 import { getNote, getNotes } from "@/lib/data";
 import { formatNoteDate } from "@/lib/format";
 import { nextNote } from "@/lib/notes";
 
-/* only the notes that exist; any other slug is a 404 */
-export const dynamicParams = false;
-
+/* The published notes are rendered at build time. One published later is
+   rendered when first asked for, and any other address is a 404. */
 export async function generateStaticParams() {
   return (await getNotes()).map((n) => ({ slug: n.slug }));
 }
@@ -29,7 +28,7 @@ export async function generateMetadata({
       publishedTime: note.date,
     },
     /* keep unwritten notes out of search results */
-    robots: noteBodies[slug] ? undefined : { index: false },
+    robots: note.body ? undefined : { index: false },
   };
 }
 
@@ -37,7 +36,6 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
   const { slug } = await params;
   const note = await getNote(slug);
   if (!note) notFound();
-  const body = noteBodies[slug];
   const next = nextNote(await getNotes(), slug);
   /* the arrow stays on the same line as the title's last word */
   const lastWord = next ? next.title.lastIndexOf(" ") + 1 : 0;
@@ -54,16 +52,18 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
         </p>
         <h1>{note.title}</h1>
         <div className="prose notebook-page">
-          {body?.content ?? (
+          {note.body ? (
+            <NoteBody source={note.body} />
+          ) : (
             <>
               <p>{note.summary}</p>
               <p>I haven&apos;t written this one up yet.</p>
             </>
           )}
         </div>
-        {body && (
+        {note.body && (
           <aside className="post-cta ticket-card">
-            <p>{body.cta}</p>
+            {note.cta && <p>{note.cta}</p>}
             <Link className="btn btn--primary" href="/#contact">
               Let&apos;s build yours
             </Link>

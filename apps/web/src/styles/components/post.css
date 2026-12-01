@@ -32,6 +32,43 @@
     font-size: var(--fs-lg);
     margin-top: var(--space-5);
   }
+  .prose h3 {
+    font-size: var(--fs-intro);
+    margin-top: var(--space-3);
+  }
+  .prose ul,
+  .prose ol {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li > ul,
+  .prose li > ol {
+    margin-top: var(--space-2);
+  }
+  .prose hr {
+    border-top: 1px dashed var(--line-strong);
+  }
+  .prose-table {
+    overflow-x: auto;
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm);
+  }
+  .prose th,
+  .prose td {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line-strong);
+    text-align: left;
+  }
   .prose blockquote {
     padding: var(--space-3) var(--space-4);
     border-left: 4px solid var(--hl);
