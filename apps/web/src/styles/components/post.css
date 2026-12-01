@@ -1,0 +1,113 @@
+/* Note post page (app/notes/[slug]) and the prose its body is written in.
+   Ported from design/css/pages.css. */
+@layer components {
+  .post {
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--space-section);
+  }
+  .post-col {
+    max-width: calc(var(--prose) + 2 * var(--gutter));
+  }
+  .post h1 {
+    font-size: var(--fs-xl);
+    margin: var(--space-3) 0 var(--space-6);
+  }
+  .post-meta {
+    margin-top: var(--space-5);
+  }
+  .notebook-page {
+    padding: var(--space-6);
+    background-color: var(--paper-2);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-paper);
+  }
+  /* minmax(0, 1fr) lets a long code line scroll instead of widening the page */
+  .prose {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    font-size: var(--fs-intro);
+    line-height: 1.75;
+  }
+  .prose h2 {
+    font-size: var(--fs-lg);
+    margin-top: var(--space-5);
+  }
+  .prose blockquote {
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--hl);
+    background: color-mix(in srgb, var(--hl) 18%, transparent);
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+  }
+  .prose pre {
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    overflow-x: auto;
+    background: #1e1c1a;
+    color: #efe9dd;
+    border-radius: var(--radius-m);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+  }
+  :root[data-theme="dark"] .prose pre {
+    background: #121110;
+    border: 1px solid var(--line);
+  }
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+  .prose :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--paper);
+  }
+  .prose figure {
+    display: grid;
+    gap: var(--space-2);
+    margin-block: var(--space-4);
+  }
+  .prose figure .ph {
+    aspect-ratio: 16 / 10;
+    overflow: visible;
+  }
+  .post-cta {
+    margin-top: var(--space-7);
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+  .next-project {
+    display: grid;
+    gap: var(--space-2);
+    min-height: 44px;
+  }
+  .post .next-project {
+    margin-top: var(--space-6);
+  }
+  .next-project:hover .next-name {
+    color: var(--accent-ink);
+  }
+  .next-name {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+  }
+  .next-tail {
+    white-space: nowrap;
+  }
+  .next-arrow {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .next-project:hover .next-arrow,
+  .next-project:focus-visible .next-arrow {
+    transform: translateX(6px);
+  }
+  @media (max-width: 599px) {
+    .notebook-page {
+      padding: var(--space-4);
+    }
+  }
+}

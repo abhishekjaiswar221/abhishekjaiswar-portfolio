@@ -19,6 +19,7 @@
 @import "../styles/components/pages.css";
 @import "../styles/components/projects.css";
 @import "../styles/components/links.css";
+@import "../styles/components/post.css";
 
 /* Theme is set by data-theme on <html> (stored as fn-theme), not by the OS. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
