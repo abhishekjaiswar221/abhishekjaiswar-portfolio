@@ -10,3 +10,9 @@ export const socials: Social[] = [
 ];
 
 export const footerLine = "kept in Pune, one page at a time";
+
+/* Placeholder address from the design; replace with the real inbox. */
+export const contactEmail = "hello@abhishekjaiswar.dev";
+
+/* No booking page yet (Cal.com is planned), so "book a call" opens an email. */
+export const bookCallHref = `mailto:${contactEmail}?subject=${encodeURIComponent("Book a 30-min call")}`;

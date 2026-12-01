@@ -1,4 +1,5 @@
 import { FieldEntries } from "@/components/entries/FieldEntries";
+import { Contact } from "@/components/contact/Contact";
 import { Experience } from "@/components/experience/Experience";
 import { Globe } from "@/components/globe/Globe";
 import { Hero } from "@/components/hero/Hero";
@@ -22,6 +23,7 @@ export default function Home() {
       <OffScreen />
       <Globe />
       <Notes />
+      <Contact />
     </main>
   );
 }
