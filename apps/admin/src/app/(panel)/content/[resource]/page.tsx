@@ -4,6 +4,7 @@ import { EntryList } from "@/components/content/EntryList";
 import { PageHeader } from "@/components/content/PageHeader";
 import { Button } from "@/components/ui/button";
 import { requireResource } from "@/lib/content/guard";
+import { siteBehind } from "@/lib/content/notices";
 import { findResource } from "@/lib/content/resources";
 import { listEntries } from "@/lib/content/store";
 import { getDb } from "@/lib/db";
@@ -18,13 +19,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ListPage({ params, searchParams }: Props) {
   const resource = await requireResource(params);
   const rows = await listEntries(getDb(), resource);
-  const { saved, deleted } = await searchParams;
+  const { saved, deleted, site } = await searchParams;
   const savedRow = rows.find((row) => String(row.id) === saved);
-  const status = savedRow
+  const change = savedRow
     ? `Saved “${resource.summary(savedRow).title}”.`
     : deleted
       ? `The ${resource.noun} was deleted.`
       : null;
+  const behind = site === "stale" ? siteBehind : null;
+  const status = [change, behind].filter(Boolean).join(" ") || null;
   const newHref = `/content/${resource.slug}/new`;
 
   return (

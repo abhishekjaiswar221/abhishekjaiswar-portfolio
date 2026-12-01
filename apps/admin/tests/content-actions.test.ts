@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   db: undefined as unknown,
   revalidatePath: vi.fn(),
   refresh: vi.fn(),
+  refreshSite: vi.fn(async () => true),
 }));
 
 /* like Next's redirect(), these stop the action by throwing */
@@ -29,6 +30,7 @@ vi.mock("next/cache", () => ({
   refresh: mocks.refresh,
 }));
 vi.mock("@/lib/db", () => ({ getDb: () => mocks.db }));
+vi.mock("@/lib/site", () => ({ refreshSite: mocks.refreshSite }));
 vi.mock("@/lib/auth/dal", () => ({
   requireAdmin: async () => {
     if (!mocks.signedIn) throw new Error("redirect /sign-in");
@@ -158,6 +160,46 @@ describe("deleting and ordering", () => {
     await reorderEntry("testimonials", id, "sideways" as "up");
 
     expect(mocks.refresh).not.toHaveBeenCalled();
+  });
+});
+
+describe("the public site", () => {
+  test("is told after a save, a move and a delete", async () => {
+    await createEntry(testDb.db, resource, good);
+    await expect(
+      saveEntry("testimonials", null, {}, form({ ...good, name: "Ravi" })),
+    ).rejects.toThrow("redirect");
+    const [, second] = await rows();
+    await reorderEntry("testimonials", second!.id as number, "up");
+    await expect(
+      removeEntry("testimonials", second!.id as number),
+    ).rejects.toThrow("redirect");
+
+    expect(mocks.refreshSite).toHaveBeenCalledTimes(3);
+  });
+
+  test("that did not hear is mentioned, and the change is kept", async () => {
+    mocks.refreshSite.mockResolvedValueOnce(false);
+    await expect(
+      saveEntry("testimonials", null, {}, form(good)),
+    ).rejects.toThrow(/\?saved=\d+&site=stale$/);
+    const [first] = await rows();
+    const second = await createEntry(testDb.db, resource, {
+      ...good,
+      name: "Ravi",
+    });
+
+    mocks.refreshSite.mockResolvedValueOnce(false);
+    await expect(reorderEntry("testimonials", second, "up")).rejects.toThrow(
+      "redirect /content/testimonials?site=stale",
+    );
+
+    mocks.refreshSite.mockResolvedValueOnce(false);
+    await expect(
+      removeEntry("testimonials", first!.id as number),
+    ).rejects.toThrow("?deleted=1&site=stale");
+
+    expect((await rows()).map((row) => row.name)).toEqual(["Ravi"]);
   });
 });
 

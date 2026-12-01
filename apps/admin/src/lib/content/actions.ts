@@ -6,8 +6,10 @@ import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/dal";
 import { getDb } from "@/lib/db";
+import { refreshSite } from "@/lib/site";
 import type { FormState } from "./fields";
 import { fieldErrors, parseId, readForm } from "./form";
+import { siteBehind } from "./notices";
 import { findResource } from "./resources";
 import { findSetting } from "./settings";
 import {
@@ -26,6 +28,16 @@ function resourceFor(slug: string) {
 }
 
 const gone = "This entry no longer exists. It may have been deleted.";
+
+/* After any change: the admin's own screens, then the public site. The answer is
+   whether the site heard. */
+async function publish() {
+  revalidatePath("/", "layout");
+  return refreshSite();
+}
+
+/* added to a list's address, which then says the site is behind */
+const staleFlag = (told: boolean) => (told ? "" : "&site=stale");
 
 /* id is null for a new entry */
 export async function saveEntry(
@@ -57,8 +69,8 @@ export async function saveEntry(
     if (!field) throw error;
     return { errors: { [field]: "Another entry already uses this." }, values };
   }
-  revalidatePath("/", "layout");
-  redirect(`/content/${resource.slug}?saved=${saved}`);
+  const told = await publish();
+  redirect(`/content/${resource.slug}?saved=${saved}${staleFlag(told)}`);
 }
 
 /* stays on the form, which then says it was saved */
@@ -75,8 +87,11 @@ export async function saveSettings(
   if (!parsed.success) return { errors: fieldErrors(parsed.error), values };
 
   await saveSetting(getDb(), setting.key, parsed.data);
-  revalidatePath("/", "layout");
-  return { notice: "Saved.", values: setting.toValues(parsed.data) };
+  const told = await publish();
+  return {
+    notice: told ? "Saved." : `Saved. ${siteBehind}`,
+    values: setting.toValues(parsed.data),
+  };
 }
 
 export async function removeEntry(slug: string, id: number) {
@@ -84,8 +99,8 @@ export async function removeEntry(slug: string, id: number) {
   const resource = resourceFor(slug);
   const rowId = parseId(id);
   if (rowId !== null) await deleteEntry(getDb(), resource, rowId);
-  revalidatePath("/", "layout");
-  redirect(`/content/${resource.slug}?deleted=1`);
+  const told = await publish();
+  redirect(`/content/${resource.slug}?deleted=1${staleFlag(told)}`);
 }
 
 export async function reorderEntry(
@@ -98,5 +113,6 @@ export async function reorderEntry(
   const rowId = parseId(id);
   if (rowId === null || (direction !== "up" && direction !== "down")) return;
   await moveEntry(getDb(), resource, rowId, direction);
+  if (!(await publish())) redirect(`/content/${resource.slug}?site=stale`);
   refresh();
 }
