@@ -12,7 +12,9 @@ type Base = {
 
 export type Field = Base &
   (
-    | { kind: "text" | "number" | "date" | "url" | "colour" | "list" }
+    | { kind: "text" | "date" | "url" | "colour" | "list" }
+    /* `signed` for values that can be below zero */
+    | { kind: "number"; signed?: boolean }
     | { kind: "textarea" | "lines"; rows?: number }
     | { kind: "select"; options: readonly Option[] }
     | { kind: "checkbox" }

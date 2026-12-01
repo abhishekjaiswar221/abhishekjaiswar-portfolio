@@ -62,7 +62,8 @@ function control(
       return (
         <Input
           {...shared}
-          inputMode="decimal"
+          /* phone number pads have no minus key */
+          inputMode={field.signed ? "text" : "decimal"}
           defaultValue={value}
           className={`${height} tabular-nums sm:w-48`}
         />

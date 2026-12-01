@@ -1,4 +1,6 @@
 import type { Resource } from "../resource";
+import { photosResource, pinsResource, watchingResource } from "./life";
+import { linksResource, socialsResource } from "./site";
 import {
   jobsResource,
   processResource,
@@ -24,6 +26,14 @@ export const sections: { title: string; resources: Resource[] }[] = [
       jobsResource,
       toolsResource,
     ],
+  },
+  {
+    title: "Life",
+    resources: [photosResource, watchingResource, pinsResource],
+  },
+  {
+    title: "Site",
+    resources: [socialsResource, linksResource],
   },
 ];
 

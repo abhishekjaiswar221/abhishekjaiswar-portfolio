@@ -22,6 +22,7 @@ import { asc, desc } from "drizzle-orm";
 import { formatMonth } from "@/lib/format";
 import type { Option } from "../fields";
 import { defineResource } from "../resource";
+import { imageHelp } from "./shared";
 
 /* an option per stored value, worded the same way */
 const options = (...values: string[]): Option[] =>
@@ -88,7 +89,7 @@ export const projectsResource = defineResource({
       name: "shot",
       label: "Screenshot",
       kind: "url",
-      help: "A .webp image: a path such as /img/name.webp, or an https:// address.",
+      help: imageHelp,
     },
     { name: "siteUrl", label: "Live site", kind: "url", optional: true },
     { name: "codeUrl", label: "Source code", kind: "url", optional: true },
@@ -208,7 +209,7 @@ export const jobsResource = defineResource({
       name: "logoSrc",
       label: "Logo",
       kind: "url",
-      help: "A .webp image: a path such as /img/name.webp, or an https:// address.",
+      help: imageHelp,
     },
     {
       name: "logoWidth",

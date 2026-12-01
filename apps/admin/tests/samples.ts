@@ -55,4 +55,20 @@ export const samples: Record<string, FormValues> = {
   services: { title: "Product builds", text: "From sketch to live." },
   process: { title: "Talk", text: "We agree what done means." },
   testimonials: { quote: "Great work", name: "Asha", role: "Founder" },
+  photos: {
+    src: "/img/photo-goa.webp",
+    alt: "Sunset on a beach in Goa",
+    caption: "goa · 2023",
+  },
+  watching: { title: "Perfect Days", note: "film · loved it" },
+  pins: {
+    name: "Bali",
+    year: "2024",
+    lat: "-8.41",
+    lon: "115.19",
+    photo: "/img/photo-placeholder.webp",
+    note: "Ran my first half marathon here.",
+  },
+  socials: { label: "GitHub", href: "https://github.com/someone" },
+  links: { title: "notes", sub: "what I learn building", href: "/notes" },
 };
