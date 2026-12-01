@@ -6,7 +6,9 @@ As of 2026-12-01
 
 Every page in the static Field Notebook design (`design/`) is now ported to `apps/web` (Next 16.3, React 19.2, Tailwind 4): the home page, projects, links, the notes index, the note post and the 404 page. All work is on branch `dev-v2`, one conventional commit per feature. Lint and typecheck pass, and each part was checked in the browser.
 
-The database stage has started. `packages/db` holds the schema, the first migration and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) now has the 16 tables and the current content, loaded on 2026-12-01. The site still reads from `src/content`, so edits to the database don't show on the site yet.
+`packages/db` holds the schema, two migrations and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) has the 20 tables and the current content, loaded on 2026-12-01. The site still reads from `src/content`, so edits to the database don't show on the site yet.
+
+The admin app (`apps/admin`) now has GitHub sign-in, but **nobody can sign in yet**: it needs a GitHub OAuth app (see [Admin](#admin)). It has no editing screens.
 
 The site is not ready to launch. Much of the content is still placeholder, and **the contact form does not send anything yet**: it checks the fields and shows a thank-you.
 
@@ -18,6 +20,7 @@ Newest first.
 
 | Commit                | Part           | What it does                                                                       |
 | --------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| `f33131b`             | Admin sign-in  | GitHub sign-in for one account only, with sign-in tables and flow tests            |
 | `8eb9958`             | Tooling fix    | The commit hook leaves migrations and note bodies as written                       |
 | `f2b53e2`             | Seed script    | Loads the current content into the database, filling only empty tables             |
 | `911101f`             | Database       | Drizzle schema for all content, Neon client, first migration, tests                |
@@ -64,19 +67,33 @@ Content is kept apart from layout, so it can move to the admin database later.
 
 ## Database
 
-All content has a table in `packages/db/src/schema`. Values that exist once (hero copy, footer line, contact email, the track on repeat, the running week, the timeline axis) are rows in `settings`. Note bodies are stored as Markdown. Sign-in tables will be added with the admin app.
+All content has a table in `packages/db/src/schema`. Values that exist once (hero copy, footer line, contact email, the track on repeat, the running week, the timeline axis) are rows in `settings`. Note bodies are stored as Markdown. The sign-in tables are in `schema/auth.ts`.
 
-| Command                            | What it does                                    |
-| ---------------------------------- | ----------------------------------------------- |
-| `pnpm test`                        | Applies the migrations to an in-memory database |
-| `pnpm --filter web seed --dry-run` | Loads the content into an in-memory database    |
-| `pnpm --filter @repo/db generate`  | Writes a migration after a schema change        |
-| `pnpm --filter @repo/db migrate`   | Applies migrations to the database in `.env`    |
-| `pnpm --filter web seed`           | Loads the content into that database            |
+| Command                            | What it does                                   |
+| ---------------------------------- | ---------------------------------------------- |
+| `pnpm test`                        | Tests the database schema and the sign-in flow |
+| `pnpm --filter web seed --dry-run` | Loads the content into an in-memory database   |
+| `pnpm --filter @repo/db generate`  | Writes a migration after a schema change       |
+| `pnpm --filter @repo/db migrate`   | Applies migrations to the database in `.env`   |
+| `pnpm --filter web seed`           | Loads the content into that database           |
 
 The last two need `DATABASE_URL` in `packages/db/.env` (see `.env.example` beside it).
 
 If a command fails to connect with `ENOTFOUND`, check the network's DNS. The home router's DNS (Reliance) refused Neon's database addresses, so this PC uses 1.1.1.1 and 1.0.0.1.
+
+## Admin
+
+Only one GitHub account can get in, matched on its numeric id, which stays the same if the username changes. The check runs before a user is created, on every later sign-in, and again on every page. Each new page, server action or query must start with `requireAdmin()` from `src/lib/auth/dal.ts`.
+
+First-time setup:
+
+1. On GitHub, open Settings, Developer settings, OAuth Apps, New OAuth App. Homepage URL: `http://localhost:3001`. Callback URL: `http://localhost:3001/api/auth/callback/github`.
+2. Copy the client ID, then generate a client secret.
+3. Open `https://api.github.com/users/<username>` and copy the number in the `id` field.
+4. Put the three values in `apps/admin/.env.local` as `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `ADMIN_GITHUB_ID`. The database address and the cookie secret are already there.
+5. Run `pnpm --filter admin dev --port 3001` and open `http://localhost:3001`.
+
+An OAuth app has one callback URL, so the deployed admin needs a second app and its own values. `.env.example` explains every setting.
 
 ## Before launch
 
@@ -100,7 +117,7 @@ The globe calls two outside services from the visitor's browser, as in the desig
 
 What remains is the rest of the backend and release work.
 
-1. The admin app with GitHub sign-in
+1. Editing screens in the admin app for every kind of content
 2. Have the site read from the database, and move images to R2
 3. Contact sending with Resend, booking with Cal.com, live repos from GitHub
 4. Deployment to Cloudflare with OpenNext
