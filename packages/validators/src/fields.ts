@@ -93,7 +93,7 @@ export const commaList = ({ min = 0, max = 20 } = {}) =>
     );
 
 /* one item per line, for values that hold commas themselves */
-export const lines = <T extends z.ZodType<string, string>>(
+export const lines = <T extends z.ZodType<unknown, string>>(
   item: T,
   { min = 0, max = 40 } = {},
 ) =>

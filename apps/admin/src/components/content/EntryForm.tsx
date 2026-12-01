@@ -1,9 +1,15 @@
 "use client";
 
-/* The form for any resource. Submitting by hand keeps what was typed: React
-   would otherwise reset the fields after the action. */
+/* The form for any resource or setting. Submitting by hand keeps what was
+   typed: React would otherwise reset the fields after the action. */
 import Link from "next/link";
-import { startTransition, useActionState, useEffect, useRef } from "react";
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Button } from "@/components/ui/button";
 import type { Field, FormState, FormValues } from "@/lib/content/fields";
 import { FieldControl } from "./FieldControl";
@@ -18,11 +24,15 @@ export function EntryForm({
   fields: readonly Field[];
   values: FormValues;
   action: (state: FormState, data: FormData) => Promise<FormState>;
-  cancelHref: string;
+  /* leave out where there is nowhere to go back to */
+  cancelHref?: string;
   submitLabel: string;
 }) {
   const [state, formAction, pending] = useActionState(action, {});
   const form = useRef<HTMLFormElement>(null);
+  /* "Saved." stops being true once something is changed */
+  const [changed, setChanged] = useState<FormState>();
+  const notice = pending || changed === state ? null : state.notice;
 
   useEffect(() => {
     form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
@@ -37,6 +47,7 @@ export function EntryForm({
       ref={form}
       action={formAction}
       noValidate
+      onInput={() => setChanged(state)}
       onSubmit={(event) => {
         event.preventDefault();
         if (pending) return;
@@ -59,13 +70,19 @@ export function EntryForm({
             {problem}
           </p>
         )}
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
           <Button type="submit" aria-disabled={pending} className="h-11 sm:h-9">
             {pending ? "Saving…" : submitLabel}
           </Button>
-          <Button asChild variant="ghost" className="h-11 sm:h-9">
-            <Link href={cancelHref}>Cancel</Link>
-          </Button>
+          {cancelHref && (
+            <Button asChild variant="ghost" className="h-11 sm:h-9">
+              <Link href={cancelHref}>Cancel</Link>
+            </Button>
+          )}
+          {/* always here, so screen readers notice when the text arrives */}
+          <p role="status" className="text-sm font-medium">
+            {notice}
+          </p>
         </div>
       </div>
     </form>

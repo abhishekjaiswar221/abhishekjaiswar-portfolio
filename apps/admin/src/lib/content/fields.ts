@@ -28,6 +28,8 @@ export type FormState = {
   errors?: Record<string, string>;
   /* a problem that belongs to no single field */
   message?: string;
+  /* good news from a form that stays on screen */
+  notice?: string;
   /* what was typed, so a rejected form keeps it */
   values?: FormValues;
 };

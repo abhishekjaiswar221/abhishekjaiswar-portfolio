@@ -1,0 +1,161 @@
+/* The values that exist once: for each, its form and how the stored value reads
+   back into it. */
+import type { SettingKey, Settings } from "@repo/db";
+import {
+  heroSchema,
+  listeningSchema,
+  runWeekSchema,
+  siteDetailsSchema,
+  timelineAxisSchema,
+  weekDays,
+} from "@repo/validators";
+import type { z } from "zod";
+import type { Field, FormValues } from "./fields";
+
+type Definition<K extends SettingKey> = {
+  key: K;
+  /* the URL segment */
+  slug: string;
+  title: string;
+  /* where it shows on the site */
+  place: string;
+  fields: readonly Field[];
+  schema: z.ZodType<Settings[K]>;
+  toValues(value: Settings[K]): FormValues;
+};
+
+export type SettingForm = Definition<SettingKey>;
+
+/* checks the schema against the stored shape, then forgets which key it is */
+const defineSetting = <K extends SettingKey>(definition: Definition<K>) =>
+  definition as unknown as SettingForm;
+
+const capitalised = (word: string) => word[0]!.toUpperCase() + word.slice(1);
+
+/* the order here is the order in the sidebar */
+export const settingForms: SettingForm[] = [
+  defineSetting({
+    key: "hero",
+    slug: "hero",
+    title: "Hero",
+    place: "Top of the home page; the ticket also shows on the links page",
+    schema: heroSchema,
+    fields: [
+      {
+        name: "status",
+        label: "Status line",
+        kind: "text",
+        help: "Whether you are open for work, and from when.",
+      },
+      { name: "lede", label: "Introduction", kind: "textarea", rows: 3 },
+      {
+        name: "ticket",
+        label: "Ticket",
+        kind: "lines",
+        rows: 4,
+        help: "One item per line, written label | value. A third part prints after the value. The links page leaves out “this week”.",
+      },
+    ],
+    toValues: ({ status, lede, ticket }) => ({
+      status,
+      lede,
+      ticket: ticket
+        .map(({ label, value, after }) =>
+          [label, value, after].filter(Boolean).join(" | "),
+        )
+        .join("\n"),
+    }),
+  }),
+  defineSetting({
+    key: "site",
+    slug: "site",
+    title: "Footer and contact",
+    place: "Footer, contact section and links page",
+    schema: siteDetailsSchema,
+    fields: [
+      { name: "footerLine", label: "Footer line", kind: "text" },
+      {
+        name: "contactEmail",
+        label: "Contact email",
+        kind: "text",
+        help: "Shown on the site for visitors to copy or write to.",
+      },
+      {
+        name: "linksBio",
+        label: "Links page introduction",
+        kind: "textarea",
+        rows: 3,
+      },
+    ],
+    toValues: (value) => ({ ...value }),
+  }),
+  defineSetting({
+    key: "listening",
+    slug: "listening",
+    title: "Listening",
+    place: "The listening card on the home page",
+    schema: listeningSchema,
+    fields: [
+      { name: "track", label: "Track", kind: "text" },
+      { name: "artist", label: "Artist", kind: "text" },
+    ],
+    toValues: (value) => ({ ...value }),
+  }),
+  defineSetting({
+    key: "runWeek",
+    slug: "running",
+    title: "Running",
+    place: "The running chart on the home page; 0 is a rest day",
+    schema: runWeekSchema,
+    fields: [
+      ...weekDays.map((day) => ({
+        name: day,
+        label: `${capitalised(day)}, km`,
+        kind: "number" as const,
+      })),
+      {
+        name: "pace",
+        label: "Pace",
+        kind: "text",
+        help: "Such as 5:42 /km.",
+      },
+    ],
+    toValues: ({ km, pace }) => ({
+      ...Object.fromEntries(
+        weekDays.map((day, index) => [day, String(km[index] ?? 0)]),
+      ),
+      pace,
+    }),
+  }),
+  defineSetting({
+    key: "timelineAxis",
+    slug: "timeline",
+    title: "Timeline",
+    place: "The years under the experience timeline on the home page",
+    schema: timelineAxisSchema,
+    fields: [
+      { name: "from", label: "First year", kind: "number" },
+      {
+        name: "to",
+        label: "Last year",
+        kind: "number",
+        help: "The right-hand end of the timeline.",
+      },
+      {
+        name: "labels",
+        label: "Labels",
+        kind: "list",
+        help: "Spread evenly under the timeline, such as 2019, 2022, now.",
+      },
+    ],
+    toValues: ({ from, to, labels }) => ({
+      from: String(from),
+      to: String(to),
+      labels: labels.join(", "),
+    }),
+  }),
+];
+
+/* a slug comes from a URL or a form, so it may be anything */
+export const findSetting = (slug: string) =>
+  settingForms.find((setting) => setting.slug === slug) ?? null;

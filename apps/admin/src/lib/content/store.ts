@@ -1,5 +1,11 @@
-/* Reads and writes for any resource. Callers check who is asking. */
-import type { Database } from "@repo/db";
+/* Reads and writes for any resource, and for settings. Callers check who is
+   asking. */
+import {
+  type Database,
+  type SettingKey,
+  type Settings,
+  settings,
+} from "@repo/db";
 import { asc, count, eq, inArray, max, sql } from "drizzle-orm";
 import type { Resource, Row } from "./resource";
 
@@ -121,6 +127,30 @@ export async function moveEntry(
       ),
     );
   return true;
+}
+
+export async function listSettings(db: Database) {
+  return db.select().from(settings);
+}
+
+/* null until it has been saved once */
+export async function getSetting(db: Database, key: SettingKey) {
+  const [row] = await db.select().from(settings).where(eq(settings.key, key));
+  return row ?? null;
+}
+
+export async function saveSetting(
+  db: Database,
+  key: SettingKey,
+  value: Settings[SettingKey],
+) {
+  await db
+    .insert(settings)
+    .values({ key, value })
+    .onConflictDoUpdate({
+      target: settings.key,
+      set: { value, updatedAt: new Date() },
+    });
 }
 
 /* the name of the unique constraint an error broke, if that is what it was */

@@ -3,7 +3,8 @@ import { PageHeader } from "@/components/content/PageHeader";
 import { Button } from "@/components/ui/button";
 import { requireAdmin } from "@/lib/auth/dal";
 import { sections } from "@/lib/content/resources";
-import { countEntries } from "@/lib/content/store";
+import { settingForms } from "@/lib/content/settings";
+import { countEntries, listSettings } from "@/lib/content/store";
 import { getDb } from "@/lib/db";
 import { countOf, formatDate } from "@/lib/format";
 
@@ -20,6 +21,9 @@ export default async function OverviewPage() {
         })),
       ),
     })),
+  );
+  const saved = new Map(
+    (await listSettings(db)).map((row) => [row.key, row.updatedAt]),
   );
 
   return (
@@ -57,6 +61,31 @@ export default async function OverviewPage() {
             </ul>
           </section>
         ))}
+        <section>
+          <h2 className="pb-2 text-sm font-semibold">Settings</h2>
+          <ul className="divide-y border-y">
+            {settingForms.map(({ key, slug, title }) => {
+              const updatedAt = saved.get(key);
+              return (
+                <li key={key}>
+                  <Link
+                    href={`/settings/${slug}`}
+                    className="group flex min-h-14 flex-col justify-center rounded-sm py-2"
+                  >
+                    <span className="text-[0.9375rem] font-medium underline-offset-4 group-hover:underline">
+                      {title}
+                    </span>
+                    <span className="text-muted-foreground text-sm tabular-nums">
+                      {updatedAt
+                        ? `Last edited ${formatDate(updatedAt)}`
+                        : "Not saved yet"}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       </div>
     </>
   );

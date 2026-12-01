@@ -1,6 +1,7 @@
 /* The frame around every signed-in screen: a sidebar on wide screens, a top bar
    with a menu on phones. */
 import { sections } from "@/lib/content/resources";
+import { settingForms } from "@/lib/content/settings";
 import { signOut } from "@/lib/auth/actions";
 import { Button } from "@/components/ui/button";
 import { MobileMenu } from "./MobileMenu";
@@ -16,6 +17,13 @@ const navigation = (): NavSection[] => [
       label: resource.title,
     })),
   })),
+  {
+    title: "Settings",
+    links: settingForms.map((setting) => ({
+      href: `/settings/${setting.slug}`,
+      label: setting.title,
+    })),
+  },
 ];
 
 function Account({ name }: { name: string }) {

@@ -9,11 +9,13 @@ import { getDb } from "@/lib/db";
 import type { FormState } from "./fields";
 import { fieldErrors, parseId, readForm } from "./form";
 import { findResource } from "./resources";
+import { findSetting } from "./settings";
 import {
   brokenConstraint,
   createEntry,
   deleteEntry,
   moveEntry,
+  saveSetting,
   updateEntry,
 } from "./store";
 
@@ -57,6 +59,24 @@ export async function saveEntry(
   }
   revalidatePath("/", "layout");
   redirect(`/content/${resource.slug}?saved=${saved}`);
+}
+
+/* stays on the form, which then says it was saved */
+export async function saveSettings(
+  slug: string,
+  _previous: FormState,
+  data: FormData,
+): Promise<FormState> {
+  await requireAdmin();
+  const setting = findSetting(slug);
+  if (!setting) throw new Error("Unknown setting.");
+  const values = readForm(setting.fields, data);
+  const parsed = setting.schema.safeParse(values);
+  if (!parsed.success) return { errors: fieldErrors(parsed.error), values };
+
+  await saveSetting(getDb(), setting.key, parsed.data);
+  revalidatePath("/", "layout");
+  return { notice: "Saved.", values: setting.toValues(parsed.data) };
 }
 
 export async function removeEntry(slug: string, id: number) {
