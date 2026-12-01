@@ -1,0 +1,4 @@
+# The commit hook runs Prettier from this folder, where the root ignore file
+# is not read.
+# Note bodies are content; keep their code samples as written.
+scripts/notes

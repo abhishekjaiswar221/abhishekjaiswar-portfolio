@@ -1,0 +1,4 @@
+# The commit hook runs Prettier from this folder, where the root ignore file
+# is not read.
+# Written by drizzle-kit.
+migrations

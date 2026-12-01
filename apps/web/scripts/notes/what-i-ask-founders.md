@@ -16,8 +16,8 @@ I write a cut list next to the feature list. Things on it aren't rejected, just 
 
 ```ts
 // scope.ts: the first version ships with exactly these
-export const v1 = ["signup", "create-booking", "whatsapp-reminder"];
-export const later = ["payments", "reports", "multi-clinic"];
+export const v1 = ['signup', 'create-booking', 'whatsapp-reminder'];
+export const later = ['payments', 'reports', 'multi-clinic'];
 ```
 
 The `later` list is a promise, not a graveyard.
