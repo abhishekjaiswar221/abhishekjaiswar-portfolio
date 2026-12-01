@@ -21,11 +21,16 @@ export const optionalText = (max = 200) =>
     .default("")
     .transform((value) => value || null);
 
+/* may be left empty, for columns that store an empty string */
+export const blankText = (max = 200) =>
+  z.string().trim().max(max, tooLong(max)).default("");
+
 const within = (min: number, max: number) =>
   z.number().min(min, `Use ${min} or more.`).max(max, `Use ${max} or less.`);
 
 export const wholeNumber = (min: number, max: number) =>
   input()
+    .min(1, required)
     .regex(/^-?\d+$/, "Enter a whole number.")
     .transform(Number)
     .pipe(within(min, max));
@@ -35,12 +40,21 @@ export const optionalWholeNumber = (min: number, max: number) =>
     .string()
     .trim()
     .default("")
-    .pipe(
-      z.union([z.literal("").transform(() => null), wholeNumber(min, max)]),
-    );
+    .transform((value, context) => {
+      if (value === "") return null;
+      const result = wholeNumber(min, max).safeParse(value);
+      if (result.success) return result.data;
+      /* a union would only say "Invalid input" */
+      context.addIssue({
+        code: "custom",
+        message: result.error.issues[0]!.message,
+      });
+      return z.NEVER;
+    });
 
 export const decimal = (min: number, max: number) =>
   input()
+    .min(1, required)
     .regex(/^-?\d+(\.\d+)?$/, "Enter a number, such as 18.52.")
     .transform(Number)
     .pipe(within(min, max));

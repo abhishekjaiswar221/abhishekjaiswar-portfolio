@@ -9,6 +9,7 @@ import {
 } from "../src/lib/content/actions";
 import { testimonialsResource } from "../src/lib/content/resources/work";
 import { createEntry, listEntries } from "../src/lib/content/store";
+import { samples } from "./samples";
 
 const mocks = vi.hoisted(() => ({
   signedIn: true,
@@ -104,6 +105,20 @@ describe("saving", () => {
     const [saved] = await rows();
     expect(saved!.id).not.toBe(500);
     expect(saved!.position).toBe(0);
+  });
+
+  test("marks the field whose value another entry already uses", async () => {
+    const typed = samples.repos!;
+    await expect(saveEntry("repos", null, {}, form(typed))).rejects.toThrow(
+      "redirect",
+    );
+
+    const state = await saveEntry("repos", null, {}, form(typed));
+
+    expect(state).toEqual({
+      errors: { name: "Another entry already uses this." },
+      values: typed,
+    });
   });
 
   test("does not bring a deleted entry back", async () => {

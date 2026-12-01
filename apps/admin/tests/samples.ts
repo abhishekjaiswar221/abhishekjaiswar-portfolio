@@ -1,0 +1,58 @@
+/* One entry of each kind as a person would type it into its form */
+import type { FormValues } from "../src/lib/content/fields";
+
+export const samples: Record<string, FormValues> = {
+  projects: {
+    title: "OpsDesk",
+    no: "14",
+    date: "2026-10-01",
+    status: "live",
+    outcomeValue: "40",
+    outcomeSuffix: "%",
+    outcomeText: "less manual work",
+    stack: "next.js, postgres",
+    shot: "/img/shot.webp",
+    siteUrl: "https://example.com",
+    codeUrl: "",
+  },
+  repos: {
+    name: "use-upi",
+    description: "A hook for payment links.",
+    kind: "tool",
+    language: "TypeScript",
+    topics: "react, upi",
+    stars: "",
+    pushedOn: "2026-08-14",
+    homepage: "",
+    codeUrl: "",
+    archived: "on",
+  },
+  products: {
+    name: "Quick Quote",
+    years: "2024 → now",
+    blurb: "Fixed-price estimates.",
+    status: "live",
+  },
+  experience: {
+    role: "Engineer",
+    org: "Somewhere",
+    years: "2022",
+    line: "Built things.",
+    spanFrom: "2022",
+    spanTo: "2023",
+    logoSrc: "/img/logo.webp",
+    logoWidth: "99",
+    logoHeight: "24",
+  },
+  tools: {
+    name: "Next.js",
+    section: "build",
+    brand: "#000000",
+    brandDark: "#EDE8DE",
+    viewBox: "0 0 24 24",
+    paths: "M0 0h24v24z\nM2 2l4 4",
+  },
+  services: { title: "Product builds", text: "From sketch to live." },
+  process: { title: "Talk", text: "We agree what done means." },
+  testimonials: { quote: "Great work", name: "Asha", role: "Founder" },
+};

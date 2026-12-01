@@ -1,15 +1,29 @@
 import type { Resource } from "../resource";
 import {
+  jobsResource,
   processResource,
+  productsResource,
+  projectsResource,
+  reposResource,
   servicesResource,
   testimonialsResource,
+  toolsResource,
 } from "./work";
 
 /* the order here is the order in the sidebar */
 export const sections: { title: string; resources: Resource[] }[] = [
   {
     title: "Work",
-    resources: [servicesResource, processResource, testimonialsResource],
+    resources: [
+      projectsResource,
+      reposResource,
+      productsResource,
+      servicesResource,
+      processResource,
+      testimonialsResource,
+      jobsResource,
+      toolsResource,
+    ],
   },
 ];
 

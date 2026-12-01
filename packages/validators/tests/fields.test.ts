@@ -51,6 +51,17 @@ describe("numbers", () => {
     expect(accepts(optionalWholeNumber(0, 10))("x")).toBe(false);
   });
 
+  test("says what to type when an optional number is wrong", () => {
+    const message = (value: string) =>
+      optionalWholeNumber(0, 10).safeParse(value).error?.issues[0]?.message;
+
+    expect(message("lots")).toBe("Enter a whole number.");
+    expect(message("11")).toBe("Use 10 or less.");
+    expect(wholeNumber(0, 10).safeParse("").error?.issues[0]?.message).toBe(
+      "Fill this in.",
+    );
+  });
+
   test("reads decimals", () => {
     expect(decimal(-180, 180).parse("-73.78")).toBe(-73.78);
     expect(accepts(decimal(-90, 90))("90.1")).toBe(false);

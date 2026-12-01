@@ -29,6 +29,8 @@ function control(
           {...shared}
           defaultValue={value}
           rows={rows}
+          /* one value per line: not prose to spell-check */
+          spellCheck={field.kind === "lines" ? false : undefined}
           style={{ minHeight: `${rows * 1.5 + 1}rem` }}
         />
       );

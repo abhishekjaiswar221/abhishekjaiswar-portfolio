@@ -8,5 +8,15 @@ const date = new Intl.DateTimeFormat("en-IN", {
 
 export const formatDate = (value: Date) => date.format(value);
 
+/* a stored day has no time zone, so it is read and shown in UTC */
+const month = new Intl.DateTimeFormat("en-IN", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export const formatMonth = (day: string) =>
+  month.format(new Date(`${day}T00:00:00Z`));
+
 export const countOf = (total: number, noun: string) =>
   `${total} ${total === 1 ? noun : `${noun}s`}`;
