@@ -6,6 +6,8 @@ As of 2026-12-01
 
 Every page in the static Field Notebook design (`design/`) is now ported to `apps/web` (Next 16.3, React 19.2, Tailwind 4): the home page, projects, links, the notes index, the note post and the 404 page. All work is on branch `dev-v2`, one conventional commit per feature. Lint and typecheck pass, and each part was checked in the browser.
 
+The database stage has started. `packages/db` holds the schema, the first migration and a seed script, all tested against an in-memory Postgres. No real database exists yet, and the site still reads its content from `src/content`.
+
 The site is not ready to launch. Much of the content is still placeholder, and **the contact form does not send anything yet**: it checks the fields and shows a thank-you.
 
 `origin/dev-v2` is at `0f52124`. Everything committed after it is local only.
@@ -16,6 +18,9 @@ Newest first.
 
 | Commit                | Part           | What it does                                                                       |
 | --------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| `8eb9958`             | Tooling fix    | The commit hook leaves migrations and note bodies as written                       |
+| `f2b53e2`             | Seed script    | Loads the current content into the database, filling only empty tables             |
+| `911101f`             | Database       | Drizzle schema for all content, Neon client, first migration, tests                |
 | `0eb325b`             | 404 page       | "This page was torn out", with links back to the site                              |
 | `d7c0d32`             | Layout fix     | Every page has the `main` landmark, so the skip link works everywhere              |
 | `926138d`             | Notes pages    | `/notes` lists every note; `/notes/[slug]` has the post and a link to the next one |
@@ -57,6 +62,20 @@ Content is kept apart from layout, so it can move to the admin database later.
 - **Images:** WebP, quality 90 in production. The dev server serves quality 70, because Next adds that value to the allowed list in development.
 - **Globe:** cobe is pinned to 2.0.1 because the label projection maths matches that version. The globe loads only near the screen, stops when idle and falls back to a static image without WebGL.
 
+## Database
+
+All content has a table in `packages/db/src/schema`. Values that exist once (hero copy, footer line, contact email, the track on repeat, the running week, the timeline axis) are rows in `settings`. Note bodies are stored as Markdown. Sign-in tables will be added with the admin app.
+
+| Command                            | What it does                                    |
+| ---------------------------------- | ----------------------------------------------- |
+| `pnpm test`                        | Applies the migrations to an in-memory database |
+| `pnpm --filter web seed --dry-run` | Loads the content into an in-memory database    |
+| `pnpm --filter @repo/db generate`  | Writes a migration after a schema change        |
+| `pnpm --filter @repo/db migrate`   | Applies migrations to the database in `.env`    |
+| `pnpm --filter web seed`           | Loads the content into that database            |
+
+The last two need `DATABASE_URL` in `packages/db/.env` (see `.env.example` beside it).
+
 ## Before launch
 
 The two biggest items are the contact form, which loses every message, and the testimonials, which are invented quotes.
@@ -77,11 +96,12 @@ The globe calls two outside services from the visitor's browser, as in the desig
 
 ## Next up
 
-The design port is finished. What remains is the backend and release work.
+What remains is the rest of the backend and release work.
 
-1. Database (Neon and Drizzle) and the admin app with GitHub sign-in
-2. Move content into the database, and images to R2
-3. Contact sending with Resend, booking with Cal.com, live repos from GitHub
-4. Deployment to Cloudflare with OpenNext
+1. Create the Neon database, then run `migrate` and `seed`
+2. The admin app with GitHub sign-in
+3. Have the site read from the database, and move images to R2
+4. Contact sending with Resend, booking with Cal.com, live repos from GitHub
+5. Deployment to Cloudflare with OpenNext
 
-One point to settle before notes move to the database: Cloudflare Workers block `eval`, so MDX stored in the database cannot be evaluated when a page is requested. Notes need to be rendered without `eval`, or compiled during a build.
+On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot be evaluated when a page is requested. Bodies are therefore stored as plain Markdown, which can be rendered without `eval`. The one written note needs nothing that Markdown lacks.
