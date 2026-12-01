@@ -8,7 +8,7 @@ Every page in the static Field Notebook design (`design/`) is now ported to `app
 
 `packages/db` holds the schema, two migrations and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) has the 20 tables and the current content, loaded on 2026-12-01. The site still reads from `src/content`, so edits to the database don't show on the site yet.
 
-The admin app (`apps/admin`) now has GitHub sign-in, but **nobody can sign in yet**: it needs a GitHub OAuth app (see [Admin](#admin)). It has no editing screens.
+The admin app (`apps/admin`) can now edit all the content and read contact messages, but **nobody can sign in yet**: it needs a GitHub OAuth app (see [Admin](#admin)). Its screens have been tested against an in-memory database, not yet with a real sign-in on the live one.
 
 The site is not ready to launch. Much of the content is still placeholder, and **the contact form does not send anything yet**: it checks the fields and shows a thank-you.
 
@@ -20,6 +20,12 @@ Newest first.
 
 | Commit                | Part           | What it does                                                                       |
 | --------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| `deb9d5d`             | Admin inbox    | Contact messages: read, reply, mark unread, delete                                 |
+| `19c02b2`             | Admin settings | Hero, footer and contact, listening, running week, timeline axis                   |
+| `985ddc3`             | Admin notes    | Notes written in Markdown with a live preview                                      |
+| `65fd7b5`             | Admin editing  | Photos, watching, globe pins, social links, links page                             |
+| `65a8e4e`             | Admin editing  | Projects, repos, products, experience, tool stack                                  |
+| `bb4ac7f`             | Admin editing  | Services, process steps, testimonials                                              |
 | `f33131b`             | Admin sign-in  | GitHub sign-in for one account only, with sign-in tables and flow tests            |
 | `8eb9958`             | Tooling fix    | The commit hook leaves migrations and note bodies as written                       |
 | `f2b53e2`             | Seed script    | Loads the current content into the database, filling only empty tables             |
@@ -69,13 +75,13 @@ Content is kept apart from layout, so it can move to the admin database later.
 
 All content has a table in `packages/db/src/schema`. Values that exist once (hero copy, footer line, contact email, the track on repeat, the running week, the timeline axis) are rows in `settings`. Note bodies are stored as Markdown. The sign-in tables are in `schema/auth.ts`.
 
-| Command                            | What it does                                   |
-| ---------------------------------- | ---------------------------------------------- |
-| `pnpm test`                        | Tests the database schema and the sign-in flow |
-| `pnpm --filter web seed --dry-run` | Loads the content into an in-memory database   |
-| `pnpm --filter @repo/db generate`  | Writes a migration after a schema change       |
-| `pnpm --filter @repo/db migrate`   | Applies migrations to the database in `.env`   |
-| `pnpm --filter web seed`           | Loads the content into that database           |
+| Command                            | What it does                                 |
+| ---------------------------------- | -------------------------------------------- |
+| `pnpm test`                        | Runs the database, validator and admin tests |
+| `pnpm --filter web seed --dry-run` | Loads the content into an in-memory database |
+| `pnpm --filter @repo/db generate`  | Writes a migration after a schema change     |
+| `pnpm --filter @repo/db migrate`   | Applies migrations to the database in `.env` |
+| `pnpm --filter web seed`           | Loads the content into that database         |
 
 The last two need `DATABASE_URL` in `packages/db/.env` (see `.env.example` beside it).
 
@@ -85,7 +91,18 @@ If a command fails to connect with `ENOTFOUND`, check the network's DNS. The hom
 
 Only one GitHub account can get in, matched on its numeric id, which stays the same if the username changes. The check runs before a user is created, on every later sign-in, and again on every page. Each new page, server action or query must start with `requireAdmin()` from `src/lib/auth/dal.ts`.
 
-First-time setup:
+### What it does
+
+- **Content:** add, edit and delete projects, repos, products, services, process steps, testimonials, experience, tools, notes, photos, watching, globe pins, social links and links page rows. Lists ordered by hand can be rearranged.
+- **Notes:** the body is Markdown, with a preview beside it.
+- **Settings:** the hero, footer and contact email, the track on repeat, the running week and the timeline axis.
+- **Messages:** newest first, with an unread count. Opening one marks it read. The list stays empty until the site's contact form saves to the database.
+
+Each kind of content has one description in `src/lib/content/resources` and one Zod schema in `packages/validators`; the list and form screens are built from those.
+
+Two limits: images are entered as a path or address, with no upload yet, and no form warns before you leave with unsaved changes.
+
+### First-time setup
 
 1. On GitHub, open Settings, Developer settings, OAuth Apps, New OAuth App. Homepage URL: `http://localhost:3001`. Callback URL: `http://localhost:3001/api/auth/callback/github`.
 2. Copy the client ID, then generate a client secret.
@@ -108,7 +125,7 @@ The two biggest items are the contact form, which loses every message, and the t
 - [ ] Review the service copy (`content/services.ts`)
 - [ ] Write the notes: six of seven have no body, and the sample post needs its real picture (`content/notes.ts`, `content/note-bodies.tsx`)
 - [ ] Replace travel photos and globe pins; four pins share one placeholder photo (`content/offscreen.ts`, `content/pins.ts`)
-- [ ] Confirm the hero status line and ticket (`content/home.ts`)
+- [ ] Update the hero status line, which still says Nov 2026, and confirm the ticket (`content/home.ts`)
 - [ ] Add the Spotify playlist and résumé rows to the links page once both exist (`content/links.ts`)
 
 The globe calls two outside services from the visitor's browser, as in the design: ipwho.is for the rough city and Open-Meteo for the weather. A note under the pins tells visitors this, and the result is kept only for the browser tab.
@@ -117,9 +134,15 @@ The globe calls two outside services from the visitor's browser, as in the desig
 
 What remains is the rest of the backend and release work.
 
-1. Editing screens in the admin app for every kind of content
+1. Create the GitHub OAuth app and try the admin with a real sign-in
 2. Have the site read from the database, and move images to R2
-3. Contact sending with Resend, booking with Cal.com, live repos from GitHub
+3. Contact messages saved and sent with Resend, booking with Cal.com, live repos from GitHub
 4. Deployment to Cloudflare with OpenNext
+
+When the site starts reading from the database:
+
+- Saving in the admin must tell the site to refresh, through a secret `/api/revalidate` route.
+- The running chart tops out at 9 km (`chartTop` in `components/offscreen/OffScreen.tsx`), but the admin accepts longer runs. The scale has to follow the data.
+- The links page hides the ticket line labelled `this week` (`app/links/page.tsx`). Renaming that label in the hero settings would make it appear there.
 
 On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot be evaluated when a page is requested. Bodies are therefore stored as plain Markdown, which can be rendered without `eval`. The one written note needs nothing that Markdown lacks.
