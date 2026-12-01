@@ -1,0 +1,136 @@
+/* Command menu (components/cmdk/CommandMenu.tsx) and the toast (lib/toast.ts).
+   Ported from design/css/features.css. */
+@layer components {
+  .cmdk {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: start center;
+    padding: 14vh var(--gutter) var(--space-5);
+  }
+  .cmdk[hidden] {
+    display: none;
+  }
+  .cmdk-backdrop {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--ink) 30%, transparent);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .cmdk-panel {
+    position: relative;
+    width: min(560px, 100%);
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-float);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.2s var(--ease);
+  }
+  .cmdk.is-open .cmdk-backdrop,
+  .cmdk.is-open .cmdk-panel {
+    opacity: 1;
+  }
+  .cmdk.is-open .cmdk-panel {
+    transform: none;
+  }
+  .cmdk-search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0 var(--space-4);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-3);
+  }
+  .cmdk-search input {
+    flex: 1;
+    min-width: 0;
+    height: 54px;
+    border: 0;
+    background: transparent;
+    font-size: var(--fs-md);
+    color: var(--ink);
+    outline: none;
+  }
+  .cmdk-search input::placeholder {
+    color: var(--ink-3);
+  }
+  .cmdk-search kbd {
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    padding: 0.1rem 0.4rem;
+  }
+  .cmdk-list {
+    overflow-y: auto;
+    padding: var(--space-2);
+  }
+  .cmdk-group {
+    padding: var(--space-3) var(--space-3) var(--space-1);
+  }
+  .cmdk-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-s);
+    cursor: pointer;
+    font-size: var(--fs-sm);
+  }
+  .cmdk-item[aria-selected="true"] {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+  .cmdk-item[aria-selected="true"] .cmdk-hint {
+    color: var(--accent-ink);
+  }
+  .cmdk-empty {
+    padding: var(--space-5) var(--space-4);
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+  }
+  .cmdk-empty[hidden] {
+    display: none;
+  }
+  .cmdk-foot {
+    display: flex;
+    gap: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  html.cmdk-open {
+    overflow: hidden;
+  }
+  @media (max-width: 859px) {
+    .cmdk-foot {
+      display: none;
+    }
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    z-index: 95;
+    transform: translateX(-50%);
+    max-width: calc(100% - 2 * var(--gutter));
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-m);
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: var(--shadow-float);
+  }
+  .toast[hidden] {
+    display: none;
+  }
+}
