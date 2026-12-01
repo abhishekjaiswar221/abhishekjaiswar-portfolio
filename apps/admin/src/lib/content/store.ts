@@ -1,0 +1,133 @@
+/* Reads and writes for any resource. Callers check who is asking. */
+import type { Database } from "@repo/db";
+import { asc, count, eq, inArray, max, sql } from "drizzle-orm";
+import type { Resource, Row } from "./resource";
+
+type Values = Record<string, unknown>;
+
+export const isManual = (resource: Resource) => !resource.sort;
+
+const orderOf = (resource: Resource) =>
+  resource.sort ?? [asc(resource.table.position!), asc(resource.table.id)];
+
+export async function listEntries(db: Database, resource: Resource) {
+  const rows = await db
+    .select()
+    .from(resource.table)
+    .orderBy(...orderOf(resource));
+  return rows as Row[];
+}
+
+export async function getEntry(db: Database, resource: Resource, id: number) {
+  const [row] = await db
+    .select()
+    .from(resource.table)
+    .where(eq(resource.table.id, id));
+  return (row as Row | undefined) ?? null;
+}
+
+export async function countEntries(db: Database, resource: Resource) {
+  const [row] = await db
+    .select({ total: count(), updatedAt: max(resource.table.updatedAt) })
+    .from(resource.table);
+  return {
+    total: row!.total,
+    updatedAt: (row!.updatedAt as Date | null) ?? null,
+  };
+}
+
+/* a new entry in a hand-ordered list goes to the end */
+export async function createEntry(
+  db: Database,
+  resource: Resource,
+  values: Values,
+) {
+  const { table } = resource;
+  const [row] = await db
+    .insert(table)
+    .values(
+      isManual(resource)
+        ? {
+            ...values,
+            position: sql`(select coalesce(max(${table.position}), -1) + 1 from ${table})`,
+          }
+        : values,
+    )
+    .returning({ id: table.id });
+  return row!.id as number;
+}
+
+/* false when the entry has gone */
+export async function updateEntry(
+  db: Database,
+  resource: Resource,
+  id: number,
+  values: Values,
+) {
+  const rows = await db
+    .update(resource.table)
+    .set(values)
+    .where(eq(resource.table.id, id))
+    .returning({ id: resource.table.id });
+  return rows.length > 0;
+}
+
+export async function deleteEntry(
+  db: Database,
+  resource: Resource,
+  id: number,
+) {
+  const rows = await db
+    .delete(resource.table)
+    .where(eq(resource.table.id, id))
+    .returning({ id: resource.table.id });
+  return rows.length > 0;
+}
+
+/* Swaps an entry with its neighbour and renumbers the list. One statement, so
+   it happens completely or not at all: Neon over HTTP has no transactions. */
+export async function moveEntry(
+  db: Database,
+  resource: Resource,
+  id: number,
+  direction: "up" | "down",
+) {
+  if (!isManual(resource)) return false;
+  const { table } = resource;
+  const rows = await listEntries(db, resource);
+  const from = rows.findIndex((row) => row.id === id);
+  const to = from + (direction === "up" ? -1 : 1);
+  if (from < 0 || to < 0 || to >= rows.length) return false;
+
+  const order = rows.slice();
+  [order[from], order[to]] = [order[to]!, order[from]!];
+  const changed = order.flatMap((row, position) =>
+    row.position === position ? [] : [{ id: row.id, position }],
+  );
+  const cases = changed.map(
+    (row) => sql`when ${row.id}::int then ${row.position}::int`,
+  );
+  await db
+    .update(table)
+    .set({
+      position: sql`case ${table.id} ${sql.join(cases, sql` `)} end`,
+      /* moving a row is not editing it */
+      updatedAt: sql`${table.updatedAt}`,
+    } as Values)
+    .where(
+      inArray(
+        table.id,
+        changed.map((row) => row.id),
+      ),
+    );
+  return true;
+}
+
+/* the name of the unique constraint an error broke, if that is what it was */
+export function brokenConstraint(error: unknown): string | null {
+  for (let e = error; e && typeof e === "object"; e = (e as Error).cause) {
+    const { code, constraint } = e as { code?: string; constraint?: string };
+    if (code === "23505") return constraint ?? null;
+  }
+  return null;
+}

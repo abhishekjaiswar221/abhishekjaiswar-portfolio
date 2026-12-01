@@ -1,0 +1,179 @@
+/* The server actions against a throwaway database, with Next and the sign-in
+   check stood in for. */
+import { createTestDb } from "@repo/db/testing";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import {
+  removeEntry,
+  reorderEntry,
+  saveEntry,
+} from "../src/lib/content/actions";
+import { testimonialsResource } from "../src/lib/content/resources/work";
+import { createEntry, listEntries } from "../src/lib/content/store";
+
+const mocks = vi.hoisted(() => ({
+  signedIn: true,
+  db: undefined as unknown,
+  revalidatePath: vi.fn(),
+  refresh: vi.fn(),
+}));
+
+/* like Next's redirect(), these stop the action by throwing */
+vi.mock("next/navigation", () => ({
+  redirect: (url: string) => {
+    throw new Error(`redirect ${url}`);
+  },
+}));
+vi.mock("next/cache", () => ({
+  revalidatePath: mocks.revalidatePath,
+  refresh: mocks.refresh,
+}));
+vi.mock("@/lib/db", () => ({ getDb: () => mocks.db }));
+vi.mock("@/lib/auth/dal", () => ({
+  requireAdmin: async () => {
+    if (!mocks.signedIn) throw new Error("redirect /sign-in");
+    return { name: "Owner", email: "owner@example.com" };
+  },
+}));
+
+const resource = testimonialsResource;
+const good = { quote: "Great work", name: "Asha", role: "Founder" };
+
+const form = (values: Record<string, string>) => {
+  const data = new FormData();
+  for (const [name, value] of Object.entries(values)) data.set(name, value);
+  return data;
+};
+
+let testDb: Awaited<ReturnType<typeof createTestDb>>;
+
+beforeEach(async () => {
+  testDb = await createTestDb();
+  mocks.db = testDb.db;
+  mocks.signedIn = true;
+  vi.clearAllMocks();
+});
+
+afterEach(async () => {
+  await testDb.close();
+});
+
+const rows = () => listEntries(testDb.db, resource);
+
+describe("saving", () => {
+  test("adds an entry and returns to the list", async () => {
+    await expect(
+      saveEntry("testimonials", null, {}, form(good)),
+    ).rejects.toThrow(/redirect \/content\/testimonials\?saved=\d+/);
+
+    expect(await rows()).toMatchObject([good]);
+    expect(mocks.revalidatePath).toHaveBeenCalled();
+  });
+
+  test("changes an existing entry", async () => {
+    const id = await createEntry(testDb.db, resource, good);
+
+    await expect(
+      saveEntry("testimonials", id, {}, form({ ...good, name: "Ravi" })),
+    ).rejects.toThrow(`redirect /content/testimonials?saved=${id}`);
+
+    expect(await rows()).toMatchObject([{ id, name: "Ravi" }]);
+  });
+
+  test("returns what was typed with the problems marked", async () => {
+    const typed = { ...good, name: "  " };
+
+    const state = await saveEntry("testimonials", null, {}, form(typed));
+
+    expect(state).toEqual({
+      errors: { name: "Fill this in." },
+      values: typed,
+    });
+    expect(await rows()).toHaveLength(0);
+  });
+
+  test("ignores columns the form does not own", async () => {
+    await expect(
+      saveEntry(
+        "testimonials",
+        null,
+        {},
+        form({ ...good, id: "500", position: "9" }),
+      ),
+    ).rejects.toThrow("redirect");
+
+    const [saved] = await rows();
+    expect(saved!.id).not.toBe(500);
+    expect(saved!.position).toBe(0);
+  });
+
+  test("does not bring a deleted entry back", async () => {
+    const state = await saveEntry("testimonials", 41, {}, form(good));
+
+    expect(state.message).toMatch(/no longer exists/);
+    expect(await rows()).toHaveLength(0);
+  });
+});
+
+describe("deleting and ordering", () => {
+  test("deletes the entry", async () => {
+    const id = await createEntry(testDb.db, resource, good);
+
+    await expect(removeEntry("testimonials", id)).rejects.toThrow(
+      "redirect /content/testimonials?deleted=1",
+    );
+    expect(await rows()).toHaveLength(0);
+  });
+
+  test("moves the entry and refreshes the screen", async () => {
+    await createEntry(testDb.db, resource, good);
+    const id = await createEntry(testDb.db, resource, {
+      ...good,
+      name: "Ravi",
+    });
+
+    await reorderEntry("testimonials", id, "up");
+
+    expect((await rows()).map((row) => row.name)).toEqual(["Ravi", "Asha"]);
+    expect(mocks.refresh).toHaveBeenCalled();
+  });
+
+  test("ignores a direction it does not know", async () => {
+    const id = await createEntry(testDb.db, resource, good);
+
+    await reorderEntry("testimonials", id, "sideways" as "up");
+
+    expect(mocks.refresh).not.toHaveBeenCalled();
+  });
+});
+
+describe("who may call them", () => {
+  test("a visitor who is not signed in changes nothing", async () => {
+    const first = await createEntry(testDb.db, resource, good);
+    const second = await createEntry(testDb.db, resource, {
+      ...good,
+      name: "Ravi",
+    });
+    const before = await rows();
+    mocks.signedIn = false;
+
+    for (const call of [
+      () => saveEntry("testimonials", null, {}, form(good)),
+      () => saveEntry("testimonials", first, {}, form(good)),
+      () => removeEntry("testimonials", first),
+      () => reorderEntry("testimonials", second, "up"),
+    ]) {
+      await expect(call()).rejects.toThrow("redirect /sign-in");
+    }
+    expect(await rows()).toEqual(before);
+  });
+
+  test.each(["__proto__", "user", "session", ""])(
+    "refuses the unknown kind %j",
+    async (slug) => {
+      await expect(saveEntry(slug, null, {}, form(good))).rejects.toThrow(
+        "Unknown kind of content.",
+      );
+      await expect(removeEntry(slug, 1)).rejects.toThrow("Unknown kind");
+    },
+  );
+});

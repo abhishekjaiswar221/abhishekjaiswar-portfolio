@@ -4,7 +4,7 @@ import { signInWithGitHub } from "@/lib/auth/actions";
 import { getAdmin } from "@/lib/auth/dal";
 import { signInError } from "@/lib/auth/errors";
 
-export const metadata: Metadata = { title: "Sign in · Admin" };
+export const metadata: Metadata = { title: "Sign in" };
 
 export default async function SignInPage({
   searchParams,

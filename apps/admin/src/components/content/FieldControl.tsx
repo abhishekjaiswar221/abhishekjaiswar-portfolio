@@ -1,0 +1,134 @@
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
+import { Textarea } from "@/components/ui/textarea";
+import type { Field } from "@/lib/content/fields";
+
+const height = "h-11 sm:h-9";
+
+function control(
+  field: Field,
+  value: string,
+  shared: {
+    id: string;
+    name: string;
+    "aria-invalid": boolean;
+    "aria-describedby": string | undefined;
+  },
+) {
+  switch (field.kind) {
+    case "textarea":
+    case "lines": {
+      const rows = field.rows ?? 4;
+      return (
+        <Textarea
+          {...shared}
+          defaultValue={value}
+          rows={rows}
+          style={{ minHeight: `${rows * 1.5 + 1}rem` }}
+        />
+      );
+    }
+    case "select":
+      return (
+        <NativeSelect
+          {...shared}
+          defaultValue={value || field.options[0]?.value}
+          className="*:[select]:h-11 sm:*:[select]:h-9 w-full"
+        >
+          {field.options.map((option) => (
+            <NativeSelectOption key={option.value} value={option.value}>
+              {option.label}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      );
+    case "date":
+      return (
+        <Input
+          {...shared}
+          type="date"
+          defaultValue={value}
+          className={`${height} sm:w-48`}
+        />
+      );
+    case "number":
+      return (
+        <Input
+          {...shared}
+          inputMode="decimal"
+          defaultValue={value}
+          className={`${height} tabular-nums sm:w-48`}
+        />
+      );
+    default:
+      return (
+        <Input
+          {...shared}
+          inputMode={field.kind === "url" ? "url" : undefined}
+          autoCapitalize={field.kind === "url" ? "none" : undefined}
+          spellCheck={field.kind === "url" ? false : undefined}
+          defaultValue={value}
+          className={height}
+        />
+      );
+  }
+}
+
+export function FieldControl({
+  field,
+  value,
+  error,
+}: {
+  field: Field;
+  value: string;
+  error?: string;
+}) {
+  const id = `field-${field.name}`;
+  const help = field.help ? `${id}-help` : undefined;
+  const wrong = error ? `${id}-error` : undefined;
+  const shared = {
+    id,
+    name: field.name,
+    "aria-invalid": Boolean(error),
+    "aria-describedby": [wrong, help].filter(Boolean).join(" ") || undefined,
+  };
+  const isCheckbox = field.kind === "checkbox";
+
+  return (
+    <div className="space-y-1.5">
+      {isCheckbox ? (
+        <div className="flex min-h-11 items-center gap-2.5 sm:min-h-9">
+          <Checkbox {...shared} defaultChecked={value === "on"} />
+          <Label htmlFor={id}>{field.label}</Label>
+        </div>
+      ) : (
+        <>
+          <Label htmlFor={id}>
+            {field.label}
+            {field.optional && (
+              <span className="text-muted-foreground font-normal">
+                (optional)
+              </span>
+            )}
+          </Label>
+          {control(field, value, shared)}
+        </>
+      )}
+      {error && (
+        <p id={wrong} className="text-destructive text-[0.8125rem]">
+          {error}
+        </p>
+      )}
+      {field.help && (
+        <p id={help} className="text-muted-foreground text-[0.8125rem]">
+          {field.help}
+        </p>
+      )}
+    </div>
+  );
+}

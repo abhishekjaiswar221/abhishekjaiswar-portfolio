@@ -1,0 +1,82 @@
+"use server";
+
+/* Anyone can POST to a server action, so each one checks who is asking and
+   treats every argument as untrusted. */
+import { refresh, revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { requireAdmin } from "@/lib/auth/dal";
+import { getDb } from "@/lib/db";
+import type { FormState } from "./fields";
+import { fieldErrors, parseId, readForm } from "./form";
+import { findResource } from "./resources";
+import {
+  brokenConstraint,
+  createEntry,
+  deleteEntry,
+  moveEntry,
+  updateEntry,
+} from "./store";
+
+function resourceFor(slug: string) {
+  const resource = findResource(slug);
+  if (!resource) throw new Error("Unknown kind of content.");
+  return resource;
+}
+
+const gone = "This entry no longer exists. It may have been deleted.";
+
+/* id is null for a new entry */
+export async function saveEntry(
+  slug: string,
+  id: number | null,
+  _previous: FormState,
+  data: FormData,
+): Promise<FormState> {
+  await requireAdmin();
+  const resource = resourceFor(slug);
+  const values = readForm(resource.fields, data);
+  const parsed = resource.schema.safeParse(values);
+  if (!parsed.success) return { errors: fieldErrors(parsed.error), values };
+
+  let saved: number;
+  try {
+    if (id === null) {
+      saved = await createEntry(getDb(), resource, parsed.data);
+    } else {
+      const rowId = parseId(id);
+      const found =
+        rowId !== null &&
+        (await updateEntry(getDb(), resource, rowId, parsed.data));
+      if (!found) return { message: gone, values };
+      saved = rowId;
+    }
+  } catch (error) {
+    const field = resource.taken?.[brokenConstraint(error) ?? ""];
+    if (!field) throw error;
+    return { errors: { [field]: "Another entry already uses this." }, values };
+  }
+  revalidatePath("/", "layout");
+  redirect(`/content/${resource.slug}?saved=${saved}`);
+}
+
+export async function removeEntry(slug: string, id: number) {
+  await requireAdmin();
+  const resource = resourceFor(slug);
+  const rowId = parseId(id);
+  if (rowId !== null) await deleteEntry(getDb(), resource, rowId);
+  revalidatePath("/", "layout");
+  redirect(`/content/${resource.slug}?deleted=1`);
+}
+
+export async function reorderEntry(
+  slug: string,
+  id: number,
+  direction: "up" | "down",
+) {
+  await requireAdmin();
+  const resource = resourceFor(slug);
+  const rowId = parseId(id);
+  if (rowId === null || (direction !== "up" && direction !== "down")) return;
+  await moveEntry(getDb(), resource, rowId, direction);
+  refresh();
+}
