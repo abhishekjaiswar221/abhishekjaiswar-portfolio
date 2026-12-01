@@ -132,17 +132,68 @@ The globe calls two outside services from the visitor's browser, as in the desig
 
 ## Next up
 
-What remains is the rest of the backend and release work.
+In order. Steps 1 and 2 don't depend on the admin sign-in.
 
-1. Create the GitHub OAuth app and try the admin with a real sign-in
-2. Have the site read from the database, and move images to R2
-3. Contact messages saved and sent with Resend, booking with Cal.com, live repos from GitHub
-4. Deployment to Cloudflare with OpenNext
+### 1. Read the site from the database
 
-When the site starts reading from the database:
-
-- Saving in the admin must tell the site to refresh, through a secret `/api/revalidate` route.
-- The running chart tops out at 9 km (`chartTop` in `components/offscreen/OffScreen.tsx`), but the admin accepts longer runs. The scale has to follow the data.
-- The links page hides the ticket line labelled `this week` (`app/links/page.tsx`). Renaming that label in the hero settings would make it appear there.
+- [ ] Check that OpenNext supports Next 16.3, because the answer could change how data is fetched and cached
+- [ ] Replace `src/content/*.ts` with database queries
+- [ ] Render note bodies from Markdown, with Shiki for code, in place of `content/note-bodies.tsx`
+- [ ] Let a new note get a page without a new build (`app/notes/[slug]/page.tsx` sets `dynamicParams = false`)
+- [ ] Add a secret `/api/revalidate` route to the site and call it when the admin saves. The admin's `revalidatePath` calls refresh only the admin
+- [ ] Make the running chart's scale follow the data. It stops at 9 km (`chartTop` in `components/offscreen/OffScreen.tsx`), but the admin accepts longer runs
+- [ ] Stop relying on a label to hide a ticket line. The links page hides the one labelled `this week` (`app/links/page.tsx`), so renaming it in the hero settings would make it appear there
 
 On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot be evaluated when a page is requested. Bodies are therefore stored as plain Markdown, which can be rendered without `eval`. The one written note needs nothing that Markdown lacks.
+
+### 2. Make the contact form work
+
+- [ ] Save each message to `contact_messages` with a server action, so it shows in the admin inbox
+- [ ] Show an error if saving fails, and the thank-you only when it succeeds
+- [ ] Add spam protection and a limit on repeat sends
+- [ ] Send an email through Resend (needs an account and API key)
+
+### 3. Admin sign-in
+
+- [ ] Create the GitHub OAuth app and fill in the three empty values (see [First-time setup](#first-time-setup))
+- [ ] Try every editing screen and the inbox on the live database
+
+### 4. Images and outside services
+
+- [ ] Upload images from the admin to Cloudflare R2, and let the site load them
+- [ ] Show live repos from GitHub on the projects page
+- [ ] Fill the running week from Strava
+- [ ] Set up booking with Cal.com
+
+The track on repeat and the watching list stay hand-edited for now.
+
+### 5. Deploy
+
+- [ ] Deploy to Cloudflare with OpenNext, with the incremental cache in R2 and the tag cache in D1
+- [ ] Set up Vercel for previews
+- [ ] Create a second GitHub OAuth app for the deployed admin
+- [ ] Add Cloudflare Web Analytics
+
+The content under [Before launch](#before-launch) can be replaced at any point. Once the site reads from the database, enter it in the admin instead of editing the files named there.
+
+## Gaps
+
+Found in a review of the code on 2026-12-01. These are in addition to the steps above and the launch list.
+
+### Fix before launch
+
+- [ ] **Link previews:** the design has preview tags on every page and a `design/img/og-card.png` card. The site has titles and descriptions for previews on some pages, but no image and no `metadataBase`. The card has to be converted to WebP, or an exception made to the WebP rule; check that the sites where links get shared accept WebP.
+- [ ] **Search:** there is no sitemap or robots file.
+- [ ] **Outside images:** the admin accepts an `https://` address for an image, but `apps/web/next.config.ts` allows no outside hosts, so `next/image` would refuse it once the site reads from the database.
+- [ ] **Spam:** nothing in the code protects the contact form yet. This matters as soon as it saves messages.
+
+### Project upkeep
+
+- [ ] **Backup:** the commits after `0f52124` exist only on this PC until they are pushed.
+- [ ] **Tests for the site:** `apps/web` has none, and there are no browser tests (Playwright was proposed).
+- [ ] **Automatic checks:** there is no CI workflow in the repo, so checks run only through the local commit and push hooks.
+- [ ] **README:** it leaves out `packages/db`, `packages/validators` and `pnpm test`.
+- [ ] **Ports:** an uncommitted edit removes `--port` from both apps' scripts. The README still lists ports 3000 and 3001, and sign-in expects the admin on 3001. Until this is settled, start the admin with `pnpm --filter admin dev --port 3001`.
+- [ ] **Format check:** `pnpm format:check` fails on `AGENTS.md`, `CLAUDE.md`, `commitlint.config.mjs` and both apps' `package.json`. These files have Windows line endings on this PC; with those ignored, Prettier would change nothing.
+
+Typecheck, lint and tests passed during the review. The admin run had 110 tests passed and 9 skipped; a test in `content-resources.test.ts` runs only for kinds of content that reject repeated values. The review did not include a browser check or a connection to the live database.
