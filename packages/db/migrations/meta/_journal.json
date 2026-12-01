@@ -15,6 +15,13 @@
       "when": 1796118878231,
       "tag": "0001_auth",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796147670666,
+      "tag": "0002_ticket_home_only",
+      "breakpoints": true
     }
   ]
 }

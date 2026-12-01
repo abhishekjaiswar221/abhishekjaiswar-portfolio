@@ -50,7 +50,7 @@ export default async function LinksPage() {
     getSettings(),
   ]);
   /* the card shows what's playing and what's on; the run stays on the home page */
-  const ticket = hero.ticket.filter((t) => t.label !== "this week");
+  const ticket = hero.ticket.filter((item) => !item.homeOnly);
   /* GitHub has a row above; the rest sit in the small row below */
   const linkSocials = [
     ...socials.filter((s) => s.label !== "GitHub"),

@@ -9,5 +9,5 @@ export const heroLede =
 export const heroTicket: TicketItem[] = [
   { label: "now playing", value: "Aruarian Dance" },
   { label: "watching", value: "Frieren" },
-  { label: "this week", value: "21 km", after: "run" },
+  { label: "this week", value: "21 km", after: "run", homeOnly: true },
 ];

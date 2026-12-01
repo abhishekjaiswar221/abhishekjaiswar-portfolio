@@ -53,16 +53,17 @@ export const settingForms: SettingForm[] = [
         label: "Ticket",
         kind: "lines",
         rows: 4,
-        help: "One item per line, written label | value. A third part prints after the value. The links page leaves out “this week”.",
+        help: "One item per line, written label | value. A third part prints after the value. To keep a line off the links page, add a fourth part, home only: label | value | | home only.",
       },
     ],
     toValues: ({ status, lede, ticket }) => ({
       status,
       lede,
       ticket: ticket
-        .map(({ label, value, after }) =>
-          [label, value, after].filter(Boolean).join(" | "),
-        )
+        .map(({ label, value, after = "", homeOnly }) => {
+          if (homeOnly) return [label, value, after, "home only"].join(" | ");
+          return [label, value, after].filter(Boolean).join(" | ");
+        })
         .join("\n"),
     }),
   }),

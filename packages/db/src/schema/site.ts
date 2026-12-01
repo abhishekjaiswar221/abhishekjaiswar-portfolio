@@ -22,7 +22,13 @@ export const links = pgTable("links", {
   ...timestamps,
 });
 
-export type TicketItem = { label: string; value: string; after?: string };
+export type TicketItem = {
+  label: string;
+  value: string;
+  after?: string;
+  /* shown on the home page and left off the links page */
+  homeOnly?: boolean;
+};
 
 /* Values that exist once. `listening` and `runWeek` are edited by hand for now;
    Spotify and Strava can fill the same shapes later. */

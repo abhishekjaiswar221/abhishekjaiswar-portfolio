@@ -14,8 +14,24 @@ describe("the hero ticket", () => {
     ]);
   });
 
+  test("keeps a line off the links page when it says home only", () => {
+    const result = hero(
+      "this week | 21 km | run | Home only\na | b | | home only",
+    );
+
+    expect(result.data?.ticket).toEqual([
+      { label: "this week", value: "21 km", after: "run", homeOnly: true },
+      { label: "a", value: "b", homeOnly: true },
+    ]);
+  });
+
   test("names the line that is wrong", () => {
-    for (const line of ["watching", "| Frieren", "a | b | c | d"]) {
+    for (const line of [
+      "watching",
+      "| Frieren",
+      "a | b | c | d",
+      "a | b | | home only | e",
+    ]) {
       const issue = hero(`ok | fine\n${line}`).error?.issues[0];
 
       expect(issue?.path[0]).toBe("ticket");

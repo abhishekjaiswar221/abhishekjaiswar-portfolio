@@ -3,22 +3,31 @@
 import { z } from "zod";
 import { commaList, decimal, email, lines, text, wholeNumber } from "./fields";
 
-/* "now playing | Aruarian Dance" or "this week | 21 km | run" */
+/* "now playing | Aruarian Dance" or "this week | 21 km | run". A fourth part,
+   "home only", leaves the line off the links page. */
 const ticketItem = z.string().transform((line, context) => {
-  const [label = "", value = "", after = "", ...more] = line
+  const [label = "", value = "", after = "", flag = "", ...more] = line
     .split("|")
     .map((part) => part.trim());
+  const homeOnly = flag.toLowerCase() === "home only";
   const problem =
     !label || !value || more.length > 0
       ? "write it as label | value"
-      : label.length > 30 || value.length > 60 || after.length > 30
-        ? "make it shorter"
-        : null;
+      : flag && !homeOnly
+        ? "the fourth part can only be “home only”"
+        : label.length > 30 || value.length > 60 || after.length > 30
+          ? "make it shorter"
+          : null;
   if (problem) {
     context.addIssue({ code: "custom", message: `“${line}”: ${problem}.` });
     return z.NEVER;
   }
-  return after ? { label, value, after } : { label, value };
+  return {
+    label,
+    value,
+    ...(after && { after }),
+    ...(homeOnly && { homeOnly }),
+  };
 });
 
 const unique = (values: string[]) => new Set(values).size === values.length;
