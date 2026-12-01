@@ -50,7 +50,7 @@ export function EntryForm({
           key={field.name}
           field={field}
           value={state.values?.[field.name] ?? values[field.name] ?? ""}
-          error={state.errors?.[field.name]}
+          attempt={state}
         />
       ))}
       <div className="space-y-3 pt-1">

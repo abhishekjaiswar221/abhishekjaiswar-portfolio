@@ -6,7 +6,8 @@ import {
   NativeSelectOption,
 } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
-import type { Field } from "@/lib/content/fields";
+import type { Field, FormState } from "@/lib/content/fields";
+import { MarkdownField } from "./MarkdownField";
 
 const height = "h-11 sm:h-9";
 
@@ -19,8 +20,11 @@ function control(
     "aria-invalid": boolean;
     "aria-describedby": string | undefined;
   },
+  attempt: FormState,
 ) {
   switch (field.kind) {
+    case "markdown":
+      return <MarkdownField {...shared} value={value} attempt={attempt} />;
     case "textarea":
     case "lines": {
       const rows = field.rows ?? 4;
@@ -85,12 +89,14 @@ function control(
 export function FieldControl({
   field,
   value,
-  error,
+  attempt,
 }: {
   field: Field;
   value: string;
-  error?: string;
+  /* what the server last sent back, with any errors */
+  attempt: FormState;
 }) {
+  const error = attempt.errors?.[field.name];
   const id = `field-${field.name}`;
   const help = field.help ? `${id}-help` : undefined;
   const wrong = error ? `${id}-error` : undefined;
@@ -103,7 +109,10 @@ export function FieldControl({
   const isCheckbox = field.kind === "checkbox";
 
   return (
-    <div className="space-y-1.5">
+    /* only long writing uses the whole width of a wide screen */
+    <div
+      className={`space-y-1.5 ${field.kind === "markdown" ? "" : "max-w-2xl"}`}
+    >
       {isCheckbox ? (
         <div className="flex min-h-11 items-center gap-2.5 sm:min-h-9">
           <Checkbox {...shared} defaultChecked={value === "on"} />
@@ -119,7 +128,7 @@ export function FieldControl({
               </span>
             )}
           </Label>
-          {control(field, value, shared)}
+          {control(field, value, shared, attempt)}
         </>
       )}
       {error && (

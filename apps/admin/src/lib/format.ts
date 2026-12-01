@@ -18,5 +18,15 @@ const month = new Intl.DateTimeFormat("en-IN", {
 export const formatMonth = (day: string) =>
   month.format(new Date(`${day}T00:00:00Z`));
 
+const wholeDay = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export const formatDay = (day: string) =>
+  wholeDay.format(new Date(`${day}T00:00:00Z`));
+
 export const countOf = (total: number, noun: string) =>
   `${total} ${total === 1 ? noun : `${noun}s`}`;

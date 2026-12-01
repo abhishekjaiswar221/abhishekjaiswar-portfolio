@@ -71,3 +71,65 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* a note's body in the editor's preview, shaped like the site's */
+@layer components {
+  .note-preview {
+    @apply space-y-3 break-words text-[0.9375rem] leading-relaxed;
+  }
+  .note-preview h1,
+  .note-preview h2 {
+    @apply pt-3 text-xl font-semibold;
+  }
+  .note-preview h3 {
+    @apply pt-2 text-base font-semibold;
+  }
+  .note-preview ul {
+    @apply list-disc pl-5;
+  }
+  .note-preview ol {
+    @apply list-decimal pl-5;
+  }
+  .note-preview blockquote {
+    @apply border-input text-muted-foreground border-l-2 pl-3;
+  }
+  .note-preview a,
+  .note-preview .site-link {
+    @apply underline underline-offset-4;
+  }
+  .note-preview code {
+    @apply bg-muted rounded-sm px-1 py-0.5 font-mono text-[0.875em];
+  }
+  .note-preview pre {
+    @apply bg-muted overflow-x-auto rounded-md p-3;
+  }
+  .note-preview pre code {
+    @apply p-0;
+  }
+  .note-preview table {
+    @apply block overflow-x-auto;
+  }
+  .note-preview th,
+  .note-preview td {
+    @apply border px-2 py-1 text-left;
+  }
+  .note-preview hr {
+    @apply my-5;
+  }
+  .note-preview .figure,
+  .note-preview .caption {
+    @apply block;
+  }
+  .note-preview img {
+    @apply max-w-full rounded-md;
+  }
+  .note-preview .site-image {
+    @apply border-input block rounded-md border border-dashed px-3 py-6 text-center;
+  }
+  .note-preview .site-image span {
+    @apply text-muted-foreground block break-all font-mono text-xs;
+  }
+  .note-preview .caption {
+    @apply text-muted-foreground pt-1 text-sm;
+  }
+}

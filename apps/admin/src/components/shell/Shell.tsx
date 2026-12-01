@@ -63,7 +63,10 @@ export function Shell({
         <MobileMenu sections={nav} account={account} />
       </header>
       <main id="main" tabIndex={-1} className="min-w-0 outline-none">
-        <div className="max-w-3xl px-4 py-6 md:px-10 md:py-8">{children}</div>
+        {/* wider when a screen holds writing and its preview */}
+        <div className="xl:has-data-wide:max-w-6xl max-w-3xl px-4 py-6 md:px-10 md:py-8">
+          {children}
+        </div>
       </main>
     </div>
   );

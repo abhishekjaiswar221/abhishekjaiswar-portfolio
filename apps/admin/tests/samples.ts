@@ -55,6 +55,17 @@ export const samples: Record<string, FormValues> = {
   services: { title: "Product builds", text: "From sketch to live." },
   process: { title: "Talk", text: "We agree what done means." },
   testimonials: { quote: "Great work", name: "Asha", role: "Founder" },
+  notes: {
+    title: "Postgres before microservices",
+    slug: "postgres-before-microservices",
+    summary: "One good database, not six services.",
+    category: "engineering",
+    date: "2026-08-22",
+    minutes: "7",
+    body: "## One database\n\n![A diagram](/img/diagram.webp)",
+    cta: "",
+    status: "draft",
+  },
   photos: {
     src: "/img/photo-goa.webp",
     alt: "Sunset on a beach in Goa",

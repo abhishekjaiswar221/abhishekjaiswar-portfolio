@@ -16,6 +16,8 @@ export type Field = Base &
     /* `signed` for values that can be below zero */
     | { kind: "number"; signed?: boolean }
     | { kind: "textarea" | "lines"; rows?: number }
+    /* long writing, with a preview beside it */
+    | { kind: "markdown" }
     | { kind: "select"; options: readonly Option[] }
     | { kind: "checkbox" }
   );
