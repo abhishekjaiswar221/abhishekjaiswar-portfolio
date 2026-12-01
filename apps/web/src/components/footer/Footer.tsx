@@ -1,9 +1,11 @@
 import { Clock } from "@/components/Clock";
-import { footerLine, socials } from "@/content/site";
+import { getSettings, getSocials } from "@/lib/data";
 import { HurdleRunner } from "@/components/game/HurdleRunner";
 import { FooterLinks } from "./FooterLinks";
 
-export function Footer() {
+export async function Footer() {
+  const [socials, { site }] = await Promise.all([getSocials(), getSettings()]);
+
   return (
     <footer className="footer">
       <div className="wrap">
@@ -15,7 +17,7 @@ export function Footer() {
               abhishek jaiswar · <Clock />
             </p>
             <p className="mono">
-              {footerLine} · © {new Date().getFullYear()}
+              {site.footerLine} · © {new Date().getFullYear()}
             </p>
           </div>
         </div>

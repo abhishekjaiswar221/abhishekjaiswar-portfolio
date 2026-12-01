@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import { type Project, projects } from "@/content/projects";
+import { SiteImage } from "@/components/SiteImage";
+import { getProjects } from "@/lib/data";
+import type { Project } from "@/lib/data/types";
 
 const numFmt = new Intl.NumberFormat("en-IN");
 
@@ -26,7 +27,7 @@ function Entry({ project: p, delay }: { project: Project; delay?: number }) {
         tabIndex={-1}
         aria-hidden="true"
       >
-        <Image
+        <SiteImage
           src={p.shot}
           alt=""
           width={1600}
@@ -83,7 +84,9 @@ function Entry({ project: p, delay }: { project: Project; delay?: number }) {
   );
 }
 
-export function FieldEntries() {
+export async function FieldEntries() {
+  const projects = await getProjects();
+
   return (
     <section className="section" id="entries" aria-labelledby="entries-title">
       <div className="wrap">

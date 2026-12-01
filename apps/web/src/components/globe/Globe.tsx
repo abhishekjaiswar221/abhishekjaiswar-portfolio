@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import { useEffect, useRef, useState } from "react";
-import { pins } from "@/content/pins";
+import type { Pin } from "@/lib/data/types";
 import {
   clockIn,
   type GlobeData,
@@ -48,7 +49,7 @@ async function loadData(): Promise<GlobeData> {
 /* Where the visitor is, where I am, and the places I've been. Nothing runs
    until the section is near the screen. Every failure falls back: no IP → the
    browser time zone, no weather → no temperatures, no WebGL → the static image. */
-export function Globe() {
+export function Globe({ pins }: { pins: Pin[] }) {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const mount = useRef<HTMLDivElement>(null);
@@ -146,7 +147,7 @@ export function Globe() {
       engine.current = null;
       setLive(false);
     };
-  }, []);
+  }, [pins]);
 
   function pick(i: number) {
     setActive(i);
@@ -211,7 +212,7 @@ export function Globe() {
           <div ref={card} className="pin-card" role="status" hidden={!pin}>
             {pin && (
               <>
-                <Image
+                <SiteImage
                   src={pin.photo}
                   alt=""
                   width={168}

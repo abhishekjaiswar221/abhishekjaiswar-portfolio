@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ticket } from "@/components/Ticket";
-import { heroTicket } from "@/content/home";
-import { linkRows, linksBio, linkSocials, type LinkRow } from "@/content/links";
+import { getLinkRows, getSettings, getSocials } from "@/lib/data";
+import type { LinkRow } from "@/lib/data/types";
 
 const description =
   "Everything in one place: portfolio, work with me, notes, products, GitHub and what I code to.";
@@ -12,9 +12,6 @@ export const metadata: Metadata = {
   description,
   openGraph: { title: "Links · Abhishek Jaiswar", description },
 };
-
-/* the card shows what's playing and what's on; the run stays on the home page */
-const ticket = heroTicket.filter((t) => t.label !== "this week");
 
 function Row({ row }: { row: LinkRow }) {
   const body = (
@@ -46,7 +43,20 @@ function Row({ row }: { row: LinkRow }) {
   );
 }
 
-export default function LinksPage() {
+export default async function LinksPage() {
+  const [linkRows, socials, { hero, site }] = await Promise.all([
+    getLinkRows(),
+    getSocials(),
+    getSettings(),
+  ]);
+  /* the card shows what's playing and what's on; the run stays on the home page */
+  const ticket = hero.ticket.filter((t) => t.label !== "this week");
+  /* GitHub has a row above; the rest sit in the small row below */
+  const linkSocials = [
+    ...socials.filter((s) => s.label !== "GitHub"),
+    { label: "Email", href: `mailto:${site.contactEmail}` },
+  ];
+
   return (
     <section className="links-page" aria-labelledby="links-title">
       <div className="wrap links-col">
@@ -55,12 +65,16 @@ export default function LinksPage() {
             aj
           </span>
           <h1 id="links-title">Abhishek Jaiswar</h1>
-          <p>{linksBio}</p>
+          <p>{site.linksBio}</p>
           <Ticket items={ticket} />
         </div>
         <ul className="link-list">
           {linkRows.map((row, i) => (
-            <li key={row.title} data-reveal data-delay={String(i * 40)}>
+            <li
+              key={`${row.title} ${row.href}`}
+              data-reveal
+              data-delay={String(i * 40)}
+            >
               <Row row={row} />
             </li>
           ))}

@@ -1,16 +1,5 @@
-/* Notes (the blog). Placeholder entries from the design; these become MDX rows
-   in the admin-managed database later, so only the list fields live here. The
-   home page shows the latest few, the notes index shows them all. */
-
-export type Note = {
-  slug: string;
-  /* ISO date, YYYY-MM-DD */
-  date: string;
-  title: string;
-  summary: string;
-  category: string;
-  minutes: number;
-};
+/* First-time content: the notes list. Placeholders from the design. */
+import type { Note } from "../../src/lib/data/types";
 
 export const notes: Note[] = [
   {
@@ -74,45 +63,3 @@ export const notes: Note[] = [
     minutes: 4,
   },
 ];
-
-/* newest first */
-export function latestNotes(count = notes.length): Note[] {
-  return [...notes]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, count);
-}
-
-/* Fixed names, not Intl: en-GB writes "Sept" in newer ICU versions, and
-   server and browser can disagree. */
-const MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
-/* "2026-09-14" → "14 Sep 2026" */
-export function formatNoteDate(iso: string): string {
-  const [y, m, d] = iso.split("-");
-  return `${d} ${MONTHS[Number(m) - 1]} ${y}`;
-}
-
-export function findNote(slug: string): Note | undefined {
-  return notes.find((n) => n.slug === slug);
-}
-
-/* the next older note, wrapping from the oldest back to the newest */
-export function nextNote(slug: string): Note | undefined {
-  const list = latestNotes();
-  const i = list.findIndex((n) => n.slug === slug);
-  const next = list[(i + 1) % list.length];
-  return i === -1 || next?.slug === slug ? undefined : next;
-}

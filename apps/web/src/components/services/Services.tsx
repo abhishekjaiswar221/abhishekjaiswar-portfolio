@@ -1,8 +1,10 @@
-import { services, steps } from "@/content/services";
+import { getServices, getSteps } from "@/lib/data";
 
 const delay = (i: number) => (i ? i * 60 : undefined);
 
-export function Services() {
+export async function Services() {
+  const [services, steps] = await Promise.all([getServices(), getSteps()]);
+
   return (
     <section className="section" id="services" aria-labelledby="services-title">
       <div className="wrap">

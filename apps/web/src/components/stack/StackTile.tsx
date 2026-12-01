@@ -1,7 +1,7 @@
 "use client";
 
 import { type CSSProperties, useRef } from "react";
-import type { Tool } from "@/content/stack";
+import type { Tool } from "@/lib/data/types";
 
 /* An icon tile whose name tag shows on hover or focus. Before it shows, the tag
    is nudged sideways if it would run off either edge of the screen. */

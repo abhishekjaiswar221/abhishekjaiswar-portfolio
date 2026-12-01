@@ -1,16 +1,5 @@
-/* The tools I build with, grouped. Icons are Simple Icons (CC0): one or more
-   SVG paths in a 24x24 box. `brand` colours the icon on hover in light mode,
-   `brandDark` in dark mode. Generated from design/index.html. */
-
-export type Tool = {
-  name: string;
-  brand: string;
-  brandDark: string;
-  viewBox: string;
-  paths: string[];
-};
-
-export type ToolGroup = { label: string; tools: Tool[] };
+/* First-time content: the tool stack, with each icon's SVG paths. */
+import type { ToolGroup } from "../../src/lib/data/types";
 
 export const stack: ToolGroup[] = [
   {

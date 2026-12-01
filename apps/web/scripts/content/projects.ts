@@ -1,20 +1,5 @@
-/* Client work shown as notebook entries. Placeholder entries from the design;
-   these move to the admin-managed database later. */
-
-export type ProjectStatus = "live" | "shipping" | "archived";
-
-export type Project = {
-  no: number;
-  date: string;
-  title: string;
-  status: ProjectStatus;
-  /* outcome line: "→ {value}{suffix} {text}"; the value counts up on reveal */
-  outcome: { value: number; suffix: string; text: string };
-  stack: string[];
-  shot: string;
-  site?: string;
-  code?: string;
-};
+/* First-time content: client work. Placeholders from the design. */
+import type { Project } from "../../src/lib/data/types";
 
 export const projects: Project[] = [
   {

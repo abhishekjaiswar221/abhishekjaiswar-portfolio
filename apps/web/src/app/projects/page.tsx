@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
 import { RepoList } from "@/components/projects/RepoList";
-import { repos } from "@/content/repos";
+import { getRepos } from "@/lib/data";
 
 const description =
   "Every project in one place: client work, my own products, and tools I made for other developers.";
@@ -12,7 +12,9 @@ export const metadata: Metadata = {
   openGraph: { title: "All projects · Abhishek Jaiswar", description },
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const repos = await getRepos();
+
   return (
     <>
       <PageHead

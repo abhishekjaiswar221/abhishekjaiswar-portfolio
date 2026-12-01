@@ -1,7 +1,7 @@
 /* Command menu data and matching, ported from design/js/core.js. Commands are
    plain data with an action key; CommandMenu decides what each action does,
    so this file stays free of React and the DOM. */
-import { socials } from "@/content/site";
+import type { Social } from "./data/types";
 
 export type Action =
   | { kind: "section"; id: string }
@@ -39,7 +39,7 @@ const page = (
   action: { kind: "page", href },
 });
 
-const elsewhere = (label: string): Command[] =>
+const elsewhere = (socials: Social[], label: string): Command[] =>
   socials
     .filter((s) => s.label === label)
     .map((s) => ({
@@ -50,7 +50,7 @@ const elsewhere = (label: string): Command[] =>
       action: { kind: "external", href: s.href },
     }));
 
-export const COMMANDS: Command[] = [
+export const buildCommands = (socials: Social[]): Command[] => [
   section("entries", "Field entries", ["work", "projects", "lab"]),
   section("products", "Own products", ["started", "ventures"]),
   section("services", "Services", ["hire", "process", "pricing"]),
@@ -82,13 +82,13 @@ export const COMMANDS: Command[] = [
     keywords: ["dark", "light", "mode"],
     action: { kind: "theme" },
   },
-  ...elsewhere("GitHub"),
-  ...elsewhere("LinkedIn"),
+  ...elsewhere(socials, "GitHub"),
+  ...elsewhere(socials, "LinkedIn"),
 ];
 
 /* Label starting with the query beats label containing it, which beats a
    keyword match; ties keep list order. An empty query returns everything. */
-export function filterCommands(query: string, commands = COMMANDS): Command[] {
+export function filterCommands(query: string, commands: Command[]): Command[] {
   const q = query.trim().toLowerCase();
   if (!q) return commands.slice();
   return commands

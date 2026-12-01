@@ -9,8 +9,15 @@ import { OwnProducts } from "@/components/products/OwnProducts";
 import { Services } from "@/components/services/Services";
 import { Stack } from "@/components/stack/Stack";
 import { Testimonials } from "@/components/testimonials/Testimonials";
+import { getJobs, getPins, getSettings } from "@/lib/data";
 
-export default function Home() {
+export default async function Home() {
+  const [jobs, pins, { timelineAxis }] = await Promise.all([
+    getJobs(),
+    getPins(),
+    getSettings(),
+  ]);
+
   return (
     <>
       <Hero />
@@ -18,10 +25,10 @@ export default function Home() {
       <OwnProducts />
       <Services />
       <Testimonials />
-      <Experience />
+      <Experience jobs={jobs} timelineAxis={timelineAxis} />
       <Stack />
       <OffScreen />
-      <Globe />
+      <Globe pins={pins} />
       <Notes />
       <Contact />
     </>

@@ -1,12 +1,5 @@
-/* Products started on the side. Placeholder entries from the design; these move
-   to the admin-managed database later. */
-
-export type Product = {
-  name: string;
-  years: string;
-  blurb: string;
-  status: "live" | "archived";
-};
+/* First-time content: products started on the side. Placeholders from the design. */
+import type { Product } from "../../src/lib/data/types";
 
 export const products: Product[] = [
   {

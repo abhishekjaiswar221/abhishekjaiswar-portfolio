@@ -1,9 +1,7 @@
-/* What I build and how a project runs. Placeholder copy from the design; moves
-   to the admin-managed database later. */
+/* First-time content: what I build and how a project runs. */
+import type { Service } from "../../src/lib/data/types";
 
-export type Item = { title: string; text: string };
-
-export const services: Item[] = [
+export const services: Service[] = [
   {
     title: "MVPs for founders",
     text: "A first version real users can sign up to.",
@@ -22,7 +20,7 @@ export const services: Item[] = [
   },
 ];
 
-export const steps: Item[] = [
+export const steps: Service[] = [
   { title: "Call", text: "30 minutes on what you're building and why." },
   { title: "Scope", text: "A written plan, a fixed price in ₹, a date." },
   { title: "Build", text: "A working demo every Friday." },

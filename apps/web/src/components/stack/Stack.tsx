@@ -1,7 +1,9 @@
-import { stack } from "@/content/stack";
+import { getStack } from "@/lib/data";
 import { StackTile } from "./StackTile";
 
-export function Stack() {
+export async function Stack() {
+  const stack = await getStack();
+
   return (
     <section className="section" id="stack" aria-labelledby="stack-title">
       <div className="wrap">

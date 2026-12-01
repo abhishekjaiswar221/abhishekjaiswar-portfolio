@@ -1,12 +1,7 @@
-/* Words from clients. PLACEHOLDERS from the design: the names and companies
-   are invented and must be replaced with real, approved quotes before launch.
-   Moves to the admin-managed database later. */
-
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-};
+/* First-time content: words from clients. PLACEHOLDERS from the design: the
+   names and companies are invented and must be replaced in the admin with real,
+   approved quotes before launch. */
+import type { Testimonial } from "../../src/lib/data/types";
 
 export const testimonials: Testimonial[] = [
   {

@@ -1,5 +1,5 @@
 import { Fragment, type HTMLAttributes } from "react";
-import type { TicketItem } from "@/content/home";
+import type { TicketItem } from "@/lib/data/types";
 
 /* The "now playing" ticket: an equaliser then label · value pairs split by
    slashes. Used by the hero and the links card. Extra props (data-reveal and

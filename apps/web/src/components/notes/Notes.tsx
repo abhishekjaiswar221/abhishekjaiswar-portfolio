@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { latestNotes } from "@/content/notes";
+import { getNotes } from "@/lib/data";
 import { PostList } from "./PostList";
 
-export function Notes() {
+export async function Notes() {
+  const notes = await getNotes();
+
   return (
     <section className="section" id="notes" aria-labelledby="notes-title">
       <div className="wrap">
@@ -15,7 +17,7 @@ export function Notes() {
             the whole notebook →
           </Link>
         </header>
-        <PostList notes={latestNotes(5)} />
+        <PostList notes={notes.slice(0, 5)} />
       </div>
     </section>
   );

@@ -1,0 +1,227 @@
+/* Reads the content the public pages show. Each takes the database, so tests can
+   pass a throwaway one. */
+import type { Database, SettingKey } from "@repo/db";
+import * as table from "@repo/db/schema";
+import { and, asc, desc, eq } from "drizzle-orm";
+import { formatMonth } from "../format";
+import type {
+  Job,
+  LinkRow,
+  Note,
+  NoteWithBody,
+  Photo,
+  Pin,
+  Product,
+  Project,
+  Repo,
+  Service,
+  Settings,
+  Show,
+  Social,
+  Testimonial,
+  ToolGroup,
+} from "./types";
+
+const SETTING_KEYS: SettingKey[] = [
+  "hero",
+  "site",
+  "listening",
+  "runWeek",
+  "timelineAxis",
+];
+
+export async function readSettings(db: Database): Promise<Settings> {
+  const rows = await db.select().from(table.settings);
+  const values = new Map(rows.map((row) => [row.key, row.value]));
+  const missing = SETTING_KEYS.filter((key) => !values.has(key));
+  if (missing.length > 0) {
+    throw new Error(
+      `The database has no ${missing.join(", ")} setting. Load the content with: pnpm --filter web seed`,
+    );
+  }
+  return Object.fromEntries(values) as Settings;
+}
+
+export function listSocials(db: Database): Promise<Social[]> {
+  const t = table.socials;
+  return db
+    .select({ label: t.label, href: t.href })
+    .from(t)
+    .orderBy(asc(t.position), asc(t.id));
+}
+
+export async function listLinkRows(db: Database): Promise<LinkRow[]> {
+  const t = table.links;
+  const rows = await db
+    .select({ title: t.title, sub: t.sub, href: t.href })
+    .from(t)
+    .orderBy(asc(t.position), asc(t.id));
+  /* the admin accepts only a site path or an https address */
+  return rows.map((row) => ({ ...row, href: row.href as LinkRow["href"] }));
+}
+
+export async function listProjects(db: Database): Promise<Project[]> {
+  const rows = await db
+    .select()
+    .from(table.projects)
+    .orderBy(desc(table.projects.no));
+  return rows.map((row) => ({
+    no: row.no,
+    date: formatMonth(row.date),
+    title: row.title,
+    status: row.status,
+    outcome: {
+      value: row.outcomeValue,
+      suffix: row.outcomeSuffix,
+      text: row.outcomeText,
+    },
+    stack: row.stack,
+    shot: row.shot,
+    site: row.siteUrl ?? undefined,
+    code: row.codeUrl ?? undefined,
+  }));
+}
+
+export async function listRepos(db: Database): Promise<Repo[]> {
+  const rows = await db
+    .select()
+    .from(table.repos)
+    .orderBy(desc(table.repos.pushedOn), asc(table.repos.name));
+  return rows.map((row) => ({
+    name: row.name,
+    description: row.description,
+    kind: row.kind,
+    topics: row.topics,
+    language: row.language,
+    stars: row.stars,
+    updated: row.pushedOn,
+    archived: row.archived,
+    homepage: row.homepage ?? undefined,
+    code: row.codeUrl ?? undefined,
+  }));
+}
+
+export function listProducts(db: Database): Promise<Product[]> {
+  const t = table.products;
+  return db
+    .select({ name: t.name, years: t.years, blurb: t.blurb, status: t.status })
+    .from(t)
+    .orderBy(asc(t.position), asc(t.id));
+}
+
+export function listServices(db: Database): Promise<Service[]> {
+  const t = table.services;
+  return db
+    .select({ title: t.title, text: t.text })
+    .from(t)
+    .orderBy(asc(t.position), asc(t.id));
+}
+
+export function listSteps(db: Database): Promise<Service[]> {
+  const t = table.processSteps;
+  return db
+    .select({ title: t.title, text: t.text })
+    .from(t)
+    .orderBy(asc(t.position), asc(t.id));
+}
+
+export function listTestimonials(db: Database): Promise<Testimonial[]> {
+  const t = table.testimonials;
+  return db
+    .select({ quote: t.quote, name: t.name, role: t.role })
+    .from(t)
+    .orderBy(asc(t.position), asc(t.id));
+}
+
+export async function listJobs(db: Database): Promise<Job[]> {
+  const rows = await db
+    .select()
+    .from(table.jobs)
+    .orderBy(asc(table.jobs.position), asc(table.jobs.id));
+  return rows.map((row) => ({
+    role: row.role,
+    org: row.org,
+    years: row.years,
+    line: row.line,
+    logo: { src: row.logoSrc, width: row.logoWidth, height: row.logoHeight },
+    span: { from: row.spanFrom, to: row.spanTo },
+  }));
+}
+
+/* tools in order; each group sits where its first tool does */
+export async function listStack(db: Database): Promise<ToolGroup[]> {
+  const rows = await db
+    .select()
+    .from(table.tools)
+    .orderBy(asc(table.tools.position), asc(table.tools.id));
+  const groups = new Map<string, ToolGroup>();
+  for (const { section, name, brand, brandDark, viewBox, paths } of rows) {
+    const group = groups.get(section) ?? { label: section, tools: [] };
+    group.tools.push({ name, brand, brandDark, viewBox, paths });
+    groups.set(section, group);
+  }
+  return [...groups.values()];
+}
+
+export function listPhotos(db: Database): Promise<Photo[]> {
+  const t = table.photos;
+  return db
+    .select({ src: t.src, alt: t.alt, caption: t.caption })
+    .from(t)
+    .orderBy(asc(t.position), asc(t.id));
+}
+
+export function listWatching(db: Database): Promise<Show[]> {
+  const t = table.watching;
+  return db
+    .select({ title: t.title, note: t.note })
+    .from(t)
+    .orderBy(asc(t.position), asc(t.id));
+}
+
+export function listPins(db: Database): Promise<Pin[]> {
+  const t = table.pins;
+  return db
+    .select({
+      name: t.name,
+      year: t.year,
+      lat: t.lat,
+      lon: t.lon,
+      photo: t.photo,
+      note: t.note,
+    })
+    .from(t)
+    .orderBy(asc(t.position), asc(t.id));
+}
+
+const noteColumns = {
+  slug: table.notes.slug,
+  date: table.notes.date,
+  title: table.notes.title,
+  summary: table.notes.summary,
+  category: table.notes.category,
+  minutes: table.notes.minutes,
+};
+
+const published = eq(table.notes.status, "published");
+
+/* newest first; drafts are only ever seen in the admin */
+export function listNotes(db: Database): Promise<Note[]> {
+  return db
+    .select(noteColumns)
+    .from(table.notes)
+    .where(published)
+    .orderBy(desc(table.notes.date), desc(table.notes.id));
+}
+
+export async function findNote(
+  db: Database,
+  slug: string,
+): Promise<NoteWithBody | undefined> {
+  const [note] = await db
+    .select({ ...noteColumns, body: table.notes.body, cta: table.notes.cta })
+    .from(table.notes)
+    .where(and(eq(table.notes.slug, slug), published))
+    .limit(1);
+  return note;
+}

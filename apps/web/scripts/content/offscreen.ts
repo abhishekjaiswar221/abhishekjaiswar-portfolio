@@ -1,7 +1,5 @@
-/* Life away from the desk. Placeholder entries from the design; these move to
-   the admin-managed database later (the run week could come from Strava). */
-
-export type Photo = { src: string; alt: string; caption: string };
+/* First-time content: life away from the desk. Placeholders from the design. */
+import type { Photo, Show } from "../../src/lib/data/types";
 
 export const photos: Photo[] = [
   {
@@ -26,7 +24,7 @@ export const photos: Photo[] = [
   },
 ];
 
-export const watching: { title: string; note: string }[] = [
+export const watching: Show[] = [
   { title: "Frieren: Beyond Journey's End", note: "ep 22 / 28" },
   { title: "Vinland Saga", note: "rewatch" },
   { title: "Perfect Days", note: "film · loved it" },

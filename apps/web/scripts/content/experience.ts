@@ -1,16 +1,5 @@
-/* Work history. Placeholder roles from the design; moves to the admin-managed
-   database later. */
-
-export type Job = {
-  role: string;
-  org: string;
-  years: string;
-  line: string;
-  /* width and height are the size shown (24px tall); next/image serves 1x and 2x from them */
-  logo: { src: string; width: number; height: number };
-  /* bar on the timeline, in years; `to` is exclusive, so a 2022-only job is 2022 → 2023 */
-  span: { from: number; to: number };
-};
+/* First-time content: work history. Placeholder roles from the design. */
+import type { Job } from "../../src/lib/data/types";
 
 /* the timeline axis runs from `from` to `to`; labels are spread evenly under it */
 export const timelineAxis = {

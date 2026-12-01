@@ -5,14 +5,15 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type KeyboardEvent,
 } from "react";
 import { CMDK_OPEN_EVENT } from "@/components/nav/Nav";
-import { contactEmail } from "@/content/site";
 import { copyText } from "@/lib/clipboard";
-import { filterCommands, type Command } from "@/lib/commands";
+import { buildCommands, filterCommands, type Command } from "@/lib/commands";
+import type { Social } from "@/lib/data/types";
 import { prefersReducedMotion } from "@/lib/reveal";
 import { toggleTheme } from "@/lib/theme";
 import { toast } from "@/lib/toast";
@@ -20,7 +21,13 @@ import { toast } from "@/lib/toast";
 /* ⌘K / Ctrl+K anywhere, or the nav button. A modal combobox: typing filters,
    arrows move, Enter runs, Escape or the backdrop closes and focus goes back
    to whatever opened it. */
-export function CommandMenu() {
+export function CommandMenu({
+  socials,
+  contactEmail,
+}: {
+  socials: Social[];
+  contactEmail: string;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -30,7 +37,8 @@ export function CommandMenu() {
   const [query, setQuery] = useState("");
   const [sel, setSel] = useState(0);
 
-  const results = filterCommands(query);
+  const commands = useMemo(() => buildCommands(socials), [socials]);
+  const results = filterCommands(query, commands);
   const active = Math.min(sel, Math.max(0, results.length - 1));
   const activeId = results[active]
     ? `cmdk-opt-${results[active].id}`

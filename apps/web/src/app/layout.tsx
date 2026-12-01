@@ -4,6 +4,7 @@ import { CommandMenu } from "@/components/cmdk/CommandMenu";
 import { Footer } from "@/components/footer/Footer";
 import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/nav/Nav";
+import { getSettings, getSocials } from "@/lib/data";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -39,7 +40,9 @@ export const viewport: Viewport = {
    - the saved theme (fn-theme) is applied so dark mode never flashes light. */
 const headScript = `(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.classList.contains("motion-ready"))d.classList.remove("js")},2500);try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("reduced-motion")}catch(e){}try{if(localStorage.getItem("fn-theme")==="dark")d.setAttribute("data-theme","dark")}catch(e){}})()`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const [socials, { site }] = await Promise.all([getSocials(), getSettings()]);
+
   return (
     <html
       lang="en"
@@ -58,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Motion />
-        <CommandMenu />
+        <CommandMenu socials={socials} contactEmail={site.contactEmail} />
       </body>
     </html>
   );

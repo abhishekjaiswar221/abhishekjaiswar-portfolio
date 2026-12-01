@@ -4,19 +4,19 @@ import { readFileSync } from "node:fs";
 import * as table from "@repo/db/schema";
 import type { Database } from "@repo/db";
 import { insertIfEmpty } from "@repo/db/seed";
-import { jobs, timelineAxis } from "../src/content/experience";
-import { heroLede, heroStatus, heroTicket } from "../src/content/home";
-import { linkRows, linksBio } from "../src/content/links";
-import { notes } from "../src/content/notes";
-import { listening, photos, runWeek, watching } from "../src/content/offscreen";
-import { pins } from "../src/content/pins";
-import { products } from "../src/content/products";
-import { projects } from "../src/content/projects";
-import { repos } from "../src/content/repos";
-import { services, steps } from "../src/content/services";
-import { contactEmail, footerLine, socials } from "../src/content/site";
-import { stack } from "../src/content/stack";
-import { testimonials } from "../src/content/testimonials";
+import { jobs, timelineAxis } from "./content/experience";
+import { heroLede, heroStatus, heroTicket } from "./content/home";
+import { linkRows, linksBio } from "./content/links";
+import { notes } from "./content/notes";
+import { listening, photos, runWeek, watching } from "./content/offscreen";
+import { pins } from "./content/pins";
+import { products } from "./content/products";
+import { projects } from "./content/projects";
+import { repos } from "./content/repos";
+import { services, steps } from "./content/services";
+import { contactEmail, footerLine, socials } from "./content/site";
+import { stack } from "./content/stack";
+import { testimonials } from "./content/testimonials";
 
 /* the notes that have a body, as Markdown next to this script */
 const writtenNotes: Partial<Record<string, { cta: string }>> = {

@@ -1,20 +1,27 @@
 "use client";
 
-import Image from "next/image";
 import { type CSSProperties, useState } from "react";
-import { jobs, timelineAxis } from "@/content/experience";
+import { SiteImage } from "@/components/SiteImage";
+import type { Job, Settings } from "@/lib/data/types";
 
 type View = "list" | "timeline";
 
 const VIEWS: View[] = ["list", "timeline"];
 
+type Axis = Settings["timelineAxis"];
+
 /* position of a year on the axis, 0 to 1 */
-function at(year: number) {
-  const { from, to } = timelineAxis;
+function at(year: number, { from, to }: Axis) {
   return Math.min(1, Math.max(0, (year - from) / (to - from)));
 }
 
-export function Experience() {
+export function Experience({
+  jobs,
+  timelineAxis,
+}: {
+  jobs: Job[];
+  timelineAxis: Axis;
+}) {
   const [view, setView] = useState<View>("list");
 
   return (
@@ -50,16 +57,16 @@ export function Experience() {
           <ol className="exp-list">
             {jobs.map((j) => (
               <li
-                key={j.role}
+                key={`${j.role} ${j.org} ${j.years}`}
                 className="exp"
                 style={
                   {
-                    "--from": at(j.span.from),
-                    "--to": at(j.span.to),
+                    "--from": at(j.span.from, timelineAxis),
+                    "--to": at(j.span.to, timelineAxis),
                   } as CSSProperties
                 }
               >
-                <Image
+                <SiteImage
                   src={j.logo.src}
                   alt=""
                   width={j.logo.width}

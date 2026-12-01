@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { Ticket } from "@/components/Ticket";
-import { heroLede, heroStatus, heroTicket } from "@/content/home";
+import { getSettings } from "@/lib/data";
 
-export function Hero() {
+export async function Hero() {
+  const { hero } = await getSettings();
+
   return (
     <section className="fn-hero" id="hero" aria-labelledby="hero-title">
       <div className="wrap">
         <div className="hero-copy">
           <p className="stamp" data-reveal>
-            {heroStatus}
+            {hero.status}
           </p>
           <h1 id="hero-title" data-reveal-lines>
             <span className="line">
@@ -23,7 +25,7 @@ export function Hero() {
             </span>
           </h1>
           <p className="lede" data-reveal data-delay="300">
-            {heroLede}
+            {hero.lede}
           </p>
           <div className="hero-ctas" data-reveal data-delay="450">
             <a className="btn btn--primary" href="#contact">
@@ -33,7 +35,7 @@ export function Hero() {
               read the notebook →
             </Link>
           </div>
-          <Ticket items={heroTicket} data-reveal data-delay="600" />
+          <Ticket items={hero.ticket} data-reveal data-delay="600" />
         </div>
       </div>
     </section>

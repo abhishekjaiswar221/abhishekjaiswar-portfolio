@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PostList } from "@/components/notes/PostList";
 import { PageHead } from "@/components/PageHead";
-import { latestNotes } from "@/content/notes";
+import { getNotes } from "@/lib/data";
 
 const description =
   "The notebook: process, engineering, pricing, and what running and travel taught me about building.";
@@ -12,7 +12,9 @@ export const metadata: Metadata = {
   openGraph: { title: "Notes · Abhishek Jaiswar", description },
 };
 
-export default function NotesPage() {
+export default async function NotesPage() {
+  const notes = await getNotes();
+
   return (
     <>
       <PageHead
@@ -25,7 +27,7 @@ export default function NotesPage() {
       />
       <section className="section section--tight" aria-label="All notes">
         <div className="wrap">
-          <PostList notes={latestNotes()} showCategory />
+          <PostList notes={notes} showCategory />
         </div>
       </section>
     </>

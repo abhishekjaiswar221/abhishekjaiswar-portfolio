@@ -1,5 +1,5 @@
 import createGlobe, { type COBEOptions, type Globe } from "cobe";
-import type { Pin } from "@/content/pins";
+import type { Pin } from "@/lib/data/types";
 import { focusPhi, type Located, ME, nearMe, project } from "@/lib/globe";
 import { getTheme, THEME_EVENT } from "@/lib/theme";
 

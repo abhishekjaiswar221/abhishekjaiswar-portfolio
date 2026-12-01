@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { listening, photos, runWeek, watching } from "@/content/offscreen";
+import { SiteImage } from "@/components/SiteImage";
+import { getPhotos, getSettings, getWatching } from "@/lib/data";
 
 const days = [
   "Monday",
@@ -15,7 +15,12 @@ const days = [
 /* the tallest bar stands for 9 km */
 const chartTop = 9;
 
-export function OffScreen() {
+export async function OffScreen() {
+  const [photos, watching, { runWeek, listening }] = await Promise.all([
+    getPhotos(),
+    getWatching(),
+    getSettings(),
+  ]);
   const total = runWeek.km.reduce((sum, km) => sum + km, 0);
   const runs = runWeek.km.filter(Boolean).length;
 
@@ -41,7 +46,7 @@ export function OffScreen() {
             <div className="photo-row">
               {photos.map((photo) => (
                 <figure key={photo.src} className="photo taped">
-                  <Image
+                  <SiteImage
                     src={photo.src}
                     alt={photo.alt}
                     width={1200}

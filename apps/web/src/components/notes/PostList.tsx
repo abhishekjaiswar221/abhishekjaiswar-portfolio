@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { formatNoteDate, type Note } from "@/content/notes";
+import type { Note } from "@/lib/data/types";
+import { formatNoteDate } from "@/lib/format";
 
 /* One row per note: date, title with summary, read time. The notes index passes
    `showCategory` to add the category above each title. */

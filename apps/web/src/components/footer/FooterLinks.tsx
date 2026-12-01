@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { Social } from "@/content/site";
+import type { Social } from "@/lib/data/types";
 
 /* Socials only on the home page; every other page points to /links. */
 export function FooterLinks({ socials }: { socials: Social[] }) {

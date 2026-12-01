@@ -1,14 +1,5 @@
-/* Places on the globe. Placeholder entries from the design; these move to the
-   admin-managed database later. */
-
-export type Pin = {
-  name: string;
-  year: number;
-  lat: number;
-  lon: number;
-  photo: string;
-  note: string;
-};
+/* First-time content: places on the globe. Placeholders from the design. */
+import type { Pin } from "../../src/lib/data/types";
 
 const placeholder = "/img/photo-placeholder.webp";
 

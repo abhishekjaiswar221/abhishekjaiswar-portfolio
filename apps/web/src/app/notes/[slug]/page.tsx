@@ -2,20 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { noteBodies } from "@/content/note-bodies";
-import { findNote, formatNoteDate, nextNote, notes } from "@/content/notes";
+import { getNote, getNotes } from "@/lib/data";
+import { formatNoteDate } from "@/lib/format";
+import { nextNote } from "@/lib/notes";
 
 /* only the notes that exist; any other slug is a 404 */
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return notes.map((n) => ({ slug: n.slug }));
+export async function generateStaticParams() {
+  return (await getNotes()).map((n) => ({ slug: n.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/notes/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const note = findNote(slug);
+  const note = await getNote(slug);
   if (!note) return {};
   return {
     title: note.title,
@@ -33,10 +35,10 @@ export async function generateMetadata({
 
 export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
   const { slug } = await params;
-  const note = findNote(slug);
+  const note = await getNote(slug);
   if (!note) notFound();
   const body = noteBodies[slug];
-  const next = nextNote(slug);
+  const next = nextNote(await getNotes(), slug);
   /* the arrow stays on the same line as the title's last word */
   const lastWord = next ? next.title.lastIndexOf(" ") + 1 : 0;
 

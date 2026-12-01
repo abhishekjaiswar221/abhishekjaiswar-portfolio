@@ -1,6 +1,8 @@
-import { products } from "@/content/products";
+import { getProducts } from "@/lib/data";
 
-export function OwnProducts() {
+export async function OwnProducts() {
+  const products = await getProducts();
+
   return (
     <section className="section" id="products" aria-labelledby="products-title">
       <div className="wrap">

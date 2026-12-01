@@ -1,37 +1,6 @@
-/* Every project, shaped like what the GitHub REST API returns for a repo
-   (/users/{user}/repos), plus the kind used by the filter. Placeholder repos
-   from the design; the live list comes from GitHub with the backend. */
-
-export type RepoKind = "client" | "product" | "tool";
-
-export type Repo = {
-  name: string;
-  description: string;
-  kind: RepoKind;
-  topics: string[];
-  language: string;
-  /* null for a private repo: no stars and no code link to show */
-  stars: number | null;
-  /* ISO date of the last push */
-  updated: string;
-  archived?: boolean;
-  homepage?: string;
-  code?: string;
-};
-
-export const REPO_FILTERS: { kind: RepoKind | "all"; label: string }[] = [
-  { kind: "all", label: "all" },
-  { kind: "client", label: "client work" },
-  { kind: "product", label: "products" },
-  { kind: "tool", label: "tools" },
-];
-
-/* GitHub's linguist colours for the languages in use */
-export const LANG_COLORS: Record<string, string> = {
-  TypeScript: "#3178C6",
-  JavaScript: "#F1E05A",
-  Java: "#B07219",
-};
+/* First-time content: every project, shaped like what GitHub returns for a
+   repo. Placeholders from the design. */
+import type { Repo } from "../../src/lib/data/types";
 
 const GH = "https://github.com/your-handle"; // placeholder handle
 
@@ -158,28 +127,3 @@ export const repos: Repo[] = [
     code: `${GH}/annapurnas`,
   },
 ];
-
-const MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
-/* "2026-10-12" → "Oct 2026", fixed so server and client agree */
-export function formatMonth(iso: string) {
-  const [y, m] = iso.split("-");
-  return `${MONTHS[Number(m) - 1] ?? ""} ${y ?? ""}`;
-}
-
-export function isRepoKind(s: string): s is RepoKind {
-  return s === "client" || s === "product" || s === "tool";
-}

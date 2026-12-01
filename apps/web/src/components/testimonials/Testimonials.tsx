@@ -1,6 +1,8 @@
-import { testimonials } from "@/content/testimonials";
+import { getTestimonials } from "@/lib/data";
 
-export function Testimonials() {
+export async function Testimonials() {
+  const testimonials = await getTestimonials();
+
   return (
     <section
       className="section"

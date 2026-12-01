@@ -1,14 +1,9 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import {
-  formatMonth,
-  isRepoKind,
-  LANG_COLORS,
-  REPO_FILTERS,
-  type Repo,
-  type RepoKind,
-} from "@/content/repos";
+import type { Repo, RepoKind } from "@/lib/data/types";
+import { formatMonth } from "@/lib/format";
+import { isRepoKind, LANG_COLORS, REPO_FILTERS } from "@/lib/repos";
 
 type Filter = RepoKind | "all";
 
