@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Fragment } from "react";
+import { Ticket } from "@/components/Ticket";
 import { heroLede, heroStatus, heroTicket } from "@/content/home";
 
 export function Hero() {
@@ -33,27 +33,7 @@ export function Hero() {
               read the notebook →
             </Link>
           </div>
-          <p className="ticket" data-reveal data-delay="600">
-            <span className="eq" aria-hidden="true">
-              <b />
-              <b />
-              <b />
-              <b />
-            </span>
-            {heroTicket.map((item, i) => (
-              <Fragment key={item.label}>
-                {i > 0 && (
-                  <span className="sep" aria-hidden="true">
-                    /
-                  </span>
-                )}
-                <span>
-                  {item.label} · <b>{item.value}</b>
-                  {item.after && ` ${item.after}`}
-                </span>
-              </Fragment>
-            ))}
-          </p>
+          <Ticket items={heroTicket} data-reveal data-delay="600" />
         </div>
       </div>
     </section>

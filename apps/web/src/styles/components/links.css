@@ -1,0 +1,112 @@
+/* Links page (app/links/page.tsx). Ported from design/css/pages.css. */
+@layer components {
+  .links-page {
+    padding-block: clamp(2rem, 1rem + 5vw, 5rem) var(--space-7);
+  }
+  .links-col {
+    max-width: calc(34rem + 2 * var(--gutter));
+    display: grid;
+    gap: var(--space-6);
+  }
+  .links-card {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-2);
+  }
+  .links-avatar {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 2px dashed var(--accent);
+    background: var(--paper-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-lg);
+    color: var(--accent-ink);
+    transform: rotate(-4deg);
+  }
+  .links-card h1 {
+    font-size: var(--fs-lg);
+    margin-top: var(--space-2);
+  }
+  .links-card > p {
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+  }
+  .links-card .ticket {
+    margin-top: var(--space-2);
+    justify-content: center;
+  }
+  .link-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .link-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 64px;
+    padding: var(--space-4) var(--space-5);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-paper);
+    transition:
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .link-row:hover,
+  .link-row:focus-visible {
+    border-color: var(--line-strong);
+    box-shadow:
+      0 1px 0 var(--line),
+      0 16px 30px -18px rgba(40, 32, 20, 0.5);
+  }
+  html:not(.reduced-motion) .link-row:hover {
+    transform: translateY(-2px);
+  }
+  :root[data-theme="dark"] .link-row:hover,
+  :root[data-theme="dark"] .link-row:focus-visible {
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.3),
+      0 16px 30px -18px rgba(0, 0, 0, 0.9);
+  }
+  .link-row > span:first-child {
+    display: grid;
+  }
+  .link-arrow {
+    color: var(--accent-ink);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html:not(.reduced-motion) .link-row:hover .link-arrow,
+  html:not(.reduced-motion) .link-row:focus-visible .link-arrow {
+    transform: translateX(4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link-row:hover,
+    .link-row .link-arrow {
+      transform: none !important;
+    }
+  }
+  .link-title {
+    font-weight: 700;
+  }
+  .link-sub {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .links-socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--space-5);
+  }
+  .links-socials a {
+    justify-content: center;
+    min-width: 44px;
+  }
+}
