@@ -1,0 +1,35 @@
+/* Footer hurdle runner (components/game). Ported from design/css/features.css. */
+@layer components {
+  #game {
+    margin-bottom: var(--space-6);
+  }
+  .game-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+  .game-score {
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .game-wrap {
+    border: 1.5px dashed var(--ink);
+    border-radius: var(--radius-m);
+    background: var(--paper-2);
+    overflow: hidden;
+  }
+  #fn-game {
+    display: block;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  #fn-game:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .game-help {
+    margin-top: var(--space-2);
+  }
+}

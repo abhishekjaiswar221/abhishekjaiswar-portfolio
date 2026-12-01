@@ -15,6 +15,7 @@
 @import "../styles/components/notes.css";
 @import "../styles/components/contact.css";
 @import "../styles/components/cmdk.css";
+@import "../styles/components/game.css";
 
 /* Theme is set by data-theme on <html> (stored as fn-theme), not by the OS. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
