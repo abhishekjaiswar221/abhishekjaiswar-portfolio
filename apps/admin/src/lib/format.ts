@@ -8,6 +8,17 @@ const date = new Intl.DateTimeFormat("en-IN", {
 
 export const formatDate = (value: Date) => date.format(value);
 
+const dateTime = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "Asia/Kolkata",
+});
+
+export const formatDateTime = (value: Date) => dateTime.format(value);
+
 /* a stored day has no time zone, so it is read and shown in UTC */
 const month = new Intl.DateTimeFormat("en-IN", {
   month: "short",

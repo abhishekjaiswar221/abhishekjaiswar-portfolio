@@ -8,8 +8,17 @@ import { MobileMenu } from "./MobileMenu";
 import { NavLinks, type NavSection } from "./NavLinks";
 import { ProductName } from "./ProductName";
 
-const navigation = (): NavSection[] => [
-  { links: [{ href: "/", label: "Overview" }] },
+const navigation = (unread: number): NavSection[] => [
+  {
+    links: [
+      { href: "/", label: "Overview" },
+      {
+        href: "/messages",
+        label: "Messages",
+        mark: unread ? { count: unread, meaning: "unread" } : undefined,
+      },
+    ],
+  },
   ...sections.map((section) => ({
     title: section.title,
     links: section.resources.map((resource) => ({
@@ -41,12 +50,15 @@ function Account({ name }: { name: string }) {
 
 export function Shell({
   name,
+  unread,
   children,
 }: {
   name: string;
+  /* messages not yet opened */
+  unread: number;
   children: React.ReactNode;
 }) {
-  const nav = navigation();
+  const nav = navigation(unread);
   const account = <Account name={name} />;
 
   return (

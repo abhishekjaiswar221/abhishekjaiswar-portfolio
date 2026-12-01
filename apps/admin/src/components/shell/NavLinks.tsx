@@ -5,7 +5,12 @@ import { usePathname } from "next/navigation";
 
 export type NavSection = {
   title?: string;
-  links: { href: string; label: string }[];
+  links: {
+    href: string;
+    label: string;
+    /* a number waiting for attention */
+    mark?: { count: number; meaning: string };
+  }[];
 };
 
 export function NavLinks({
@@ -37,9 +42,15 @@ export function NavLinks({
                   href={link.href}
                   onClick={onNavigate}
                   aria-current={isCurrent(link.href) ? "page" : undefined}
-                  className="hover:bg-muted aria-[current=page]:bg-muted flex h-11 items-center rounded-md px-2 text-sm aria-[current=page]:font-semibold md:h-8"
+                  className="hover:bg-muted aria-[current=page]:bg-muted flex h-11 items-center justify-between gap-2 rounded-md px-2 text-sm aria-[current=page]:font-semibold md:h-8"
                 >
                   {link.label}
+                  {link.mark && (
+                    <span className="bg-primary text-primary-foreground min-w-5 rounded-full px-1.5 text-center text-xs font-medium tabular-nums leading-5">
+                      {link.mark.count}
+                      <span className="sr-only"> {link.mark.meaning}</span>
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}

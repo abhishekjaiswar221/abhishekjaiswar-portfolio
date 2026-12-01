@@ -16,10 +16,13 @@ import { PendingButton } from "./PendingButton";
 export function DeleteEntry({
   noun,
   title,
+  heading = `Delete “${title}”?`,
   action,
 }: {
   noun: string;
   title: string;
+  /* for something that is not known by its title alone */
+  heading?: string;
   action: () => Promise<void>;
 }) {
   return (
@@ -31,9 +34,7 @@ export function DeleteEntry({
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle className="break-words">
-            Delete “{title}”?
-          </AlertDialogTitle>
+          <AlertDialogTitle className="break-words">{heading}</AlertDialogTitle>
           <AlertDialogDescription>
             The {noun} is removed from the database. This cannot be undone.
           </AlertDialogDescription>
