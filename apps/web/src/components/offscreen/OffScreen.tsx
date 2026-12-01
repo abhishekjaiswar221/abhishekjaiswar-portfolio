@@ -12,8 +12,6 @@ const days = [
   "Saturday",
   "Sunday",
 ];
-/* the tallest bar stands for 9 km */
-const chartTop = 9;
 
 export async function OffScreen() {
   const [photos, watching, { runWeek, listening }] = await Promise.all([
@@ -23,6 +21,8 @@ export async function OffScreen() {
   ]);
   const total = runWeek.km.reduce((sum, km) => sum + km, 0);
   const runs = runWeek.km.filter(Boolean).length;
+  /* a full bar is 9 km, or the longest run when one goes past that */
+  const chartTop = Math.max(9, ...runWeek.km);
 
   return (
     <section
