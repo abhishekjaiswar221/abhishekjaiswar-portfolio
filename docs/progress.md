@@ -4,9 +4,9 @@ As of 2026-12-01
 
 ## Summary
 
-Every page in the static Field Notebook design (`design/`) is now ported to `apps/web` (Next 16.3, React 19.2, Tailwind 4): the home page, projects, links, the notes index, the note post and the 404 page. All work is on branch `dev-v2`, one conventional commit per feature. Lint and typecheck pass, and each part was checked in the browser.
+Every page in the static Field Notebook design (`design/`) is now ported to `apps/web` (Next 16.4, React 19.2, Tailwind 4): the home page, projects, links, the notes index, the note post and the 404 page. All work is on branch `dev-v2`, one conventional commit per feature. Lint and typecheck pass, and each part was checked in the browser.
 
-`packages/db` holds the schema, two migrations and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) has the 20 tables and the current content, loaded on 2026-12-01. The site still reads from `src/content`, so edits to the database don't show on the site yet.
+`packages/db` holds the schema, three migrations and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) has the 20 tables, all three migrations and the current content. **The site now reads that content from the database**, and the admin tells it to rebuild its pages after a change. This was tested with a local production build, not yet on Cloudflare or with edits from a signed-in admin.
 
 The admin app (`apps/admin`) can now edit all the content and read contact messages, but **nobody can sign in yet**: it needs a GitHub OAuth app (see [Admin](#admin)). Its screens have been tested against an in-memory database, not yet with a real sign-in on the live one.
 
@@ -20,6 +20,12 @@ Newest first.
 
 | Commit                | Part           | What it does                                                                       |
 | --------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| `01dfcaf`             | Next.js        | Upgraded to 16.4.6, which the Cloudflare adapter supports                          |
+| `81cd0b1`             | Revalidation   | The admin calls the site's `/api/revalidate` after a change                        |
+| `521cfbe`             | Ticket fix     | A "home only" flag keeps a ticket line off the links page                          |
+| `f793fa2`             | Chart fix      | The running chart scales to the week's longest run                                 |
+| `684937b`             | Notes          | Note bodies render from Markdown, with code coloured by Shiki                      |
+| `f75a634`             | Site data      | Every page reads its content from the database                                     |
 | `deb9d5d`             | Admin inbox    | Contact messages: read, reply, mark unread, delete                                 |
 | `19c02b2`             | Admin settings | Hero, footer and contact, listening, running week, timeline axis                   |
 | `985ddc3`             | Admin notes    | Notes written in Markdown with a live preview                                      |
@@ -62,11 +68,13 @@ Newest first.
 
 ## How it's built
 
-Content is kept apart from layout, so it can move to the admin database later.
+Content lives in the database, apart from the layout.
 
 - **Components:** `src/components/<area>/`. Client components only where there is interaction.
 - **Styles:** `src/styles/components/<area>.css` in `@layer components`, imported in `globals.css`. Tilts use the `rotate` property so the reveal animation can't reset them.
-- **Content:** `src/content/*.ts`, typed. Note bodies are hand-written JSX in `content/note-bodies.tsx`.
+- **Content:** read through `src/lib/data`, which is server only. Server components fetch what they show and pass it to client components as props.
+- **Note bodies:** `components/notes/NoteBody.tsx` renders Markdown on the server. Raw HTML in it is ignored. Code is coloured for the languages listed in `lib/highlight.ts`. A fence can name its file, as in ` ```ts scope.ts `.
+- **Seed content:** `apps/web/scripts/content` and `scripts/notes`, used only to fill an empty database.
 - **Motion:** `lib/reveal.ts` drives `data-reveal`, `data-decode` and `data-count`. It respects reduced motion and shows everything if the script fails.
 - **Images:** WebP, quality 90 in production. The dev server serves quality 70, because Next adds that value to the allowed list in development.
 - **Globe:** cobe is pinned to 2.0.1 because the label projection maths matches that version. The globe loads only near the screen, stops when idle and falls back to a static image without WebGL.
@@ -86,6 +94,23 @@ All content has a table in `packages/db/src/schema`. Values that exist once (her
 The last two need `DATABASE_URL` in `packages/db/.env` (see `.env.example` beside it).
 
 If a command fails to connect with `ENOTFOUND`, check the network's DNS. The home router's DNS (Reliance) refused Neon's database addresses, so this PC uses 1.1.1.1 and 1.0.0.1.
+
+### Settings the apps need
+
+| Where                   | Setting             | Used for                                 |
+| ----------------------- | ------------------- | ---------------------------------------- |
+| `apps/web/.env.local`   | `DATABASE_URL`      | Reading content, **also during a build** |
+| `apps/web/.env.local`   | `REVALIDATE_SECRET` | Accepting the admin's rebuild requests   |
+| `apps/admin/.env.local` | `SITE_URL`          | The site to tell, locally port 3000      |
+| `apps/admin/.env.local` | `REVALIDATE_SECRET` | The same value as the web app's          |
+
+All four are filled in on this PC.
+
+### How changes reach the site
+
+Pages are built from the database and cached. After a save, delete or reorder, the admin calls the site, and each page is rebuilt on its next visit. A note published after a build gets its page when first requested.
+
+If the site can't be reached, the change is still saved and the admin says the site is behind. Saving any entry again retries. There is no timed rebuild, so changes made any other way (the seed script, a migration, the database console) show only after the next admin change or a new build.
 
 ## Admin
 
@@ -114,37 +139,39 @@ An OAuth app has one callback URL, so the deployed admin needs a second app and 
 
 ## Before launch
 
-The two biggest items are the contact form, which loses every message, and the testimonials, which are invented quotes.
+The two biggest items are the contact form, which loses every message, and the testimonials, which are invented quotes. Apart from the form, replace the content in the admin once you can sign in.
 
 - [ ] Make the contact form send (`components/contact/ContactForm.tsx`)
-- [ ] Replace the placeholder contact email (`content/site.ts`)
-- [ ] Replace the three placeholder testimonials (`content/testimonials.ts`)
-- [ ] Replace placeholder projects and screenshots (`content/projects.ts`, `public/img/shot-*.webp`)
-- [ ] Replace placeholder repos and the `your-handle` GitHub links (`content/repos.ts`, `content/projects.ts`)
-- [ ] Replace placeholder products, jobs and company logos (`content/products.ts`, `content/experience.ts`)
-- [ ] Review the service copy (`content/services.ts`)
-- [ ] Write the notes: six of seven have no body, and the sample post needs its real picture (`content/notes.ts`, `content/note-bodies.tsx`)
-- [ ] Replace travel photos and globe pins; four pins share one placeholder photo (`content/offscreen.ts`, `content/pins.ts`)
-- [ ] Update the hero status line, which still says Nov 2026, and confirm the ticket (`content/home.ts`)
-- [ ] Add the Spotify playlist and résumé rows to the links page once both exist (`content/links.ts`)
+- [ ] Replace the placeholder contact email (Footer and contact)
+- [ ] Replace the three placeholder testimonials
+- [ ] Replace placeholder projects and screenshots
+- [ ] Replace placeholder repos and the `your-handle` GitHub links (repos and projects)
+- [ ] Replace placeholder products, jobs and company logos
+- [ ] Review the service copy
+- [ ] Write the notes: six of seven have no body, and the sample post needs its real picture
+- [ ] Replace travel photos and globe pins; four pins share one placeholder photo
+- [ ] Update the hero status line, which still says Nov 2026, and confirm the ticket
+- [ ] Add the Spotify playlist and résumé rows to the links page once both exist
 
 The globe calls two outside services from the visitor's browser, as in the design: ipwho.is for the rough city and Open-Meteo for the weather. A note under the pins tells visitors this, and the result is kept only for the browser tab.
 
 ## Next up
 
-In order. Steps 1 and 2 don't depend on the admin sign-in.
+In order. Step 1 is done. Step 2 doesn't depend on the admin sign-in.
 
-### 1. Read the site from the database
+### 1. Read the site from the database (done)
 
-- [ ] Check that OpenNext supports Next 16.3, because the answer could change how data is fetched and cached
-- [ ] Replace `src/content/*.ts` with database queries
-- [ ] Render note bodies from Markdown, with Shiki for code, in place of `content/note-bodies.tsx`
-- [ ] Let a new note get a page without a new build (`app/notes/[slug]/page.tsx` sets `dynamicParams = false`)
-- [ ] Add a secret `/api/revalidate` route to the site and call it when the admin saves. The admin's `revalidatePath` calls refresh only the admin
-- [ ] Make the running chart's scale follow the data. It stops at 9 km (`chartTop` in `components/offscreen/OffScreen.tsx`), but the admin accepts longer runs
-- [ ] Stop relying on a label to hide a ticket line. The links page hides the one labelled `this week` (`app/links/page.tsx`), so renaming it in the hero settings would make it appear there
+- [x] Check that OpenNext supports the Next version in use
+- [x] Replace `src/content/*.ts` with database queries
+- [x] Render note bodies from Markdown, with Shiki for code
+- [x] Let a new note get a page without a new build
+- [x] Add a secret `/api/revalidate` route and call it when the admin changes content
+- [x] Make the running chart's scale follow the data
+- [x] Replace the label match that hid a ticket line with a "home only" flag
 
-On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot be evaluated when a page is requested. Bodies are therefore stored as plain Markdown, which can be rendered without `eval`. The one written note needs nothing that Markdown lacks.
+On OpenNext, checked on 2026-12-01: `@opennextjs/cloudflare` 1.20.19 asks for Next `>=15.5.29 <16` or `>=16.4.5`, so 16.3.0 could not be deployed and both apps moved to 16.4.6. [A reported failure of dynamic routes on a 16.4 test release](https://github.com/opennextjs/opennextjs-cloudflare/issues/1355) is closed as fixed. Nothing has been deployed yet, so none of this is proven on Cloudflare.
+
+On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot be evaluated when a page is requested. Bodies are therefore stored as plain Markdown, and Shiki uses its JavaScript regex engine.
 
 ### 2. Make the contact form work
 
@@ -170,11 +197,14 @@ The track on repeat and the watching list stay hand-edited for now.
 ### 5. Deploy
 
 - [ ] Deploy to Cloudflare with OpenNext, with the incremental cache in R2 and the tag cache in D1
+- [ ] Set the [settings](#settings-the-apps-need) on the deployed apps, with a new `REVALIDATE_SECRET`. The web build needs `DATABASE_URL`
+- [ ] Check on Cloudflare that an admin change reaches the site and that a new note gets a page
+- [ ] Check the Worker's size against the plan's limit (3 MiB compressed on Free, 10 MiB on Paid). A timed rebuild, if wanted later, also needs a queue
 - [ ] Set up Vercel for previews
 - [ ] Create a second GitHub OAuth app for the deployed admin
 - [ ] Add Cloudflare Web Analytics
 
-The content under [Before launch](#before-launch) can be replaced at any point. Once the site reads from the database, enter it in the admin instead of editing the files named there.
+The content under [Before launch](#before-launch) can be replaced at any point after sign-in works. Editing the files in `apps/web/scripts` doesn't change a database that already has content.
 
 ## Gaps
 
@@ -184,16 +214,18 @@ Found in a review of the code on 2026-12-01. These are in addition to the steps 
 
 - [ ] **Link previews:** the design has preview tags on every page and a `design/img/og-card.png` card. The site has titles and descriptions for previews on some pages, but no image and no `metadataBase`. The card has to be converted to WebP, or an exception made to the WebP rule; check that the sites where links get shared accept WebP.
 - [ ] **Search:** there is no sitemap or robots file.
-- [ ] **Outside images:** the admin accepts an `https://` address for an image, but `apps/web/next.config.ts` allows no outside hosts, so `next/image` would refuse it once the site reads from the database.
+- [ ] **Outside images:** an image with an `https://` address now shows, but unoptimised, because `apps/web/next.config.ts` allows no outside hosts. Add the R2 host there when uploads are built.
 - [ ] **Spam:** nothing in the code protects the contact form yet. This matters as soon as it saves messages.
 
 ### Project upkeep
 
 - [ ] **Backup:** the commits after `0f52124` exist only on this PC until they are pushed.
-- [ ] **Tests for the site:** `apps/web` has none, and there are no browser tests (Playwright was proposed).
+- [ ] **Browser tests:** `apps/web` now has tests for its queries, note rendering and the revalidate route, but there are no browser tests (Playwright was proposed).
 - [ ] **Automatic checks:** there is no CI workflow in the repo, so checks run only through the local commit and push hooks.
-- [ ] **README:** it leaves out `packages/db`, `packages/validators` and `pnpm test`.
+- [ ] **README:** it leaves out `packages/db`, `packages/validators`, `pnpm test` and the settings the web app now needs.
 - [ ] **Ports:** an uncommitted edit removes `--port` from both apps' scripts. The README still lists ports 3000 and 3001, and sign-in expects the admin on 3001. Until this is settled, start the admin with `pnpm --filter admin dev --port 3001`.
 - [ ] **Format check:** `pnpm format:check` fails on `AGENTS.md`, `CLAUDE.md`, `commitlint.config.mjs` and both apps' `package.json`. These files have Windows line endings on this PC; with those ignored, Prettier would change nothing.
 
 Typecheck, lint and tests passed during the review. The admin run had 110 tests passed and 9 skipped; a test in `content-resources.test.ts` runs only for kinds of content that reject repeated values. The review did not include a browser check or a connection to the live database.
+
+After step 1, typecheck, lint, tests and both builds pass on Next 16.4.6: 39 validator, 6 database, 16 web and 116 admin tests, with 9 skipped. On a local production build, the home page and a note were checked in the browser with no console errors, and an admin-style rebuild request made cached pages render again.
