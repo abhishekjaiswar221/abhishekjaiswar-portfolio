@@ -12,6 +12,7 @@
 @import "../styles/components/stack.css";
 @import "../styles/components/offscreen.css";
 @import "../styles/components/globe.css";
+@import "../styles/components/notes.css";
 
 /* Theme is set by data-theme on <html> (stored as fn-theme), not by the OS. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

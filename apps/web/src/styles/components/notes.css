@@ -1,0 +1,48 @@
+/* Notes list (components/notes/PostList.tsx), on the home page and the notes
+   index. Ported from design/css/home.css and pages.css. */
+@layer components {
+  .post-list {
+    border-top: 1.5px solid var(--ink);
+  }
+  .post-list a {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) auto;
+    gap: var(--space-5);
+    align-items: start;
+    padding: var(--space-5) 0;
+    border-bottom: 1px dashed var(--line-strong);
+    min-height: 44px;
+  }
+  /* a slim 3px yellow underline, not the marker band */
+  .post-list a:hover .post-title,
+  .post-list a:focus-visible .post-title {
+    text-decoration: underline var(--hl) 3px;
+    text-underline-offset: 0.22em;
+    text-decoration-skip-ink: none;
+    color: var(--ink);
+  }
+  .post-main {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .post-title {
+    font-weight: 600;
+    font-size: var(--fs-md);
+    line-height: 1.3;
+  }
+  .post-sum {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .post-cat {
+    color: var(--accent-ink);
+  }
+  @media (max-width: 599px) {
+    .post-list a {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .post-list a > .mono:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}

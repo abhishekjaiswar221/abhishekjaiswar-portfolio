@@ -2,6 +2,7 @@ import { FieldEntries } from "@/components/entries/FieldEntries";
 import { Experience } from "@/components/experience/Experience";
 import { Globe } from "@/components/globe/Globe";
 import { Hero } from "@/components/hero/Hero";
+import { Notes } from "@/components/notes/Notes";
 import { OffScreen } from "@/components/offscreen/OffScreen";
 import { OwnProducts } from "@/components/products/OwnProducts";
 import { Services } from "@/components/services/Services";
@@ -20,6 +21,7 @@ export default function Home() {
       <Stack />
       <OffScreen />
       <Globe />
+      <Notes />
     </main>
   );
 }
