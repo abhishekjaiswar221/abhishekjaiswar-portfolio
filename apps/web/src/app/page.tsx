@@ -12,7 +12,7 @@ import { Testimonials } from "@/components/testimonials/Testimonials";
 
 export default function Home() {
   return (
-    <main id="main">
+    <>
       <Hero />
       <FieldEntries />
       <OwnProducts />
@@ -24,6 +24,6 @@ export default function Home() {
       <Globe />
       <Notes />
       <Contact />
-    </main>
+    </>
   );
 }
