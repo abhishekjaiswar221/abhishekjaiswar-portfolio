@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DeleteEntry } from "@/components/content/DeleteEntry";
+import { DrawerPanel } from "@/components/content/DrawerPanel";
 import { EntryForm } from "@/components/content/EntryForm";
-import { PageHeader } from "@/components/content/PageHeader";
 import { removeEntry, saveEntry } from "@/lib/content/actions";
 import { parseId, toFormValues } from "@/lib/content/form";
 import { requireResource } from "@/lib/content/guard";
@@ -28,12 +28,10 @@ export default async function EditEntryPage({ params }: Props) {
   const { title } = resource.summary(row);
 
   return (
-    <>
-      <PageHeader
-        title={title}
-        note={`Last edited ${formatDate(row.updatedAt)}`}
-        back={{ href: list, label: resource.title }}
-      />
+    <DrawerPanel
+      title={title}
+      note={`Last edited ${formatDate(row.updatedAt)}`}
+    >
       <EntryForm
         key={row.id}
         fields={resource.fields}
@@ -42,13 +40,13 @@ export default async function EditEntryPage({ params }: Props) {
         cancelHref={list}
         submitLabel="Save changes"
       />
-      <div className="mt-12 border-t pt-5">
+      <div className="mt-10 border-t pt-5">
         <DeleteEntry
           noun={resource.noun}
           title={title}
           action={removeEntry.bind(null, resource.slug, row.id)}
         />
       </div>
-    </>
+    </DrawerPanel>
   );
 }

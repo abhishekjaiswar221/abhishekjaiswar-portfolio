@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { DrawerPanel } from "@/components/content/DrawerPanel";
 import { EntryForm } from "@/components/content/EntryForm";
-import { PageHeader } from "@/components/content/PageHeader";
 import { saveEntry } from "@/lib/content/actions";
 import { requireResource } from "@/lib/content/guard";
 import { findResource } from "@/lib/content/resources";
@@ -14,21 +14,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NewEntryPage({ params }: Props) {
   const resource = await requireResource(params);
-  const list = `/content/${resource.slug}`;
 
   return (
-    <>
-      <PageHeader
-        title={`New ${resource.noun}`}
-        back={{ href: list, label: resource.title }}
-      />
+    <DrawerPanel title={`New ${resource.noun}`} note={`${resource.place}.`}>
       <EntryForm
         fields={resource.fields}
         values={{}}
         action={saveEntry.bind(null, resource.slug, null)}
-        cancelHref={list}
+        cancelHref={`/content/${resource.slug}`}
         submitLabel={`Add ${resource.noun}`}
       />
-    </>
+    </DrawerPanel>
   );
 }

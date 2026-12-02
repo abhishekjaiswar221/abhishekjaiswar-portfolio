@@ -76,7 +76,9 @@ export function EntryForm({
           </Button>
           {cancelHref && (
             <Button asChild variant="ghost" className="h-11 sm:h-9">
-              <Link href={cancelHref}>Cancel</Link>
+              <Link href={cancelHref} scroll={false}>
+                Cancel
+              </Link>
             </Button>
           )}
           {/* always here, so screen readers notice when the text arrives */}
