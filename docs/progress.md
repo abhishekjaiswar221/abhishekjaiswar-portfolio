@@ -4,7 +4,7 @@ As of 2026-12-02
 
 ## Where to resume
 
-Next is [step 2, the contact form](#2-make-the-contact-form-work). Saving messages to the admin inbox needs no new account. Email notifications need a Resend account and API key.
+The contact form now saves every enquiry to the admin inbox. Next: [set up the email copy](#2-make-the-contact-form-work), which needs a script in the owner's Google account.
 
 To run the apps: `pnpm --filter web dev --port 3000` and `pnpm --filter admin dev --port 3001`.
 
@@ -16,9 +16,9 @@ Every page in the static Field Notebook design (`design/`) is now ported to `app
 
 The admin app (`apps/admin`) can edit all the content and read contact messages. **GitHub sign-in is set up on this PC** (see [Admin](#admin)). Not every editing screen has been tried on the live database yet. The R2 settings are filled in too, but image uploads are not built, so the connection to R2 is untested.
 
-The site is not ready to launch. Much of the content is still placeholder, and **the contact form does not send anything yet**: it checks the fields and shows a thank-you.
+**The contact form saves each enquiry to the database**, where the admin inbox reads it. This was checked in the browser against the live database on 2026-12-02, which left one message named “Test enquiry” in the inbox to delete. The copy by email is written but not set up, so no email is sent yet.
 
-`origin/dev-v2` is at `0f52124`. Everything committed after it is local only.
+The site is not ready to launch. Much of the content is still placeholder.
 
 ## What's done
 
@@ -26,6 +26,8 @@ Newest first.
 
 | Commit                | Part           | What it does                                                                       |
 | --------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| `a987ee3`             | Contact form   | Messages are saved for the admin inbox, with spam limits and a clear error         |
+| `4a452ab`             | Enquiry email  | Each new enquiry can be emailed through a Google Apps Script                       |
 | `01dfcaf`             | Next.js        | Upgraded to 16.4.6, which the Cloudflare adapter supports                          |
 | `81cd0b1`             | Revalidation   | The admin calls the site's `/api/revalidate` after a change                        |
 | `521cfbe`             | Ticket fix     | A "home only" flag keeps a ticket line off the links page                          |
@@ -81,6 +83,7 @@ Content lives in the database, apart from the layout.
 - **Content:** read through `src/lib/data`, which is server only. Server components fetch what they show and pass it to client components as props.
 - **Note bodies:** `components/notes/NoteBody.tsx` renders Markdown on the server. Raw HTML in it is ignored. Code is coloured for the languages listed in `lib/highlight.ts`. A fence can name its file, as in ` ```ts scope.ts `.
 - **Seed content:** `apps/web/scripts/content` and `scripts/notes`, used only to fill an empty database.
+- **Contact form:** the server action in `lib/contact-action.ts` checks the fields, saves with `lib/enquiries.ts`, then emails with `lib/enquiry-email.ts` after replying to the visitor.
 - **Motion:** `lib/reveal.ts` drives `data-reveal`, `data-decode` and `data-count`. It respects reduced motion and shows everything if the script fails.
 - **Images:** WebP, quality 90 in production. The dev server serves quality 70, because Next adds that value to the allowed list in development.
 - **Globe:** cobe is pinned to 2.0.1 because the label projection maths matches that version. The globe loads only near the screen, stops when idle and falls back to a static image without WebGL.
@@ -91,7 +94,7 @@ All content has a table in `packages/db/src/schema`. Values that exist once (her
 
 | Command                            | What it does                                 |
 | ---------------------------------- | -------------------------------------------- |
-| `pnpm test`                        | Runs the database, validator and admin tests |
+| `pnpm test`                        | Runs the tests in every package              |
 | `pnpm --filter web seed --dry-run` | Loads the content into an in-memory database |
 | `pnpm --filter @repo/db generate`  | Writes a migration after a schema change     |
 | `pnpm --filter @repo/db migrate`   | Applies migrations to the database in `.env` |
@@ -103,14 +106,16 @@ If a command fails to connect with `ENOTFOUND`, check the network's DNS. The hom
 
 ### Settings the apps need
 
-| Where                   | Setting             | Used for                                 |
-| ----------------------- | ------------------- | ---------------------------------------- |
-| `apps/web/.env.local`   | `DATABASE_URL`      | Reading content, **also during a build** |
-| `apps/web/.env.local`   | `REVALIDATE_SECRET` | Accepting the admin's rebuild requests   |
-| `apps/admin/.env.local` | `SITE_URL`          | The site to tell, locally port 3000      |
-| `apps/admin/.env.local` | `REVALIDATE_SECRET` | The same value as the web app's          |
+| Where                   | Setting                | Used for                                 |
+| ----------------------- | ---------------------- | ---------------------------------------- |
+| `apps/web/.env.local`   | `DATABASE_URL`         | Reading content, **also during a build** |
+| `apps/web/.env.local`   | `REVALIDATE_SECRET`    | Accepting the admin's rebuild requests   |
+| `apps/web/.env.local`   | `CONTACT_EMAIL_URL`    | The Apps Script web app, optional        |
+| `apps/web/.env.local`   | `CONTACT_EMAIL_SECRET` | The secret that script checks            |
+| `apps/admin/.env.local` | `SITE_URL`             | The site to tell, locally port 3000      |
+| `apps/admin/.env.local` | `REVALIDATE_SECRET`    | The same value as the web app's          |
 
-All four are filled in on this PC.
+All but the two `CONTACT_EMAIL` settings are filled in on this PC.
 
 ### How changes reach the site
 
@@ -127,7 +132,7 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 - **Content:** add, edit and delete projects, repos, products, services, process steps, testimonials, experience, tools, notes, photos, watching, globe pins, social links and links page rows. Lists ordered by hand can be rearranged.
 - **Notes:** the body is Markdown, with a preview beside it.
 - **Settings:** the hero, footer and contact email, the track on repeat, the running week and the timeline axis.
-- **Messages:** newest first, with an unread count. Opening one marks it read. The list stays empty until the site's contact form saves to the database.
+- **Messages:** newest first, with an unread count. Opening one marks it read. The site's contact form fills it.
 
 Each kind of content has one description in `src/lib/content/resources` and one Zod schema in `packages/validators`; the list and form screens are built from those.
 
@@ -147,9 +152,9 @@ An OAuth app has one callback URL, so the deployed admin needs a second app and 
 
 ## Before launch
 
-The two biggest items are the contact form, which loses every message, and the testimonials, which are invented quotes. Apart from the form, replace the content in the admin.
+The biggest item is the testimonials, which are invented quotes. Replace the content in the admin. The contact email matters more now, because the form shows it when a message fails to send.
 
-- [ ] Make the contact form send (`components/contact/ContactForm.tsx`)
+- [ ] Set up the email copy of each enquiry (`docs/apps-script/contact-email.gs`)
 - [ ] Replace the placeholder contact email (Footer and contact)
 - [ ] Replace the three placeholder testimonials
 - [ ] Replace placeholder projects and screenshots
@@ -183,10 +188,14 @@ On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot 
 
 ### 2. Make the contact form work
 
-- [ ] Save each message to `contact_messages` with a server action, so it shows in the admin inbox
-- [ ] Show an error if saving fails, and the thank-you only when it succeeds
-- [ ] Add spam protection and a limit on repeat sends
-- [ ] Send an email through Resend (needs an account and API key)
+- [x] Save each message to `contact_messages` with a server action, so it shows in the admin inbox
+- [x] Show an error if saving fails, and the thank-you only when it succeeds
+- [x] Add spam protection and a limit on repeat sends
+- [ ] Email each enquiry through Google Apps Script. The code is ready; the setup steps are at the top of `docs/apps-script/contact-email.gs`
+
+The site will run on a free Cloudflare address with no domain of its own, so email goes through a script in the owner's Google account in place of Resend. An enquiry is saved first, and a failed email is only logged.
+
+Spam protection is a hidden field that only scripts fill in, plus limits per hour: 3 messages from one address and 30 in total. A flood can use up the total and block real visitors for that hour; the form then shows the contact email. If that happens, add Cloudflare Turnstile.
 
 ### 3. Admin sign-in
 
@@ -203,6 +212,8 @@ On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot 
 The track on repeat and the watching list stay hand-edited for now.
 
 ### 5. Deploy
+
+The site will start on a free `workers.dev` address with no domain of its own. Cloudflare now [recommends vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/), still in beta, over OpenNext for new Next.js apps. The plan stays with OpenNext; run `npx vinext check` before deploying to compare. Without a domain, serve uploaded images through the Worker, because R2's `r2.dev` address is meant for development.
 
 - [ ] Deploy to Cloudflare with OpenNext, with the incremental cache in R2 and the tag cache in D1
 - [ ] Set the [settings](#settings-the-apps-need) on the deployed apps, with a new `REVALIDATE_SECRET`. The web build needs `DATABASE_URL`
@@ -223,17 +234,16 @@ Found in a review of the code on 2026-12-01. These are in addition to the steps 
 - [ ] **Link previews:** the design has preview tags on every page and a `design/img/og-card.png` card. The site has titles and descriptions for previews on some pages, but no image and no `metadataBase`. The card has to be converted to WebP, or an exception made to the WebP rule; check that the sites where links get shared accept WebP.
 - [ ] **Search:** there is no sitemap or robots file.
 - [ ] **Outside images:** an image with an `https://` address now shows, but unoptimised, because `apps/web/next.config.ts` allows no outside hosts. Add the R2 host there when uploads are built.
-- [ ] **Spam:** nothing in the code protects the contact form yet. This matters as soon as it saves messages.
 
 ### Project upkeep
 
-- [ ] **Backup:** the commits after `0f52124` exist only on this PC until they are pushed.
 - [ ] **Browser tests:** `apps/web` now has tests for its queries, note rendering and the revalidate route, but there are no browser tests (Playwright was proposed).
 - [ ] **Automatic checks:** there is no CI workflow in the repo, so checks run only through the local commit and push hooks.
 - [ ] **README:** it leaves out `packages/db`, `packages/validators`, `pnpm test` and the settings the web app now needs.
-- [ ] **Ports:** an uncommitted edit removes `--port` from both apps' scripts. The README still lists ports 3000 and 3001, and sign-in expects the admin on 3001. Until this is settled, start the admin with `pnpm --filter admin dev --port 3001`.
 - [ ] **Format check:** `pnpm format:check` fails on `AGENTS.md`, `CLAUDE.md`, `commitlint.config.mjs` and both apps' `package.json`. These files have Windows line endings on this PC; with those ignored, Prettier would change nothing.
 
 Typecheck, lint and tests passed during the review. The admin run had 110 tests passed and 9 skipped; a test in `content-resources.test.ts` runs only for kinds of content that reject repeated values. The review did not include a browser check or a connection to the live database.
 
 After step 1, typecheck, lint, tests and both builds pass on Next 16.4.6: 39 validator, 6 database, 16 web and 116 admin tests, with 9 skipped. On a local production build, the home page and a note were checked in the browser with no console errors, and an admin-style rebuild request made cached pages render again.
+
+After step 2, typecheck, lint and tests pass, with 27 web tests. In the browser, a message was saved to the live database, and a blocked request showed the error and left the form filled in. No build was run, and the email script has not run in a Google account.
