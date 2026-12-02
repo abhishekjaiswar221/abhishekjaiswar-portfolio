@@ -33,6 +33,16 @@
     opacity: var(--grain-opacity);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  /* the theme button's spreading circle (lib/theme): the old and new pages sit
+     still while the new one is uncovered */
+  html[data-theme-vt]::view-transition-old(root),
+  html[data-theme-vt]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html[data-theme-vt]::view-transition-new(root) {
+    clip-path: var(--theme-vt-from);
+  }
   html.theme-swap,
   html.theme-swap *:not([data-reveal]):not([data-reveal-lines] .line > span) {
     transition:
