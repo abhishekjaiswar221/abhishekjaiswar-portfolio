@@ -3,6 +3,7 @@
 import { sections } from "@/lib/content/resources";
 import { settingForms } from "@/lib/content/settings";
 import { signOut } from "@/lib/auth/actions";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { Button } from "@/components/ui/button";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks, type NavSection } from "./NavLinks";
@@ -70,8 +71,9 @@ export function Shell({
         Skip to content
       </a>
       <aside className="sticky top-0 hidden h-dvh flex-col border-r md:flex">
-        <div className="px-5 py-4">
+        <div className="flex items-center justify-between gap-2 py-4 pl-5 pr-3">
           <ProductName />
+          <AnimatedThemeToggler />
         </div>
         <nav aria-label="Content" className="flex-1 overflow-y-auto px-3 pb-4">
           <NavLinks sections={nav} />
@@ -80,7 +82,10 @@ export function Shell({
       </aside>
       <header className="bg-background sticky top-0 z-40 flex items-center justify-between border-b py-2 pl-4 pr-2 md:hidden">
         <ProductName />
-        <MobileMenu sections={nav} account={account} />
+        <div className="flex items-center">
+          <AnimatedThemeToggler />
+          <MobileMenu sections={nav} account={account} />
+        </div>
       </header>
       <main id="main" tabIndex={-1} className="min-w-0 outline-none">
         {/* wider when a screen holds writing and its preview */}

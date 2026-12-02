@@ -2,8 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* The admin is light only. This keeps the `dark:` classes in components/ui
-   from following the operating system setting. */
+/* Dark is chosen with the theme button, not taken from the operating system:
+   `dark:` classes follow the `dark` class on <html>. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -59,6 +59,28 @@
   --radius: 0.5rem;
 }
 
+/* warm charcoal, as on the site */
+.dark {
+  --background: oklch(0.218 0.004 84);
+  --foreground: oklch(0.945 0.012 84);
+  --card: oklch(0.262 0.006 84);
+  --card-foreground: oklch(0.945 0.012 84);
+  --popover: oklch(0.245 0.005 84);
+  --popover-foreground: oklch(0.945 0.012 84);
+  --primary: oklch(0.93 0.012 84);
+  --primary-foreground: oklch(0.218 0.004 84);
+  --secondary: oklch(0.3 0.006 84);
+  --secondary-foreground: oklch(0.945 0.012 84);
+  --muted: oklch(0.29 0.006 84);
+  --muted-foreground: oklch(0.73 0.012 84);
+  --accent: oklch(0.3 0.006 84);
+  --accent-foreground: oklch(0.945 0.012 84);
+  --destructive: oklch(0.72 0.17 25);
+  --border: oklch(0.34 0.007 84);
+  --input: oklch(0.45 0.01 84);
+  --ring: oklch(0.66 0.01 84);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -67,9 +89,23 @@
     @apply font-sans;
     color-scheme: light;
   }
+  html.dark {
+    color-scheme: dark;
+  }
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* the theme button's spreading circle: the old and new pages sit still while
+   the new one is uncovered */
+html[data-theme-vt]::view-transition-old(root),
+html[data-theme-vt]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-vt]::view-transition-new(root) {
+  clip-path: var(--theme-vt-from);
 }
 
 /* a note's body in the editor's preview, shaped like the site's */
