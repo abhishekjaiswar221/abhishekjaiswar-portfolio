@@ -3,24 +3,25 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   CONTACT_FIELDS,
+  CONTACT_LIMITS,
   firstName,
+  readContact,
+  TRAP_FIELD,
   validateContact,
   type ContactErrors,
   type ContactField,
-  type ContactValues,
+  type ContactResult,
 } from "@/lib/contact";
+import { sendEnquiry } from "@/lib/contact-action";
 
-/* Sending is mocked, as in the design: the form validates, waits briefly and
-   shows the thank-you. The real send (server action, Resend, saved to the DB)
-   arrives with the backend. */
-const MOCK_DELAY = 600;
-
-export function ContactForm() {
+export function ContactForm({ contactEmail }: { contactEmail: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
+
+  const [problem, setProblem] = useState<"limited" | "failed" | null>(null);
 
   useEffect(() => {
     if (sentTo) successRef.current?.focus();
@@ -30,29 +31,45 @@ export function ContactForm() {
     if (errors[field]) setErrors((e) => ({ ...e, [field]: undefined }));
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  /* marks the wrong fields and moves to the first; false when all are fine */
+  const showErrors = (next: ContactErrors) => {
+    setErrors(next);
+    const firstBad = CONTACT_FIELDS.find((k) => next[k]);
+    if (!firstBad) return false;
+    formRef.current
+      ?.querySelector<HTMLElement>(`[name="${firstBad}"]`)
+      ?.focus();
+    return true;
+  };
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (busy) return;
     const data = new FormData(e.currentTarget);
-    const values = Object.fromEntries(
-      CONTACT_FIELDS.map((k) => [k, String(data.get(k) ?? "")]),
-    ) as ContactValues;
-    const next = validateContact(values);
-    setErrors(next);
-    const firstBad = CONTACT_FIELDS.find((k) => next[k]);
-    if (firstBad) {
-      formRef.current
-        ?.querySelector<HTMLElement>(`[name="${firstBad}"]`)
-        ?.focus();
+    const values = readContact(data);
+    if (showErrors(validateContact(values))) return;
+    setBusy(true);
+    setProblem(null);
+    let result: ContactResult;
+    try {
+      result = await sendEnquiry(data);
+    } catch {
+      /* offline, or the server could not be reached */
+      result = { status: "failed" };
+    }
+    if (result.status === "sent") {
+      setSentTo(firstName(values.name));
       return;
     }
-    setBusy(true);
-    setTimeout(() => setSentTo(firstName(values.name)), MOCK_DELAY);
+    setBusy(false);
+    if (result.status === "invalid") showErrors(result.errors);
+    else setProblem(result.status);
   };
 
   const fieldProps = (field: ContactField) => ({
     id: `cf-${field}`,
     name: field,
+    maxLength: CONTACT_LIMITS[field],
     "aria-describedby": `cf-${field}-err`,
     "aria-invalid": errors[field] ? true : undefined,
     onInput: () => clearError(field),
@@ -97,6 +114,16 @@ export function ContactForm() {
             />
             {errorFor("project")}
           </div>
+          <div className="field-trap" aria-hidden="true">
+            <label htmlFor="cf-website">Leave this empty</label>
+            <input
+              id="cf-website"
+              type="text"
+              name={TRAP_FIELD}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
         </div>
         <div className="form-actions">
           <button
@@ -108,6 +135,20 @@ export function ContactForm() {
             Send message →
           </button>
           <p className="mono form-note">no newsletter, no spam</p>
+          {/* always here, so screen readers notice when the text arrives */}
+          <p className="field-error form-problem" role="alert">
+            {problem && (
+              <>
+                {problem === "limited"
+                  ? "That’s a lot of messages in a short time. Try again later, or write to "
+                  : "That didn’t send. Try again, or write to "}
+                <a className="link" href={`mailto:${contactEmail}`}>
+                  {contactEmail}
+                </a>
+                .
+              </>
+            )}
+          </p>
         </div>
         <div
           ref={successRef}

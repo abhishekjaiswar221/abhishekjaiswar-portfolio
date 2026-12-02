@@ -65,6 +65,18 @@
   .field-error:empty {
     min-height: 0;
   }
+  /* off screen, so people skip it and scripts still find it */
+  .field-trap {
+    position: absolute;
+    left: -9999px;
+  }
+  .form-problem {
+    flex-basis: 100%;
+  }
+  /* stays rendered so the alert is announced, and takes up no room until then */
+  .form-problem:empty {
+    margin-top: calc(-1 * var(--space-4));
+  }
   .form-actions {
     display: flex;
     flex-wrap: wrap;

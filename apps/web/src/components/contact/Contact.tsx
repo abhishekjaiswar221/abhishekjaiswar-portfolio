@@ -16,7 +16,7 @@ export async function Contact() {
           <p>A few sentences is plenty.</p>
         </header>
         <div className="contact-grid">
-          <ContactForm />
+          <ContactForm contactEmail={site.contactEmail} />
           <aside className="contact-side" data-reveal data-delay="100">
             <div className="contact-card">
               <p className="mono">fastest</p>

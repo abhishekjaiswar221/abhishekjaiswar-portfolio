@@ -6,7 +6,7 @@ import { createDb } from "@repo/db";
 import { cache } from "react";
 import * as query from "./queries";
 
-const getDb = cache(() => {
+export const getDb = cache(() => {
   const url = process.env.DATABASE_URL?.trim();
   if (!url) {
     throw new Error("DATABASE_URL is not set. See apps/web/.env.example.");
