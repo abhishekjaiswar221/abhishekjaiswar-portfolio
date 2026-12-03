@@ -1,8 +1,8 @@
-/* Uploaded images, kept in a Cloudflare R2 bucket. Both apps serve them at
+/* Uploaded images and music, kept in a Cloudflare R2 bucket. Both apps serve them at
    /media/<name>, so the addresses saved in the database name no host and the
    bucket needs no public address. */
 import { AwsClient } from "aws4fetch";
-import { isMediaName } from "./media";
+import { isMediaName, mediaType } from "./media";
 
 export * from "./media";
 
@@ -44,14 +44,16 @@ export function createStorage(
     async put(name: string, bytes: Uint8Array<ArrayBuffer>) {
       const response = await request(name, {
         method: "PUT",
-        headers: { "content-type": "image/webp" },
+        headers: { "content-type": mediaType(name) },
         body: bytes,
       });
       if (!response.ok) {
         throw new Error(`R2 refused the upload (${response.status}).`);
       }
     },
-    get: (name: string) => request(name),
+    /* a player asks for one stretch of a track at a time */
+    get: (name: string, range?: string) =>
+      request(name, range ? { headers: { range } } : undefined),
   };
 }
 
@@ -69,30 +71,42 @@ export function storageFromEnv(
   return Object.values(config).every(Boolean) ? createStorage(config) : null;
 }
 
+/* one stretch, from a start, to an end or both */
+const RANGE = /^bytes=(?=\d|-\d)\d*-\d*$/;
+
 /* The answer to GET /media/<name>. `shared` lets caches between the site and
-   its visitors keep a copy. */
+   its visitors keep a copy. `range` is the request's own Range header. */
 export async function serveMedia(
   storage: Storage | null,
   name: string,
-  { shared = true } = {},
+  { shared = true, range }: { shared?: boolean; range?: string | null } = {},
 ) {
   const missing = () => new Response("Not found", { status: 404 });
   if (!isMediaName(name)) return missing();
   if (!storage) {
-    console.error("An image was asked for, but the R2 settings are not set.");
+    console.error("A file was asked for, but the R2 settings are not set.");
     return missing();
   }
-  const found = await storage.get(name);
+  const found = await storage.get(
+    name,
+    range && RANGE.test(range) ? range : undefined,
+  );
   if (found.status === 404) return missing();
+  /* a stretch that starts after the end */
+  if (found.status === 416) return new Response(null, { status: 416 });
   if (!found.ok) {
     console.error(`R2 could not give back ${name} (${found.status}).`);
-    return new Response("Image unavailable", { status: 502 });
+    return new Response("File unavailable", { status: 502 });
   }
-  return new Response(found.body, {
-    headers: {
-      "content-type": "image/webp",
-      "x-content-type-options": "nosniff",
-      "cache-control": `${shared ? "public" : "private"}, max-age=31536000, immutable`,
-    },
+  const headers = new Headers({
+    "content-type": mediaType(name),
+    "x-content-type-options": "nosniff",
+    "cache-control": `${shared ? "public" : "private"}, max-age=31536000, immutable`,
+    "accept-ranges": "bytes",
   });
+  for (const header of ["content-length", "content-range"]) {
+    const value = found.headers.get(header);
+    if (value) headers.set(header, value);
+  }
+  return new Response(found.body, { status: found.status, headers });
 }

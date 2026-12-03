@@ -4,6 +4,7 @@ import { CommandMenu } from "@/components/cmdk/CommandMenu";
 import { Footer } from "@/components/footer/Footer";
 import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/nav/Nav";
+import { NowPlaying } from "@/components/player/NowPlaying";
 import { getSettings, getSocials } from "@/lib/data";
 import { shareImages } from "@/lib/share-image";
 import { siteUrl } from "@/lib/site-url";
@@ -70,6 +71,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Motion />
+        <NowPlaying />
         <CommandMenu socials={socials} contactEmail={site.contactEmail} />
       </body>
     </html>

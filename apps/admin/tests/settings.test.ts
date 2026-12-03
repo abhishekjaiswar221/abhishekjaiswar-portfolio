@@ -36,7 +36,7 @@ const typed: Record<string, FormValues> = {
     contactEmail: "hello@example.com",
     linksBio: "Everything in one place.",
   },
-  listening: { track: "Aruarian Dance", artist: "Nujabes" },
+  listening: { track: "Aruarian Dance", artist: "Nujabes", audio: "" },
   running: {
     monday: "5",
     tuesday: "0",
@@ -113,7 +113,7 @@ describe("saving a setting", () => {
 
   test("keeps the stored value when the form is wrong", async () => {
     await saveSettings("listening", {}, form(typed.listening!));
-    const wrong = { track: "", artist: "Nujabes" };
+    const wrong = { track: "", artist: "Nujabes", audio: "" };
 
     const state = await saveSettings("listening", {}, form(wrong));
 

@@ -103,7 +103,7 @@
     gap: var(--space-3);
     margin-bottom: var(--space-3);
   }
-  .now-track > span:last-child {
+  .now-track > .now-title {
     display: grid;
   }
   @media (max-width: 859px) {

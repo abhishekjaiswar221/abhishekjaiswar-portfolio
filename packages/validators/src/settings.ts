@@ -1,7 +1,15 @@
 /* One schema for each value that exists once. Each turns its form into the
    shape the settings table stores. */
 import { z } from "zod";
-import { commaList, decimal, email, lines, text, wholeNumber } from "./fields";
+import {
+  commaList,
+  decimal,
+  email,
+  lines,
+  optionalMp3,
+  text,
+  wholeNumber,
+} from "./fields";
 
 /* "now playing | Aruarian Dance" or "this week | 21 km | run". A fourth part,
    "home only", leaves the line off the links page. */
@@ -47,10 +55,12 @@ export const siteDetailsSchema = z.object({
   linksBio: text(300),
 });
 
-export const listeningSchema = z.object({
-  track: text(120),
-  artist: text(120),
-});
+export const listeningSchema = z
+  .object({ track: text(120), artist: text(120), audio: optionalMp3() })
+  .transform(({ audio, ...listening }) => ({
+    ...listening,
+    ...(audio && { audio }),
+  }));
 
 export const weekDays = [
   "monday",

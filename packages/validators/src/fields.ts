@@ -139,6 +139,16 @@ export const webpImage = () =>
     "Use a .webp image: a path such as /img/name.webp, or an https:// address.",
   );
 
+/* may be left empty: the track then has nothing to play */
+export const optionalMp3 = () =>
+  optionalText(500).refine(
+    (value) =>
+      value === null ||
+      ((SITE_PATH.test(value) || isHttps(value)) &&
+        /\.mp3$/.test(value.split("?")[0] ?? "")),
+    "Use a .mp3 file: upload one, or give an https:// address.",
+  );
+
 export const hexColour = () =>
   text(7).regex(/^#[0-9a-fA-F]{6}$/, "Use a colour such as #3178C6.");
 

@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   experimental: {
-    /* an uploaded image is up to 5 MB, plus the form around it */
-    serverActions: { bodySizeLimit: "6mb" },
+    /* an uploaded track is up to 15 MB, plus the form around it */
+    serverActions: { bodySizeLimit: "16mb" },
   },
 };
 

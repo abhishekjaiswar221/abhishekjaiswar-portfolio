@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createStorage,
+  isMp3,
   isMediaName,
   isWebp,
   mediaName,
@@ -98,6 +99,50 @@ describe("storage", () => {
         R2_BUCKET: "d",
       }),
     ).not.toBeNull();
+  });
+});
+
+describe("music", () => {
+  it("knows an MP3 by its first bytes", () => {
+    const tagged = new TextEncoder().encode("ID3 and then the rest of it");
+    const bare = new Uint8Array(16);
+    bare.set([0xff, 0xfb, 0x90, 0x64]);
+    expect(isMp3(tagged)).toBe(true);
+    expect(isMp3(bare)).toBe(true);
+    expect(isMp3(webp)).toBe(false);
+    expect(isMp3(new Uint8Array(16))).toBe(false);
+  });
+
+  it("names and stores a track as one", async () => {
+    const name = mediaName("My Song.MP3", "0123456789-abcdef", "mp3");
+    expect(name).toBe("my-song-0123456789.mp3");
+    expect(isMediaName(name)).toBe(true);
+    const { asked, storage } = r2(() => new Response(null));
+    await storage.put(name, new Uint8Array(16));
+    expect(asked[0]!.headers.get("content-type")).toBe("audio/mpeg");
+  });
+
+  it("passes on the stretch a player asks for", async () => {
+    const { asked, storage } = r2(
+      () =>
+        new Response("ab", {
+          status: 206,
+          headers: { "content-range": "bytes 0-1/9", "content-length": "2" },
+        }),
+    );
+    const response = await serveMedia(storage, "a.mp3", { range: "bytes=0-1" });
+    expect(asked[0]!.headers.get("range")).toBe("bytes=0-1");
+    expect(response.status).toBe(206);
+    expect(response.headers.get("content-range")).toBe("bytes 0-1/9");
+    expect(response.headers.get("content-type")).toBe("audio/mpeg");
+  });
+
+  it("ignores a range it does not understand", async () => {
+    for (const range of ["bytes=-", "bytes=0-1,4-5", "lines=1-2"]) {
+      const { asked, storage } = r2(() => new Response("whole"));
+      await serveMedia(storage, "a.mp3", { range });
+      expect(asked[0]!.headers.get("range")).toBeNull();
+    }
   });
 });
 

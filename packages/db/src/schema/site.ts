@@ -35,7 +35,8 @@ export type TicketItem = {
 export type Settings = {
   hero: { status: string; lede: string; ticket: TicketItem[] };
   site: { footerLine: string; contactEmail: string; linksBio: string };
-  listening: { track: string; artist: string };
+  /* audio is the address of an MP3 visitors may play */
+  listening: { track: string; artist: string; audio?: string };
   /* kilometres run each day, Monday first; 0 is a rest day */
   runWeek: { km: number[]; pace: string };
   /* the experience timeline's axis */

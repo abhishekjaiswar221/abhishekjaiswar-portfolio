@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Ticket } from "@/components/Ticket";
 import { getSettings } from "@/lib/data";
+import { playable } from "@/lib/track";
 
 export async function Hero() {
-  const { hero } = await getSettings();
+  const { hero, listening } = await getSettings();
 
   return (
     <section className="fn-hero" id="hero" aria-labelledby="hero-title">
@@ -35,7 +36,12 @@ export async function Hero() {
               read the notebook →
             </Link>
           </div>
-          <Ticket items={hero.ticket} data-reveal data-delay="600" />
+          <Ticket
+            items={hero.ticket}
+            track={playable(listening)}
+            data-reveal
+            data-delay="600"
+          />
         </div>
       </div>
     </section>

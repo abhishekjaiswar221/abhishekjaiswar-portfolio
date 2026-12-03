@@ -1,0 +1,59 @@
+/* Playing the track on repeat (components/player) */
+@layer components {
+  .play-btn {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper-2);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  /* a finger-sized target around a small button */
+  .play-btn::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+  }
+  .play-btn:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent-ink);
+  }
+  .ticket .play-btn {
+    margin: -8px 0 -8px 0.5em;
+    vertical-align: middle;
+  }
+  .eq.is-still b {
+    animation: none;
+  }
+  .now-chip {
+    position: fixed;
+    left: var(--space-4);
+    bottom: var(--space-4);
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    max-width: min(18rem, calc(100vw - 2rem));
+    padding-inline: var(--space-4);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper-2);
+    color: var(--ink);
+    box-shadow: var(--shadow-paper);
+    cursor: pointer;
+  }
+  .now-chip span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .now-chip svg {
+    flex: none;
+  }
+}

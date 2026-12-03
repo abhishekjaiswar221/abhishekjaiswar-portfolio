@@ -94,13 +94,21 @@ export const settingForms: SettingForm[] = [
     key: "listening",
     slug: "listening",
     title: "Listening",
-    place: "The listening card on the home page",
+    place: "The listening card on the home page, and its ticket",
     schema: listeningSchema,
     fields: [
       { name: "track", label: "Track", kind: "text" },
       { name: "artist", label: "Artist", kind: "text" },
+      {
+        name: "audio",
+        label: "Music file",
+        kind: "audio",
+        optional: true,
+        help: "An MP3 up to 15 MB. Visitors hear it only after pressing play. A ticket line with the same title gets a play button too. Upload only music you have the right to share.",
+      },
     ],
-    toValues: (value) => ({ ...value }),
+    /* no music is an empty box, not the address that was there before */
+    toValues: (value) => ({ audio: "", ...value }),
   }),
   defineSetting({
     key: "runWeek",

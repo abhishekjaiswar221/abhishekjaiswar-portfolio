@@ -4,6 +4,7 @@ import { Ticket } from "@/components/Ticket";
 import { getLinkRows, getSettings, getSocials } from "@/lib/data";
 import type { LinkRow } from "@/lib/data/types";
 import { shareImages } from "@/lib/share-image";
+import { playable } from "@/lib/track";
 
 const description =
   "Everything in one place: portfolio, work with me, notes, products, GitHub and what I code to.";
@@ -49,7 +50,7 @@ function Row({ row }: { row: LinkRow }) {
 }
 
 export default async function LinksPage() {
-  const [linkRows, socials, { hero, site }] = await Promise.all([
+  const [linkRows, socials, { hero, site, listening }] = await Promise.all([
     getLinkRows(),
     getSocials(),
     getSettings(),
@@ -71,7 +72,7 @@ export default async function LinksPage() {
           </span>
           <h1 id="links-title">Abhishek Jaiswar</h1>
           <p>{site.linksBio}</p>
-          <Ticket items={ticket} />
+          <Ticket items={ticket} track={playable(listening)} />
         </div>
         <ul className="link-list">
           {linkRows.map((row, i) => (

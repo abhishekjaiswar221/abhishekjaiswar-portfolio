@@ -22,6 +22,8 @@ export type Field = Base &
     | { kind: "checkbox" }
     /* an image's address, with a button that uploads one */
     | { kind: "image" }
+    /* an MP3's address, with a button that uploads one */
+    | { kind: "audio" }
   );
 
 export type FormValues = Record<string, string>;

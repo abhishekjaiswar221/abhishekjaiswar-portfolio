@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import type { Field, FormState } from "@/lib/content/fields";
+import { AudioField } from "./AudioField";
 import { ImageField } from "./ImageField";
 import { MarkdownField } from "./MarkdownField";
 
@@ -28,6 +29,8 @@ function control(
       return <MarkdownField {...shared} value={value} attempt={attempt} />;
     case "image":
       return <ImageField {...shared} value={value} />;
+    case "audio":
+      return <AudioField {...shared} value={value} />;
     case "textarea":
     case "lines": {
       const rows = field.rows ?? 4;

@@ -1,7 +1,10 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { Equaliser } from "@/components/player/Equaliser";
+import { PlayButton } from "@/components/player/PlayButton";
 import { SiteImage } from "@/components/SiteImage";
 import { getPhotos, getSettings, getWatching } from "@/lib/data";
+import { playable } from "@/lib/track";
 
 const days = [
   "Monday",
@@ -21,6 +24,7 @@ export async function OffScreen() {
   ]);
   const total = runWeek.km.reduce((sum, km) => sum + km, 0);
   const runs = runWeek.km.filter(Boolean).length;
+  const track = playable(listening);
   /* a full bar is 9 km, or the longest run when one goes past that */
   const chartTop = Math.max(9, ...runWeek.km);
 
@@ -103,16 +107,12 @@ export async function OffScreen() {
           <div className="off-block ticket-card" data-reveal data-delay="180">
             <h3 className="mono">listening</h3>
             <p className="now-track">
-              <span className="eq" aria-hidden="true">
-                <b />
-                <b />
-                <b />
-                <b />
-              </span>
-              <span>
+              {track ? <PlayButton track={track} /> : <Equaliser />}
+              <span className="now-title">
                 <b>{listening.track}</b>
                 <span className="mono">{listening.artist}</span>
               </span>
+              {track && <Equaliser src={track.src} />}
             </p>
             <p className="mono">
               on repeat while I code ·{" "}
