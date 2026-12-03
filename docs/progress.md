@@ -1,10 +1,10 @@
 # Portfolio v2: progress update
 
-As of 2026-12-02
+As of 2026-12-03
 
 ## Where to resume
 
-The contact form now saves every enquiry to the admin inbox. Next: [set up the email copy](#2-make-the-contact-form-work), which needs a script in the owner's Google account.
+The admin is easier to work in and the site is ready to be shared as a link. Next: [set up the email copy](#2-make-the-contact-form-work), which needs a script in the owner's Google account.
 
 To run the apps: `pnpm --filter web dev --port 3000` and `pnpm --filter admin dev --port 3001`.
 
@@ -18,61 +18,70 @@ The admin app (`apps/admin`) can edit all the content and read contact messages.
 
 **The contact form saves each enquiry to the database**, where the admin inbox reads it. This was checked in the browser against the live database on 2026-12-02, which left one message named “Test enquiry” in the inbox to delete. The copy by email is written but not set up, so no email is sent yet.
 
+On 2026-12-03 the admin got tables with a sidebar, search, Ctrl+S and a light and dark button; the site got share previews, a sitemap, a robots file and contact drafts. The admin screens were checked in a temporary preview page with sample rows, because the browser used for testing can't sign in, so try them once on the real admin.
+
 The site is not ready to launch. Much of the content is still placeholder.
 
 ## What's done
 
 Newest first.
 
-| Commit                | Part           | What it does                                                                       |
-| --------------------- | -------------- | ---------------------------------------------------------------------------------- |
-| `a987ee3`             | Contact form   | Messages are saved for the admin inbox, with spam limits and a clear error         |
-| `4a452ab`             | Enquiry email  | Each new enquiry can be emailed through a Google Apps Script                       |
-| `01dfcaf`             | Next.js        | Upgraded to 16.4.6, which the Cloudflare adapter supports                          |
-| `81cd0b1`             | Revalidation   | The admin calls the site's `/api/revalidate` after a change                        |
-| `521cfbe`             | Ticket fix     | A "home only" flag keeps a ticket line off the links page                          |
-| `f793fa2`             | Chart fix      | The running chart scales to the week's longest run                                 |
-| `684937b`             | Notes          | Note bodies render from Markdown, with code coloured by Shiki                      |
-| `f75a634`             | Site data      | Every page reads its content from the database                                     |
-| `deb9d5d`             | Admin inbox    | Contact messages: read, reply, mark unread, delete                                 |
-| `19c02b2`             | Admin settings | Hero, footer and contact, listening, running week, timeline axis                   |
-| `985ddc3`             | Admin notes    | Notes written in Markdown with a live preview                                      |
-| `65fd7b5`             | Admin editing  | Photos, watching, globe pins, social links, links page                             |
-| `65a8e4e`             | Admin editing  | Projects, repos, products, experience, tool stack                                  |
-| `bb4ac7f`             | Admin editing  | Services, process steps, testimonials                                              |
-| `f33131b`             | Admin sign-in  | GitHub sign-in for one account only, with sign-in tables and flow tests            |
-| `8eb9958`             | Tooling fix    | The commit hook leaves migrations and note bodies as written                       |
-| `f2b53e2`             | Seed script    | Loads the current content into the database, filling only empty tables             |
-| `911101f`             | Database       | Drizzle schema for all content, Neon client, first migration, tests                |
-| `0eb325b`             | 404 page       | "This page was torn out", with links back to the site                              |
-| `d7c0d32`             | Layout fix     | Every page has the `main` landmark, so the skip link works everywhere              |
-| `926138d`             | Notes pages    | `/notes` lists every note; `/notes/[slug]` has the post and a link to the next one |
-| `b01a1a2`             | Links page     | Link-in-bio page with the status ticket                                            |
-| `1f88162`             | Layout fix     | Smooth scroll resets correctly on page changes                                     |
-| `9b553ba`             | Projects page  | Repo list with filters for client work, products and tools                         |
-| `e4818dc`             | Hurdle runner  | Mini game in the footer, best distance kept in the browser                         |
-| `e7d85f1`             | Command menu   | ⌘K menu with search, and a toast message                                           |
-| `0eeb017`             | Contact        | Form with validation, copy email and book-a-call link                              |
-| `e55a36f`             | Notes section  | Latest notes on the home page                                                      |
-| `e470d56`             | Globe          | WebGL globe with passport-stamp pins, visitor's rough city and live temperatures   |
-| `0e966e3`             | Off-screen     | Travel photos, watching list, a running-week chart, the track on repeat            |
-| `93f6db3`             | Experience fix | Logos sized from their attributes, which clears a `next/image` warning             |
-| `03cefab`             | Stack          | Icon tiles for build and ship tools                                                |
-| `7d1af75`             | Images         | Images served as high-quality WebP                                                 |
-| `946736a`             | Experience     | Job list that switches to a timeline                                               |
-| `e700506`             | Testimonials   | Three quote cards (placeholders)                                                   |
-| `eae8427`             | Services       | Service list and four process steps                                                |
-| `1f0ac58`             | Products       | Cards for own products, live or archived                                           |
-| `2eb3f5a`             | Field entries  | Project cards with screenshot, outcome count-up and status stamp                   |
-| `f7bfa0d`             | Hero           | Headline, buttons and the status ticket                                            |
-| `e9ded78`             | Motion         | Scroll reveal, text decode and number count-up                                     |
-| `2610d62`             | Footer         | X link in place of Instagram                                                       |
-| `1856b6e`             | Footer         | Footer with IST clock and links                                                    |
-| `6dbc800`             | Nav            | Sticky nav, theme toggle, phone menu                                               |
-| `5848088`             | Base           | Field Notebook tokens and base styles                                              |
-| `0d11c5f`             | Design         | Static design added to `design/` as the reference                                  |
-| `d2a4323`             | Build          | Turborepo with `web` and `admin` apps                                              |
-| `99c6b85` / `d8a441d` | Tooling        | husky, lint-staged, commitlint, Prettier                                           |
+| Commit                | Part             | What it does                                                                       |
+| --------------------- | ---------------- | ---------------------------------------------------------------------------------- |
+| `f824588`             | Contact drafts   | A half-written message survives a refresh or a visit to another page               |
+| `233308d`             | Share and search | Preview image on shared links, a sitemap and a robots file                         |
+| `f83abd0`             | Admin saving     | Ctrl+S saves, a pop-up confirms, and closing with unsaved changes warns            |
+| `62d82bb`             | Admin search     | A search box above each table and an unread filter in Messages                     |
+| `8f74be0`             | Theme button     | The site's new theme spreads out from the button                                   |
+| `72681f4`             | Admin theme      | Light and dark mode with Magic UI's animated button                                |
+| `2a4f80a`             | Admin lists      | Lists are tables, and an entry opens in a sidebar over them                        |
+| `a987ee3`             | Contact form     | Messages are saved for the admin inbox, with spam limits and a clear error         |
+| `4a452ab`             | Enquiry email    | Each new enquiry can be emailed through a Google Apps Script                       |
+| `01dfcaf`             | Next.js          | Upgraded to 16.4.6, which the Cloudflare adapter supports                          |
+| `81cd0b1`             | Revalidation     | The admin calls the site's `/api/revalidate` after a change                        |
+| `521cfbe`             | Ticket fix       | A "home only" flag keeps a ticket line off the links page                          |
+| `f793fa2`             | Chart fix        | The running chart scales to the week's longest run                                 |
+| `684937b`             | Notes            | Note bodies render from Markdown, with code coloured by Shiki                      |
+| `f75a634`             | Site data        | Every page reads its content from the database                                     |
+| `deb9d5d`             | Admin inbox      | Contact messages: read, reply, mark unread, delete                                 |
+| `19c02b2`             | Admin settings   | Hero, footer and contact, listening, running week, timeline axis                   |
+| `985ddc3`             | Admin notes      | Notes written in Markdown with a live preview                                      |
+| `65fd7b5`             | Admin editing    | Photos, watching, globe pins, social links, links page                             |
+| `65a8e4e`             | Admin editing    | Projects, repos, products, experience, tool stack                                  |
+| `bb4ac7f`             | Admin editing    | Services, process steps, testimonials                                              |
+| `f33131b`             | Admin sign-in    | GitHub sign-in for one account only, with sign-in tables and flow tests            |
+| `8eb9958`             | Tooling fix      | The commit hook leaves migrations and note bodies as written                       |
+| `f2b53e2`             | Seed script      | Loads the current content into the database, filling only empty tables             |
+| `911101f`             | Database         | Drizzle schema for all content, Neon client, first migration, tests                |
+| `0eb325b`             | 404 page         | "This page was torn out", with links back to the site                              |
+| `d7c0d32`             | Layout fix       | Every page has the `main` landmark, so the skip link works everywhere              |
+| `926138d`             | Notes pages      | `/notes` lists every note; `/notes/[slug]` has the post and a link to the next one |
+| `b01a1a2`             | Links page       | Link-in-bio page with the status ticket                                            |
+| `1f88162`             | Layout fix       | Smooth scroll resets correctly on page changes                                     |
+| `9b553ba`             | Projects page    | Repo list with filters for client work, products and tools                         |
+| `e4818dc`             | Hurdle runner    | Mini game in the footer, best distance kept in the browser                         |
+| `e7d85f1`             | Command menu     | ⌘K menu with search, and a toast message                                           |
+| `0eeb017`             | Contact          | Form with validation, copy email and book-a-call link                              |
+| `e55a36f`             | Notes section    | Latest notes on the home page                                                      |
+| `e470d56`             | Globe            | WebGL globe with passport-stamp pins, visitor's rough city and live temperatures   |
+| `0e966e3`             | Off-screen       | Travel photos, watching list, a running-week chart, the track on repeat            |
+| `93f6db3`             | Experience fix   | Logos sized from their attributes, which clears a `next/image` warning             |
+| `03cefab`             | Stack            | Icon tiles for build and ship tools                                                |
+| `7d1af75`             | Images           | Images served as high-quality WebP                                                 |
+| `946736a`             | Experience       | Job list that switches to a timeline                                               |
+| `e700506`             | Testimonials     | Three quote cards (placeholders)                                                   |
+| `eae8427`             | Services         | Service list and four process steps                                                |
+| `1f0ac58`             | Products         | Cards for own products, live or archived                                           |
+| `2eb3f5a`             | Field entries    | Project cards with screenshot, outcome count-up and status stamp                   |
+| `f7bfa0d`             | Hero             | Headline, buttons and the status ticket                                            |
+| `e9ded78`             | Motion           | Scroll reveal, text decode and number count-up                                     |
+| `2610d62`             | Footer           | X link in place of Instagram                                                       |
+| `1856b6e`             | Footer           | Footer with IST clock and links                                                    |
+| `6dbc800`             | Nav              | Sticky nav, theme toggle, phone menu                                               |
+| `5848088`             | Base             | Field Notebook tokens and base styles                                              |
+| `0d11c5f`             | Design           | Static design added to `design/` as the reference                                  |
+| `d2a4323`             | Build            | Turborepo with `web` and `admin` apps                                              |
+| `99c6b85` / `d8a441d` | Tooling          | husky, lint-staged, commitlint, Prettier                                           |
 
 ## How it's built
 
@@ -83,7 +92,8 @@ Content lives in the database, apart from the layout.
 - **Content:** read through `src/lib/data`, which is server only. Server components fetch what they show and pass it to client components as props.
 - **Note bodies:** `components/notes/NoteBody.tsx` renders Markdown on the server. Raw HTML in it is ignored. Code is coloured for the languages listed in `lib/highlight.ts`. A fence can name its file, as in ` ```ts scope.ts `.
 - **Seed content:** `apps/web/scripts/content` and `scripts/notes`, used only to fill an empty database.
-- **Contact form:** the server action in `lib/contact-action.ts` checks the fields, saves with `lib/enquiries.ts`, then emails with `lib/enquiry-email.ts` after replying to the visitor.
+- **Share and search:** `lib/site-url.ts` and `lib/share-image.ts` feed the preview tags, `app/sitemap.ts` and `app/robots.ts`. The sitemap lists only notes that are written.
+- **Contact form:** what a visitor types is kept in the tab by `lib/contact-draft.ts` until it is sent. The server action in `lib/contact-action.ts` checks the fields, saves with `lib/enquiries.ts`, then emails with `lib/enquiry-email.ts` after replying to the visitor.
 - **Motion:** `lib/reveal.ts` drives `data-reveal`, `data-decode` and `data-count`. It respects reduced motion and shows everything if the script fails.
 - **Images:** WebP, quality 90 in production. The dev server serves quality 70, because Next adds that value to the allowed list in development.
 - **Globe:** cobe is pinned to 2.0.1 because the label projection maths matches that version. The globe loads only near the screen, stops when idle and falls back to a static image without WebGL.
@@ -112,10 +122,11 @@ If a command fails to connect with `ENOTFOUND`, check the network's DNS. The hom
 | `apps/web/.env.local`   | `REVALIDATE_SECRET`    | Accepting the admin's rebuild requests   |
 | `apps/web/.env.local`   | `CONTACT_EMAIL_URL`    | The Apps Script web app, optional        |
 | `apps/web/.env.local`   | `CONTACT_EMAIL_SECRET` | The secret that script checks            |
+| `apps/web/.env.local`   | `SITE_URL`             | The public address, set once deployed    |
 | `apps/admin/.env.local` | `SITE_URL`             | The site to tell, locally port 3000      |
 | `apps/admin/.env.local` | `REVALIDATE_SECRET`    | The same value as the web app's          |
 
-All but the two `CONTACT_EMAIL` settings are filled in on this PC.
+All but the two `CONTACT_EMAIL` settings and the web app's `SITE_URL` are filled in on this PC. Without `SITE_URL` the sitemap is empty and share previews point at the local address.
 
 ### How changes reach the site
 
@@ -131,12 +142,14 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 
 - **Content:** add, edit and delete projects, repos, products, services, process steps, testimonials, experience, tools, notes, photos, watching, globe pins, social links and links page rows. Lists ordered by hand can be rearranged.
 - **Notes:** the body is Markdown, with a preview beside it.
+- **Working with lists:** each is a table with a search box. An entry opens in a sidebar and keeps its own address.
+- **Saving:** Ctrl+S or ⌘S saves, and leaving the page with unsaved changes asks first.
 - **Settings:** the hero, footer and contact email, the track on repeat, the running week and the timeline axis.
 - **Messages:** newest first, with an unread count. Opening one marks it read. The site's contact form fills it.
 
 Each kind of content has one description in `src/lib/content/resources` and one Zod schema in `packages/validators`; the list and form screens are built from those.
 
-Two limits: images are entered as a path or address, with no upload yet, and no form warns before you leave with unsaved changes.
+One limit: images are entered as a path or address, with no upload yet. In the sidebar, the browser's Back button leaves without asking about unsaved changes.
 
 ### First-time setup
 
@@ -155,6 +168,8 @@ An OAuth app has one callback URL, so the deployed admin needs a second app and 
 The biggest item is the testimonials, which are invented quotes. Replace the content in the admin. The contact email matters more now, because the form shows it when a message fails to send.
 
 - [ ] Set up the email copy of each enquiry (`docs/apps-script/contact-email.gs`)
+- [ ] Delete the “Test enquiry” message from the inbox
+- [ ] After deploying, set `SITE_URL` for the web build, then paste a link into the sites you share on and check the preview picture shows (it is WebP)
 - [ ] Replace the placeholder contact email (Footer and contact)
 - [ ] Replace the three placeholder testimonials
 - [ ] Replace placeholder projects and screenshots
@@ -231,8 +246,8 @@ Found in a review of the code on 2026-12-01. These are in addition to the steps 
 
 ### Fix before launch
 
-- [ ] **Link previews:** the design has preview tags on every page and a `design/img/og-card.png` card. The site has titles and descriptions for previews on some pages, but no image and no `metadataBase`. The card has to be converted to WebP, or an exception made to the WebP rule; check that the sites where links get shared accept WebP.
-- [ ] **Search:** there is no sitemap or robots file.
+- [x] **Link previews:** every page names the preview card, now a WebP file. Needs `SITE_URL` once deployed.
+- [x] **Search:** a sitemap and a robots file.
 - [ ] **Outside images:** an image with an `https://` address now shows, but unoptimised, because `apps/web/next.config.ts` allows no outside hosts. Add the R2 host there when uploads are built.
 
 ### Project upkeep
@@ -247,3 +262,5 @@ Typecheck, lint and tests passed during the review. The admin run had 110 tests 
 After step 1, typecheck, lint, tests and both builds pass on Next 16.4.6: 39 validator, 6 database, 16 web and 116 admin tests, with 9 skipped. On a local production build, the home page and a note were checked in the browser with no console errors, and an admin-style rebuild request made cached pages render again.
 
 After step 2, typecheck, lint and tests pass, with 27 web tests. In the browser, a message was saved to the live database, and a blocked request showed the error and left the form filled in. No build was run, and the email script has not run in a Google account.
+
+After the 2026-12-03 changes, typecheck, lint, tests and both builds pass: 39 validator, 6 database, 34 web and 119 admin tests, with 9 skipped.
