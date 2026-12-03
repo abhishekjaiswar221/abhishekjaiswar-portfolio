@@ -8,6 +8,40 @@ Images can now be uploaded from the admin. Next: [let the site read them](#4-ima
 
 To run the apps: `pnpm --filter web dev --port 3000` and `pnpm --filter admin dev --port 3001`.
 
+## Progress on 2026-12-02 and 03
+
+| Work                                              | State                                    | Checked how                                                         |
+| ------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------- |
+| Contact messages saved for the admin inbox        | Done                                     | In the browser, against the live database                           |
+| Enquiry copy by email, through Google Apps Script | Code done, **not set up**                | Tests only                                                          |
+| Admin lists as tables, entries in a sidebar       | Done                                     | Preview page with sample rows                                       |
+| Light and dark button, admin and site             | Done                                     | Site in the browser; admin in the preview page                      |
+| Admin search and unread filter                    | Done                                     | Preview page; the unread filter was not clicked through             |
+| Ctrl+S, save pop-up, unsaved-changes warning      | Done                                     | Preview page                                                        |
+| Share previews, sitemap, robots file              | Done, needs `SITE_URL` once deployed     | Local server with a sample address                                  |
+| Contact message drafts                            | Done                                     | In the browser                                                      |
+| Image upload to R2                                | Done, **site not yet set up to read it** | Real bucket with a test image; upload buttons with stand-in storage |
+
+All of it is committed on `dev-v2`. When this was written, the image upload commits and those after them were not yet pushed.
+
+The preview page was temporary and has been removed. None of the admin changes has been tried by the signed-in owner on the live content.
+
+### Waiting on the owner
+
+- [ ] Make a read-only R2 token, add the four `R2_` settings to `apps/web/.env.local`, and restart the dev servers
+- [ ] Upload a picture from the admin and check it on the site
+- [ ] Try search, saving and the sidebar on the real admin
+- [ ] Set up the enquiry email (`docs/apps-script/contact-email.gs`)
+- [ ] Delete the “Test enquiry” message
+- [ ] Replace the placeholder content listed under [Before launch](#before-launch)
+
+### Left to build
+
+- [ ] Live repos from GitHub, the running week from Strava, booking with Cal.com
+- [ ] [Deploy to Cloudflare](#5-deploy)
+- [ ] Browser tests, a CI workflow and an up-to-date README
+- [ ] Clean up replaced images in the bucket, if it ever matters
+
 ## Summary
 
 Every page in the static Field Notebook design (`design/`) is now ported to `apps/web` (Next 16.4, React 19.2, Tailwind 4): the home page, projects, links, the notes index, the note post and the 404 page. All work is on branch `dev-v2`, one conventional commit per feature. Lint and typecheck pass, and each part was checked in the browser.
