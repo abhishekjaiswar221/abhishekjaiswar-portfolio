@@ -21,7 +21,8 @@ export const getAdmin = cache(async () => {
     env("ADMIN_GITHUB_ID"),
   );
   if (!allowed) return null;
-  return { name: current.user.name, email: current.user.email };
+  const { name, email, image } = current.user;
+  return { name, email, image: image ?? null };
 });
 
 export async function requireAdmin() {

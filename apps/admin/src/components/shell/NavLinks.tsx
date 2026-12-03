@@ -1,17 +1,20 @@
 "use client";
 
-import Link from "next/link";
+import { Loader2Icon } from "lucide-react";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
+import { NavIcon } from "./NavIcon";
+import { isCurrent, type NavSection } from "./navigation";
 
-export type NavSection = {
-  title?: string;
-  links: {
-    href: string;
-    label: string;
-    /* a number waiting for attention */
-    mark?: { count: number; meaning: string };
-  }[];
-};
+/* the link's icon turns while its screen is on the way */
+function LinkIcon({ href }: { href: string }) {
+  const { pending } = useLinkStatus();
+  return pending ? (
+    <Loader2Icon aria-hidden="true" className="size-4 shrink-0 animate-spin" />
+  ) : (
+    <NavIcon href={href} className="size-4 shrink-0" />
+  );
+}
 
 export function NavLinks({
   sections,
@@ -21,10 +24,6 @@ export function NavLinks({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const isCurrent = (href: string) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <div className="space-y-4">
@@ -35,16 +34,19 @@ export function NavLinks({
               {section.title}
             </p>
           )}
-          <ul>
+          <ul className="space-y-0.5">
             {section.links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={onNavigate}
-                  aria-current={isCurrent(link.href) ? "page" : undefined}
-                  className="hover:bg-muted aria-[current=page]:bg-muted flex h-11 items-center justify-between gap-2 rounded-md px-2 text-sm aria-[current=page]:font-semibold md:h-8"
+                  aria-current={
+                    isCurrent(link.href, pathname) ? "page" : undefined
+                  }
+                  className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground flex h-11 items-center gap-2.5 rounded-md px-2 text-sm aria-[current=page]:font-semibold md:h-8"
                 >
-                  {link.label}
+                  <LinkIcon href={link.href} />
+                  <span className="min-w-0 flex-1 truncate">{link.label}</span>
                   {link.mark && (
                     <span className="bg-primary text-primary-foreground min-w-5 rounded-full px-1.5 text-center text-xs font-medium tabular-nums leading-5">
                       {link.mark.count}

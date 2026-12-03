@@ -4,10 +4,14 @@ import { countMessages } from "@/lib/content/messages";
 import { getDb } from "@/lib/db";
 
 export default async function PanelLayout({ children }: LayoutProps<"/">) {
-  const admin = await requireAdmin();
+  const user = await requireAdmin();
   const { unread } = await countMessages(getDb());
   return (
-    <Shell name={admin.name} unread={unread}>
+    <Shell
+      user={user}
+      unread={unread}
+      siteUrl={process.env.SITE_URL?.trim() || undefined}
+    >
       {children}
     </Shell>
   );

@@ -58,7 +58,7 @@ export function MarkdownField({
   };
 
   return (
-    <div data-wide className="space-y-2">
+    <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-1">
         {views.map(({ id, label }) => (
           <Button

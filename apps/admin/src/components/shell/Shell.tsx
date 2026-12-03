@@ -1,69 +1,33 @@
-/* The frame around every signed-in screen: a sidebar on wide screens, a top bar
-   with a menu on phones. */
-import { sections } from "@/lib/content/resources";
-import { settingForms } from "@/lib/content/settings";
-import { signOut } from "@/lib/auth/actions";
+/* The frame around every signed-in screen: a sidebar on wide screens and a bar
+   across the top, where phones also find the menu. */
+import { ExternalLinkIcon } from "lucide-react";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { Button } from "@/components/ui/button";
+import { Breadcrumb } from "./Breadcrumb";
 import { MobileMenu } from "./MobileMenu";
-import { NavLinks, type NavSection } from "./NavLinks";
+import { NavLinks } from "./NavLinks";
+import { navigation } from "./navigation";
 import { ProductName } from "./ProductName";
-
-const navigation = (unread: number): NavSection[] => [
-  {
-    links: [
-      { href: "/", label: "Overview" },
-      {
-        href: "/messages",
-        label: "Messages",
-        mark: unread ? { count: unread, meaning: "unread" } : undefined,
-      },
-    ],
-  },
-  ...sections.map((section) => ({
-    title: section.title,
-    links: section.resources.map((resource) => ({
-      href: `/content/${resource.slug}`,
-      label: resource.title,
-    })),
-  })),
-  {
-    title: "Settings",
-    links: settingForms.map((setting) => ({
-      href: `/settings/${setting.slug}`,
-      label: setting.title,
-    })),
-  },
-];
-
-function Account({ name }: { name: string }) {
-  return (
-    <div className="flex items-center justify-between gap-3 border-t px-5 py-3">
-      <p className="min-w-0 truncate text-sm">{name}</p>
-      <form action={signOut}>
-        <Button type="submit" variant="ghost" className="h-11 md:h-8">
-          Sign out
-        </Button>
-      </form>
-    </div>
-  );
-}
+import { QuickJump } from "./QuickJump";
+import { UserMenu, type User } from "./UserMenu";
 
 export function Shell({
-  name,
+  user,
   unread,
+  siteUrl,
   children,
 }: {
-  name: string;
+  user: User;
   /* messages not yet opened */
   unread: number;
+  /* the public site, when the admin knows where it is */
+  siteUrl?: string;
   children: React.ReactNode;
 }) {
   const nav = navigation(unread);
-  const account = <Account name={name} />;
 
   return (
-    <div className="md:grid md:min-h-dvh md:grid-cols-[14.5rem_minmax(0,1fr)]">
+    <div className="md:grid md:min-h-dvh md:grid-cols-[15rem_minmax(0,1fr)]">
       <a
         href="#main"
         className="focus:bg-primary focus:text-primary-foreground sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:text-sm"
@@ -71,28 +35,47 @@ export function Shell({
         Skip to content
       </a>
       <aside className="sticky top-0 hidden h-dvh flex-col border-r md:flex">
-        <div className="flex items-center justify-between gap-2 py-4 pl-5 pr-3">
+        <div className="flex h-14 shrink-0 items-center border-b px-5">
           <ProductName />
-          <AnimatedThemeToggler />
         </div>
-        <nav aria-label="Content" className="flex-1 overflow-y-auto px-3 pb-4">
+        <nav
+          aria-label="Content"
+          className="flex-1 overflow-y-auto px-3 py-4 [scrollbar-width:thin]"
+        >
           <NavLinks sections={nav} />
         </nav>
-        {account}
       </aside>
-      <header className="bg-background sticky top-0 z-40 flex items-center justify-between border-b py-2 pl-4 pr-2 md:hidden">
-        <ProductName />
-        <div className="flex items-center">
+      <div className="flex min-w-0 flex-col">
+        <header className="bg-background sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b px-2 md:px-6">
+          <MobileMenu sections={nav} />
+          <div className="min-w-0 flex-1">
+            <Breadcrumb sections={nav} />
+          </div>
+          <QuickJump sections={nav} />
+          {siteUrl && (
+            <Button
+              asChild
+              variant="ghost"
+              className="hidden h-9 md:inline-flex"
+            >
+              <a href={siteUrl} target="_blank" rel="noopener">
+                <ExternalLinkIcon />
+                View site
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Button>
+          )}
           <AnimatedThemeToggler />
-          <MobileMenu sections={nav} account={account} />
-        </div>
-      </header>
-      <main id="main" tabIndex={-1} className="min-w-0 outline-none">
-        {/* wider when a screen holds writing and its preview */}
-        <div className="xl:has-data-wide:max-w-6xl max-w-3xl px-4 py-6 md:px-10 md:py-8">
+          <UserMenu user={user} siteUrl={siteUrl} />
+        </header>
+        <main
+          id="main"
+          tabIndex={-1}
+          className="min-w-0 flex-1 px-4 py-6 outline-none md:px-6 md:py-8"
+        >
           {children}
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
