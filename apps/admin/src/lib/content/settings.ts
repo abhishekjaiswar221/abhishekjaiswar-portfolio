@@ -53,7 +53,7 @@ export const settingForms: SettingForm[] = [
         label: "Ticket",
         kind: "lines",
         rows: 4,
-        help: "One item per line, written label | value. A third part prints after the value. To keep a line off the links page, add a fourth part, home only: label | value | | home only.",
+        help: "One item per line, written label | value. A third part prints after the value. To keep a line off the links page, add a fourth part, home only: label | value | | home only. A line labelled now playing always shows the track from Listening.",
       },
     ],
     toValues: ({ status, lede, ticket }) => ({
@@ -104,7 +104,7 @@ export const settingForms: SettingForm[] = [
         label: "Music file",
         kind: "audio",
         optional: true,
-        help: "An MP3 up to 15 MB. Visitors hear it only after pressing play. A ticket line with the same title gets a play button too. Upload only music you have the right to share.",
+        help: "An MP3 up to 15 MB. Visitors hear it only after pressing play. The ticket's now playing line follows this track and gets a play button too. Upload only music you have the right to share.",
       },
     ],
     /* no music is an empty box, not the address that was there before */

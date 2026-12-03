@@ -20,7 +20,7 @@ The copy had its own database and a stand-in sign-in, so none of this has been t
 
 The table was covered because one loading screen wrapped every admin page. Each list now has its own loading boundary; don't add a `loading.tsx` above `content/[resource]` or `messages`.
 
-Music: upload an MP3 (up to 15 MB) under Settings, Listening. Visitors hear it only after pressing play. A hero ticket line with the same title as the track gets a play button too. Only upload music you have the right to publish.
+Music: upload an MP3 (up to 15 MB) under Settings, Listening. Visitors hear it only after pressing play. The hero ticket line labelled "now playing" always shows that track, and gets the play button too. Only upload music you have the right to publish.
 
 ## Progress on 2026-12-02 and 03
 

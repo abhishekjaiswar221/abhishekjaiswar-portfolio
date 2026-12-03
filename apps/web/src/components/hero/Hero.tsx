@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Ticket } from "@/components/Ticket";
 import { getSettings } from "@/lib/data";
-import { playable } from "@/lib/track";
 
 export async function Hero() {
   const { hero, listening } = await getSettings();
@@ -38,7 +37,7 @@ export async function Hero() {
           </div>
           <Ticket
             items={hero.ticket}
-            track={playable(listening)}
+            listening={listening}
             data-reveal
             data-delay="600"
           />

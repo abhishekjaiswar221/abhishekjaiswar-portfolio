@@ -4,7 +4,6 @@ import { Ticket } from "@/components/Ticket";
 import { getLinkRows, getSettings, getSocials } from "@/lib/data";
 import type { LinkRow } from "@/lib/data/types";
 import { shareImages } from "@/lib/share-image";
-import { playable } from "@/lib/track";
 
 const description =
   "Everything in one place: portfolio, work with me, notes, products, GitHub and what I code to.";
@@ -72,7 +71,7 @@ export default async function LinksPage() {
           </span>
           <h1 id="links-title">Abhishek Jaiswar</h1>
           <p>{site.linksBio}</p>
-          <Ticket items={ticket} track={playable(listening)} />
+          <Ticket items={ticket} listening={listening} />
         </div>
         <ul className="link-list">
           {linkRows.map((row, i) => (
