@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --port 3000",
+    "dev": "next dev",
     "build": "next build",
-    "start": "next start --port 3000",
+    "start": "next start",
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "seed": "tsx scripts/seed.ts",
@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@repo/db": "workspace:*",
+    "@repo/storage": "workspace:*",
     "@shikijs/langs": "4.6.0",
     "@shikijs/themes": "4.6.0",
     "cobe": "2.0.1",

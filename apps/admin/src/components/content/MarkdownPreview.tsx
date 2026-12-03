@@ -1,5 +1,6 @@
 /* A note's body, formatted. Raw HTML in the Markdown is never turned into
    elements, and react-markdown drops addresses such as javascript: ones. */
+import { MEDIA_PATH } from "@repo/storage/media";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -19,7 +20,8 @@ const components: Components = {
   /* spans, because Markdown puts an image inside a paragraph */
   img: ({ src, alt, title }) => (
     <span className="figure">
-      {typeof src === "string" && src.startsWith("https://") ? (
+      {typeof src === "string" &&
+      (src.startsWith("https://") || src.startsWith(MEDIA_PATH)) ? (
         /* any host the writer chooses, so next/image cannot be used */
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt={alt ?? ""} />

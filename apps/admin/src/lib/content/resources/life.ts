@@ -14,7 +14,7 @@ export const photosResource = defineResource({
     {
       name: "src",
       label: "Photo",
-      kind: "url",
+      kind: "image",
       help: `${imageHelp} It is cropped to 3:2.`,
     },
     {
@@ -76,7 +76,7 @@ export const pinsResource = defineResource({
       signed: true,
       help: "Such as 73.83. West of Greenwich starts with a minus.",
     },
-    { name: "photo", label: "Photo", kind: "url", help: imageHelp },
+    { name: "photo", label: "Photo", kind: "image", help: imageHelp },
     { name: "note", label: "Note", kind: "textarea", rows: 3 },
   ],
   summary: (row) => ({

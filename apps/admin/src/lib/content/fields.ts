@@ -20,6 +20,8 @@ export type Field = Base &
     | { kind: "markdown" }
     | { kind: "select"; options: readonly Option[] }
     | { kind: "checkbox" }
+    /* an image's address, with a button that uploads one */
+    | { kind: "image" }
   );
 
 export type FormValues = Record<string, string>;

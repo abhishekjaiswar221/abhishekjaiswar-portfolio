@@ -5,6 +5,7 @@
 import { useDeferredValue, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { ImageUpload } from "./ImageUpload";
 import { MarkdownPreview } from "./MarkdownPreview";
 
 const views = [
@@ -38,9 +39,27 @@ export function MarkdownField({
     if (shared["aria-invalid"]) setView("write");
   }
 
+  /* puts the image where the cursor is, with its description selected */
+  const insert = (path: string) => {
+    const field = document.getElementById(shared.id);
+    if (!(field instanceof HTMLTextAreaElement)) return;
+    const words = "describe the picture";
+    const at = field.selectionEnd;
+    const gap = at > 0 && field.value[at - 1] !== "\n" ? "\n\n" : "";
+    field.setRangeText(`${gap}![${words}](${path})\n`, at, at, "end");
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    setView("write");
+    /* after the textarea is back on screen */
+    requestAnimationFrame(() => {
+      field.focus();
+      const from = at + gap.length + 2;
+      field.setSelectionRange(from, from + words.length);
+    });
+  };
+
   return (
     <div data-wide className="space-y-2">
-      <div className="flex gap-1 xl:hidden">
+      <div className="flex flex-wrap items-center gap-1">
         {views.map(({ id, label }) => (
           <Button
             key={id}
@@ -48,11 +67,14 @@ export function MarkdownField({
             variant={view === id ? "secondary" : "ghost"}
             aria-pressed={view === id}
             onClick={() => setView(id)}
-            className="h-11 sm:h-8"
+            className="h-11 sm:h-8 xl:hidden"
           >
             {label}
           </Button>
         ))}
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          <ImageUpload label="Add image" onUploaded={insert} />
+        </div>
       </div>
       <div className="xl:grid xl:grid-cols-2 xl:gap-4">
         <Textarea

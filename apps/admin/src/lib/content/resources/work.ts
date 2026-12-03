@@ -88,7 +88,7 @@ export const projectsResource = defineResource({
     {
       name: "shot",
       label: "Screenshot",
-      kind: "url",
+      kind: "image",
       help: imageHelp,
     },
     { name: "siteUrl", label: "Live site", kind: "url", optional: true },
@@ -208,7 +208,7 @@ export const jobsResource = defineResource({
     {
       name: "logoSrc",
       label: "Logo",
-      kind: "url",
+      kind: "image",
       help: imageHelp,
     },
     {

@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import type { Field, FormState } from "@/lib/content/fields";
+import { ImageField } from "./ImageField";
 import { MarkdownField } from "./MarkdownField";
 
 const height = "h-11 sm:h-9";
@@ -25,6 +26,8 @@ function control(
   switch (field.kind) {
     case "markdown":
       return <MarkdownField {...shared} value={value} attempt={attempt} />;
+    case "image":
+      return <ImageField {...shared} value={value} />;
     case "textarea":
     case "lines": {
       const rows = field.rows ?? 4;

@@ -1,3 +1,3 @@
 /* every image field asks for the same thing */
 export const imageHelp =
-  "A .webp image: a path such as /img/name.webp, or an https:// address.";
+  "Upload a picture, or type a .webp address: /img/name.webp or https://…";
