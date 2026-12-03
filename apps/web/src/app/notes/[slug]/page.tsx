@@ -5,6 +5,7 @@ import { NoteBody } from "@/components/notes/NoteBody";
 import { getNote, getNotes } from "@/lib/data";
 import { formatNoteDate } from "@/lib/format";
 import { nextNote } from "@/lib/notes";
+import { shareImages } from "@/lib/share-image";
 
 /* The published notes are rendered at build time. One published later is
    rendered when first asked for, and any other address is a 404. */
@@ -26,6 +27,7 @@ export async function generateMetadata({
       title: `${note.title} · Abhishek Jaiswar`,
       description: note.summary,
       publishedTime: note.date,
+      images: shareImages,
     },
     /* keep unwritten notes out of search results */
     robots: note.body ? undefined : { index: false },

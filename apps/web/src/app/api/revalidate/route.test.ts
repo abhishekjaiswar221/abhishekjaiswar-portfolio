@@ -25,6 +25,7 @@ describe("POST /api/revalidate", () => {
   it("marks every page as out of date", () => {
     expect(post("Bearer a-secret").status).toBe(200);
     expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+    expect(revalidatePath).toHaveBeenCalledWith("/sitemap.xml");
   });
 
   it("turns away a missing or wrong secret", () => {

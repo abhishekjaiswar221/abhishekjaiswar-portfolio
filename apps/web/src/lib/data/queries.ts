@@ -2,7 +2,7 @@
    pass a throwaway one. */
 import type { Database, SettingKey } from "@repo/db";
 import * as table from "@repo/db/schema";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, ne } from "drizzle-orm";
 import { formatMonth } from "../format";
 import type {
   Job,
@@ -212,6 +212,16 @@ export function listNotes(db: Database): Promise<Note[]> {
     .from(table.notes)
     .where(published)
     .orderBy(desc(table.notes.date), desc(table.notes.id));
+}
+
+/* the notes with a page worth finding: published, and written */
+export function listWrittenNotes(db: Database) {
+  const t = table.notes;
+  return db
+    .select({ slug: t.slug, updatedAt: t.updatedAt })
+    .from(t)
+    .where(and(published, ne(t.body, "")))
+    .orderBy(desc(t.date), desc(t.id));
 }
 
 export async function findNote(

@@ -14,5 +14,7 @@ export function POST(request: Request) {
     return new Response(null, { status: 401 });
   }
   revalidatePath("/", "layout");
+  /* a route of its own, outside the layout */
+  revalidatePath("/sitemap.xml");
   return Response.json({ revalidated: true });
 }

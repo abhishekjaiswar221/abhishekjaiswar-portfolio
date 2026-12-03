@@ -75,6 +75,17 @@ describe("queries", () => {
     expect(note?.cta).toBeTruthy();
   });
 
+  it("lists for the sitemap only published notes that are written", async () => {
+    const rows = await test.db.select().from(notesTable);
+    const expected = rows
+      .filter((row) => row.status === "published" && row.body)
+      .map((row) => row.slug);
+    const written = await query.listWrittenNotes(test.db);
+    expect(written.map((note) => note.slug).sort()).toEqual(expected.sort());
+    expect(expected.length).toBeGreaterThan(0);
+    expect(expected.length).toBeLessThan(rows.length);
+  });
+
   it("hides a draft from the list and from its own address", async () => {
     const slug = newestFirst[0]!.slug;
     await test.db

@@ -5,6 +5,8 @@ import { Footer } from "@/components/footer/Footer";
 import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/nav/Nav";
 import { getSettings, getSocials } from "@/lib/data";
+import { shareImages } from "@/lib/share-image";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -20,6 +22,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl(),
   title: {
     default:
       "Abhishek Jaiswar · I make real products for people with big ideas",
@@ -27,6 +30,12 @@ export const metadata: Metadata = {
   },
   description:
     "Developer from India. I build products for founders, ship my own things, and write down what I learn. Fixed price in ₹.",
+  openGraph: {
+    type: "website",
+    siteName: "Abhishek Jaiswar",
+    images: shareImages,
+  },
+  twitter: { card: "summary_large_image", images: shareImages },
 };
 
 export const viewport: Viewport = {

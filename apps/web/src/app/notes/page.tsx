@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PostList } from "@/components/notes/PostList";
 import { PageHead } from "@/components/PageHead";
 import { getNotes } from "@/lib/data";
+import { shareImages } from "@/lib/share-image";
 
 const description =
   "The notebook: process, engineering, pricing, and what running and travel taught me about building.";
@@ -9,7 +10,11 @@ const description =
 export const metadata: Metadata = {
   title: "Notes",
   description,
-  openGraph: { title: "Notes · Abhishek Jaiswar", description },
+  openGraph: {
+    title: "Notes · Abhishek Jaiswar",
+    description,
+    images: shareImages,
+  },
 };
 
 export default async function NotesPage() {

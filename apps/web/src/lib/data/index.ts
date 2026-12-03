@@ -29,4 +29,5 @@ export const getPhotos = cache(() => query.listPhotos(getDb()));
 export const getWatching = cache(() => query.listWatching(getDb()));
 export const getPins = cache(() => query.listPins(getDb()));
 export const getNotes = cache(() => query.listNotes(getDb()));
+export const getWrittenNotes = cache(() => query.listWrittenNotes(getDb()));
 export const getNote = cache((slug: string) => query.findNote(getDb(), slug));

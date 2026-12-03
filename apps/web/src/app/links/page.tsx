@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Ticket } from "@/components/Ticket";
 import { getLinkRows, getSettings, getSocials } from "@/lib/data";
 import type { LinkRow } from "@/lib/data/types";
+import { shareImages } from "@/lib/share-image";
 
 const description =
   "Everything in one place: portfolio, work with me, notes, products, GitHub and what I code to.";
@@ -10,7 +11,11 @@ const description =
 export const metadata: Metadata = {
   title: "Links",
   description,
-  openGraph: { title: "Links · Abhishek Jaiswar", description },
+  openGraph: {
+    title: "Links · Abhishek Jaiswar",
+    description,
+    images: shareImages,
+  },
 };
 
 function Row({ row }: { row: LinkRow }) {
