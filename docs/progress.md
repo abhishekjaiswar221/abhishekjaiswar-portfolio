@@ -4,7 +4,7 @@ As of 2026-12-03
 
 ## Where to resume
 
-The admin is easier to work in and the site is ready to be shared as a link. Next: [set up the email copy](#2-make-the-contact-form-work), which needs a script in the owner's Google account.
+Images can now be uploaded from the admin. Next: [let the site read them](#4-images-and-outside-services) by adding the R2 settings to `apps/web/.env.local`, then [set up the email copy](#2-make-the-contact-form-work).
 
 To run the apps: `pnpm --filter web dev --port 3000` and `pnpm --filter admin dev --port 3001`.
 
@@ -14,7 +14,7 @@ Every page in the static Field Notebook design (`design/`) is now ported to `app
 
 `packages/db` holds the schema, three migrations and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) has the 20 tables, all three migrations and the current content. **The site now reads that content from the database**, and the admin tells it to rebuild its pages after a change. This was tested with a local production build, and on 2026-12-02 the owner confirmed that an admin change works on this PC. It has not been tried on Cloudflare.
 
-The admin app (`apps/admin`) can edit all the content and read contact messages. **GitHub sign-in is set up on this PC** (see [Admin](#admin)). Not every editing screen has been tried on the live database yet. The R2 settings are filled in too, but image uploads are not built, so the connection to R2 is untested.
+The admin app (`apps/admin`) can edit all the content and read contact messages. **GitHub sign-in is set up on this PC** (see [Admin](#admin)). Not every editing screen has been tried on the live database yet. Image uploads to Cloudflare R2 are built. On 2026-12-03 a test image was written to the bucket, served by a local production build and deleted. An upload from the signed-in admin has not been tried.
 
 **The contact form saves each enquiry to the database**, where the admin inbox reads it. This was checked in the browser against the live database on 2026-12-02, which left one message named “Test enquiry” in the inbox to delete. The copy by email is written but not set up, so no email is sent yet.
 
@@ -28,6 +28,7 @@ Newest first.
 
 | Commit                | Part             | What it does                                                                       |
 | --------------------- | ---------------- | ---------------------------------------------------------------------------------- |
+| `c3c7eea`             | Image upload     | Pictures are made WebP in the browser, kept in R2 and served at `/media/`          |
 | `f824588`             | Contact drafts   | A half-written message survives a refresh or a visit to another page               |
 | `233308d`             | Share and search | Preview image on shared links, a sitemap and a robots file                         |
 | `f83abd0`             | Admin saving     | Ctrl+S saves, a pop-up confirms, and closing with unsaved changes warns            |
@@ -95,6 +96,7 @@ Content lives in the database, apart from the layout.
 - **Share and search:** `lib/site-url.ts` and `lib/share-image.ts` feed the preview tags, `app/sitemap.ts` and `app/robots.ts`. The sitemap lists only notes that are written.
 - **Contact form:** what a visitor types is kept in the tab by `lib/contact-draft.ts` until it is sent. The server action in `lib/contact-action.ts` checks the fields, saves with `lib/enquiries.ts`, then emails with `lib/enquiry-email.ts` after replying to the visitor.
 - **Motion:** `lib/reveal.ts` drives `data-reveal`, `data-decode` and `data-count`. It respects reduced motion and shows everything if the script fails.
+- **Uploads:** `packages/storage` talks to R2. Both apps serve `/media/<name>` from the bucket, the admin only to its signed-in user.
 - **Images:** WebP, quality 90 in production. The dev server serves quality 70, because Next adds that value to the allowed list in development.
 - **Globe:** cobe is pinned to 2.0.1 because the label projection maths matches that version. The globe loads only near the screen, stops when idle and falls back to a static image without WebGL.
 
@@ -116,17 +118,19 @@ If a command fails to connect with `ENOTFOUND`, check the network's DNS. The hom
 
 ### Settings the apps need
 
-| Where                   | Setting                | Used for                                 |
-| ----------------------- | ---------------------- | ---------------------------------------- |
-| `apps/web/.env.local`   | `DATABASE_URL`         | Reading content, **also during a build** |
-| `apps/web/.env.local`   | `REVALIDATE_SECRET`    | Accepting the admin's rebuild requests   |
-| `apps/web/.env.local`   | `CONTACT_EMAIL_URL`    | The Apps Script web app, optional        |
-| `apps/web/.env.local`   | `CONTACT_EMAIL_SECRET` | The secret that script checks            |
-| `apps/web/.env.local`   | `SITE_URL`             | The public address, set once deployed    |
-| `apps/admin/.env.local` | `SITE_URL`             | The site to tell, locally port 3000      |
-| `apps/admin/.env.local` | `REVALIDATE_SECRET`    | The same value as the web app's          |
+| Where                   | Setting                | Used for                                   |
+| ----------------------- | ---------------------- | ------------------------------------------ |
+| `apps/web/.env.local`   | `DATABASE_URL`         | Reading content, **also during a build**   |
+| `apps/web/.env.local`   | `REVALIDATE_SECRET`    | Accepting the admin's rebuild requests     |
+| `apps/web/.env.local`   | `CONTACT_EMAIL_URL`    | The Apps Script web app, optional          |
+| `apps/web/.env.local`   | `CONTACT_EMAIL_SECRET` | The secret that script checks              |
+| `apps/web/.env.local`   | `SITE_URL`             | The public address, set once deployed      |
+| `apps/web/.env.local`   | `R2_*` (four settings) | Serving uploaded images, a read-only token |
+| `apps/admin/.env.local` | `R2_*` (four settings) | Uploading images                           |
+| `apps/admin/.env.local` | `SITE_URL`             | The site to tell, locally port 3000        |
+| `apps/admin/.env.local` | `REVALIDATE_SECRET`    | The same value as the web app's            |
 
-All but the two `CONTACT_EMAIL` settings and the web app's `SITE_URL` are filled in on this PC. Without `SITE_URL` the sitemap is empty and share previews point at the local address.
+All but the two `CONTACT_EMAIL` settings and the web app's `SITE_URL` and `R2_*` are filled in on this PC. Without `SITE_URL` the sitemap is empty and share previews point at the local address.
 
 ### How changes reach the site
 
@@ -141,7 +145,8 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 ### What it does
 
 - **Content:** add, edit and delete projects, repos, products, services, process steps, testimonials, experience, tools, notes, photos, watching, globe pins, social links and links page rows. Lists ordered by hand can be rearranged.
-- **Notes:** the body is Markdown, with a preview beside it.
+- **Notes:** the body is Markdown, with a preview beside it and a button that adds an image.
+- **Images:** upload one, or type an address. Large pictures are shrunk to 2400 pixels and saved as WebP, up to 5 MB.
 - **Working with lists:** each is a table with a search box. An entry opens in a sidebar and keeps its own address.
 - **Saving:** Ctrl+S or ⌘S saves, and leaving the page with unsaved changes asks first.
 - **Settings:** the hero, footer and contact email, the track on repeat, the running week and the timeline axis.
@@ -149,7 +154,7 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 
 Each kind of content has one description in `src/lib/content/resources` and one Zod schema in `packages/validators`; the list and form screens are built from those.
 
-One limit: images are entered as a path or address, with no upload yet. In the sidebar, the browser's Back button leaves without asking about unsaved changes.
+Replaced or deleted images stay in the bucket. In the sidebar, the browser's Back button leaves without asking about unsaved changes.
 
 ### First-time setup
 
@@ -219,7 +224,9 @@ Spam protection is a hidden field that only scripts fill in, plus limits per hou
 
 ### 4. Images and outside services
 
-- [ ] Upload images from the admin to Cloudflare R2, and let the site load them. The five R2 settings are in `apps/admin/.env.local`. When testing, check that the bucket's CORS rule allows `PUT` with `Content-Type` from `http://localhost:3001`
+- [x] Upload images from the admin to Cloudflare R2, and let the site load them
+- [ ] In Cloudflare, make a second R2 token with “Object Read only” on the bucket, and put it in `apps/web/.env.local` with the account ID and bucket name (see `.env.example`). Restart both dev servers
+- [ ] Upload one picture from the real admin and check it shows on the site
 - [ ] Show live repos from GitHub on the projects page
 - [ ] Fill the running week from Strava
 - [ ] Set up booking with Cal.com
@@ -228,7 +235,7 @@ The track on repeat and the watching list stay hand-edited for now.
 
 ### 5. Deploy
 
-The site will start on a free `workers.dev` address with no domain of its own. Cloudflare now [recommends vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/), still in beta, over OpenNext for new Next.js apps. The plan stays with OpenNext; run `npx vinext check` before deploying to compare. Without a domain, serve uploaded images through the Worker, because R2's `r2.dev` address is meant for development.
+The site will start on a free `workers.dev` address with no domain of its own. Cloudflare now [recommends vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/), still in beta, over OpenNext for new Next.js apps. The plan stays with OpenNext; run `npx vinext check` before deploying to compare. Uploaded images are already served through the site, so the bucket's `r2.dev` address can be switched off. An R2 binding could later replace the web app's token.
 
 - [ ] Deploy to Cloudflare with OpenNext, with the incremental cache in R2 and the tag cache in D1
 - [ ] Set the [settings](#settings-the-apps-need) on the deployed apps, with a new `REVALIDATE_SECRET`. The web build needs `DATABASE_URL`
@@ -264,3 +271,5 @@ After step 1, typecheck, lint, tests and both builds pass on Next 16.4.6: 39 val
 After step 2, typecheck, lint and tests pass, with 27 web tests. In the browser, a message was saved to the live database, and a blocked request showed the error and left the form filled in. No build was run, and the email script has not run in a Google account.
 
 After the 2026-12-03 changes, typecheck, lint, tests and both builds pass: 39 validator, 6 database, 34 web and 119 admin tests, with 9 skipped.
+
+After image upload, typecheck, lint, tests and both builds pass: 39 validator, 6 database, 10 storage, 34 web and 123 admin tests, with 9 skipped. The upload buttons were checked in the browser with a stand-in for storage.
