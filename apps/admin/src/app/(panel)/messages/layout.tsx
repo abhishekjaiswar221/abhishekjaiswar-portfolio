@@ -1,5 +1,7 @@
 /* The inbox as a table. A message opens in a sidebar over it. */
+import { Suspense } from "react";
 import { EntryDrawer } from "@/components/content/EntryDrawer";
+import { ListSkeleton } from "@/components/content/ListSkeleton";
 import { PageHeader } from "@/components/content/PageHeader";
 import { MessageList } from "@/components/messages/MessageList";
 import { requireAdmin } from "@/lib/auth/dal";
@@ -11,11 +13,23 @@ export default async function MessagesLayout({
   children,
 }: LayoutProps<"/messages">) {
   await requireAdmin();
+
+  return (
+    <>
+      <EntryDrawer listHref="/messages">{children}</EntryDrawer>
+      <Suspense fallback={<ListSkeleton />}>
+        <Inbox />
+      </Suspense>
+    </>
+  );
+}
+
+async function Inbox() {
   const messages = await listMessages(getDb());
   const unread = messages.filter((message) => !message.readAt).length;
 
   return (
-    <div data-wide>
+    <>
       <PageHeader
         title="Messages"
         note={
@@ -24,7 +38,6 @@ export default async function MessagesLayout({
             : "From the contact form on the home page."
         }
       />
-      <EntryDrawer listHref="/messages">{children}</EntryDrawer>
       {messages.length > 0 ? (
         <MessageList messages={messages} />
       ) : (
@@ -32,6 +45,6 @@ export default async function MessagesLayout({
           <p className="text-muted-foreground text-sm">No messages yet.</p>
         </div>
       )}
-    </div>
+    </>
   );
 }

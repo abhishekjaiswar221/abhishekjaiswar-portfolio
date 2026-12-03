@@ -1,11 +1,15 @@
 /* A list of one kind of content as a table. Its entries, and the form for a new
    one, open in a sidebar over it. */
+import { PlusIcon } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { EntryDrawer } from "@/components/content/EntryDrawer";
 import { EntryList } from "@/components/content/EntryList";
+import { ListSkeleton } from "@/components/content/ListSkeleton";
 import { PageHeader } from "@/components/content/PageHeader";
 import { Button } from "@/components/ui/button";
 import { requireResource } from "@/lib/content/guard";
+import type { Resource } from "@/lib/content/resource";
 import { listEntries } from "@/lib/content/store";
 import { getDb } from "@/lib/db";
 import { countOf } from "@/lib/format";
@@ -15,12 +19,31 @@ export default async function ResourceLayout({
   children,
 }: LayoutProps<"/content/[resource]">) {
   const resource = await requireResource(params);
-  const rows = await listEntries(getDb(), resource);
-  const list = `/content/${resource.slug}`;
-  const newHref = `${list}/new`;
 
   return (
-    <div data-wide>
+    <>
+      <EntryDrawer
+        key={resource.slug}
+        listHref={`/content/${resource.slug}`}
+        wide={resource.fields.some((field) => field.kind === "markdown")}
+      >
+        {children}
+      </EntryDrawer>
+      {/* a boundary of the list's own: one above this layout would cover the
+          table each time an entry is opened */}
+      <Suspense key={`list-${resource.slug}`} fallback={<ListSkeleton />}>
+        <List resource={resource} />
+      </Suspense>
+    </>
+  );
+}
+
+async function List({ resource }: { resource: Resource }) {
+  const rows = await listEntries(getDb(), resource);
+  const newHref = `/content/${resource.slug}/new`;
+
+  return (
+    <>
       <PageHeader
         title={resource.title}
         note={
@@ -32,19 +55,13 @@ export default async function ResourceLayout({
           rows.length > 0 && (
             <Button asChild className="h-11 sm:h-9">
               <Link href={newHref} scroll={false}>
+                <PlusIcon />
                 New {resource.noun}
               </Link>
             </Button>
           )
         }
       />
-      <EntryDrawer
-        key={resource.slug}
-        listHref={list}
-        wide={resource.fields.some((field) => field.kind === "markdown")}
-      >
-        {children}
-      </EntryDrawer>
       {rows.length > 0 ? (
         <EntryList resource={resource} rows={rows} />
       ) : (
@@ -59,6 +76,6 @@ export default async function ResourceLayout({
           </Button>
         </div>
       )}
-    </div>
+    </>
   );
 }
