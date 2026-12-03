@@ -4,9 +4,23 @@ As of 2026-12-03
 
 ## Where to resume
 
-Images can now be uploaded from the admin. Next: [let the site read them](#4-images-and-outside-services) by adding the R2 settings to `apps/web/.env.local`, then [set up the email copy](#2-make-the-contact-form-work).
+Images and music can now be uploaded from the admin. Next: [let the site read them](#4-images-and-outside-services) by adding the R2 settings to `apps/web/.env.local`, then [set up the email copy](#2-make-the-contact-form-work).
 
 To run the apps: `pnpm --filter web dev --port 3000` and `pnpm --filter admin dev --port 3001`.
+
+## Later on 2026-12-03
+
+| Work                                          | State                                     | Checked how                                     |
+| --------------------------------------------- | ----------------------------------------- | ----------------------------------------------- |
+| Table no longer covered when an entry opens   | Done                                      | A copy of the admin with a local database       |
+| Admin top bar, Ctrl+K, full-width screens     | Done                                      | The same copy, wide and phone widths            |
+| Play the track on repeat from an uploaded MP3 | Done, **needs the web app's R2 settings** | The same copy, with a folder standing in for R2 |
+
+The copy had its own database and a stand-in sign-in, so none of this has been tried by the signed-in owner on the live content.
+
+The table was covered because one loading screen wrapped every admin page. Each list now has its own loading boundary; don't add a `loading.tsx` above `content/[resource]` or `messages`.
+
+Music: upload an MP3 (up to 15 MB) under Settings, Listening. Visitors hear it only after pressing play. A hero ticket line with the same title as the track gets a play button too. Only upload music you have the right to publish.
 
 ## Progress on 2026-12-02 and 03
 
@@ -22,7 +36,7 @@ To run the apps: `pnpm --filter web dev --port 3000` and `pnpm --filter admin de
 | Contact message drafts                            | Done                                     | In the browser                                                      |
 | Image upload to R2                                | Done, **site not yet set up to read it** | Real bucket with a test image; upload buttons with stand-in storage |
 
-All of it is committed on `dev-v2`. When this was written, the image upload commits and those after them were not yet pushed.
+All of it is committed on `dev-v2`. The commits made later on 2026-12-03 have not been pushed.
 
 The preview page was temporary and has been removed. None of the admin changes has been tried by the signed-in owner on the live content.
 
@@ -30,6 +44,7 @@ The preview page was temporary and has been removed. None of the admin changes h
 
 - [ ] Make a read-only R2 token, add the four `R2_` settings to `apps/web/.env.local`, and restart the dev servers
 - [ ] Upload a picture from the admin and check it on the site
+- [ ] Upload a track under Settings, Listening, and play it on the site
 - [ ] Try search, saving and the sidebar on the real admin
 - [ ] Set up the enquiry email (`docs/apps-script/contact-email.gs`)
 - [ ] Delete the “Test enquiry” message
@@ -62,6 +77,9 @@ Newest first.
 
 | Commit                | Part             | What it does                                                                       |
 | --------------------- | ---------------- | ---------------------------------------------------------------------------------- |
+| `9c803f0`             | Music            | The track on repeat plays from an MP3 kept in R2                                   |
+| `8eef114`             | Admin frame      | Top bar with account menu, Ctrl+K jump box, full-width screens                     |
+| `f6bedda`             | Admin lists fix  | Opening an entry leaves the table on screen                                        |
 | `c3c7eea`             | Image upload     | Pictures are made WebP in the browser, kept in R2 and served at `/media/`          |
 | `f824588`             | Contact drafts   | A half-written message survives a refresh or a visit to another page               |
 | `233308d`             | Share and search | Preview image on shared links, a sitemap and a robots file                         |
@@ -289,7 +307,7 @@ Found in a review of the code on 2026-12-01. These are in addition to the steps 
 
 - [x] **Link previews:** every page names the preview card, now a WebP file. Needs `SITE_URL` once deployed.
 - [x] **Search:** a sitemap and a robots file.
-- [ ] **Outside images:** an image with an `https://` address now shows, but unoptimised, because `apps/web/next.config.ts` allows no outside hosts. Add the R2 host there when uploads are built.
+- [ ] **Outside images:** an image with an `https://` address shows, but unoptimised, because `apps/web/next.config.ts` allows no outside hosts. Uploaded images are served from `/media/` and are not affected.
 
 ### Project upkeep
 
