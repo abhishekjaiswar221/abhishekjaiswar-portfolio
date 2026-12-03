@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Toast } from "@/components/content/Toast";
 import { requireAdmin } from "@/lib/auth/dal";
 
 export const metadata: Metadata = { title: "Messages" };
@@ -15,10 +16,5 @@ export default async function MessagesPage({
       ? "The message was deleted."
       : null;
 
-  return (
-    /* always here, so screen readers notice when the text arrives */
-    <p role="status" className="not-empty:mb-3 text-sm font-medium">
-      {status}
-    </p>
-  );
+  return <Toast message={status} />;
 }

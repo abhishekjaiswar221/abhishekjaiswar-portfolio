@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { parseId } from "@/lib/content/form";
+import { Toast } from "@/components/content/Toast";
 import { requireResource } from "@/lib/content/guard";
 import { siteBehind } from "@/lib/content/notices";
 import { findResource } from "@/lib/content/resources";
@@ -27,10 +28,5 @@ export default async function ListPage({ params, searchParams }: Props) {
   const behind = site === "stale" ? siteBehind : null;
   const status = [change, behind].filter(Boolean).join(" ") || null;
 
-  return (
-    /* always here, so screen readers notice when the text arrives */
-    <p role="status" className="not-empty:mb-3 text-sm font-medium">
-      {status}
-    </p>
-  );
+  return <Toast message={status} stays={behind !== null} />;
 }
