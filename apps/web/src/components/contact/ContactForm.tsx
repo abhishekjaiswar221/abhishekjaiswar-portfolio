@@ -13,6 +13,7 @@ import {
   type ContactResult,
 } from "@/lib/contact";
 import { sendEnquiry } from "@/lib/contact-action";
+import { clearDraft, readDraft, saveDraft } from "@/lib/contact-draft";
 
 export function ContactForm({ contactEmail }: { contactEmail: string }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -22,6 +23,16 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
   const [sentTo, setSentTo] = useState<string | null>(null);
 
   const [problem, setProblem] = useState<"limited" | "failed" | null>(null);
+
+  /* puts back what was typed before a refresh or a look at another page */
+  useEffect(() => {
+    for (const [name, value] of Object.entries(readDraft())) {
+      const field = formRef.current?.querySelector<
+        HTMLInputElement | HTMLTextAreaElement
+      >(`[name="${name}"]`);
+      if (field && !field.value) field.value = value;
+    }
+  }, []);
 
   useEffect(() => {
     if (sentTo) successRef.current?.focus();
@@ -58,6 +69,7 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
       result = { status: "failed" };
     }
     if (result.status === "sent") {
+      clearDraft();
       setSentTo(firstName(values.name));
       return;
     }
@@ -93,6 +105,7 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
         }
         noValidate
         onSubmit={onSubmit}
+        onInput={(e) => saveDraft(new FormData(e.currentTarget))}
       >
         <div className="form-fields">
           <div className="field">
