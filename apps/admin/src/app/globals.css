@@ -29,6 +29,12 @@
   --color-ring: var(--ring);
   /* the site's highlighter yellow, used only on the product mark */
   --color-highlight: #ffd43b;
+  --color-tone-home: var(--tone-home);
+  --color-tone-work: var(--tone-work);
+  --color-tone-writing: var(--tone-writing);
+  --color-tone-life: var(--tone-life);
+  --color-tone-site: var(--tone-site);
+  --color-tone-settings: var(--tone-settings);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -58,6 +64,14 @@
   --input: #c3bcae;
   --ring: #2346d8;
   --radius: 0.5rem;
+
+  /* one colour for each group of screens, on their icons */
+  --tone-home: #8a5a00;
+  --tone-work: #2346d8;
+  --tone-writing: #7a35b8;
+  --tone-life: #1e7a3c;
+  --tone-site: #b8431a;
+  --tone-settings: #0b6e7a;
 }
 
 /* warm charcoal, as on the site */
@@ -80,6 +94,13 @@
   --border: #3a3732;
   --input: #57534b;
   --ring: #8fa6ff;
+
+  --tone-home: #ffd43b;
+  --tone-work: #9db1ff;
+  --tone-writing: #cfa2f5;
+  --tone-life: #6bd38e;
+  --tone-site: #ff9d73;
+  --tone-settings: #62cfdc;
 }
 
 @layer base {

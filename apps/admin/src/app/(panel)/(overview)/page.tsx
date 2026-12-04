@@ -31,7 +31,7 @@ function Card({
 }) {
   return (
     <li className="bg-card hover:border-input has-[a:focus-visible]:ring-ring/50 has-[a:focus-visible]:ring-3 relative flex items-start gap-3 rounded-xl border p-4 transition-colors">
-      <span className="bg-muted grid size-9 shrink-0 place-items-center rounded-lg">
+      <span className="bg-muted has-[.text-tone-home]:bg-tone-home/12 has-[.text-tone-work]:bg-tone-work/12 has-[.text-tone-writing]:bg-tone-writing/12 has-[.text-tone-life]:bg-tone-life/12 has-[.text-tone-site]:bg-tone-site/12 has-[.text-tone-settings]:bg-tone-settings/12 grid size-9 shrink-0 place-items-center rounded-lg">
         <NavIcon href={href} className="size-4" />
       </span>
       <div className="min-w-0 flex-1">
