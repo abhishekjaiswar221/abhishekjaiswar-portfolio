@@ -34,7 +34,7 @@ export function Shell({
       >
         Skip to content
       </a>
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r md:flex">
+      <aside className="bg-card sticky top-0 hidden h-dvh flex-col border-r md:flex">
         <div className="flex h-14 shrink-0 items-center border-b px-5">
           <ProductName />
         </div>

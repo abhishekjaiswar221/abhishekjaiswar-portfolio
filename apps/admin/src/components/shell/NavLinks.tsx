@@ -43,7 +43,7 @@ export function NavLinks({
                   aria-current={
                     isCurrent(link.href, pathname) ? "page" : undefined
                   }
-                  className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground flex h-11 items-center gap-2.5 rounded-md px-2 text-sm aria-[current=page]:font-semibold md:h-8"
+                  className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground flex h-11 items-center gap-2.5 rounded-md px-2 text-sm aria-[current=page]:font-semibold md:h-8"
                 >
                   <LinkIcon href={link.href} />
                   <span className="min-w-0 flex-1 truncate">{link.label}</span>

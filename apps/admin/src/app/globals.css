@@ -36,49 +36,50 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* the site's field notebook colours: warm paper, ink, cobalt, highlighter */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.53 0.22 27.3);
-  --border: oklch(0.915 0 0);
+  --background: #efebe3;
+  --foreground: #191817;
+  --card: #faf8f3;
+  --card-foreground: #191817;
+  --popover: #faf8f3;
+  --popover-foreground: #191817;
+  --primary: #2346d8;
+  --primary-foreground: #ffffff;
+  --secondary: #dfe0ec;
+  --secondary-foreground: #1b2f8f;
+  --muted: #e6e1d6;
+  --muted-foreground: #55514a;
+  --accent: #e3e6f6;
+  --accent-foreground: #1b2f8f;
+  --destructive: #b3261e;
+  --border: #dbd5c8;
   /* darker than the dividers, so a field's edge is easy to find */
-  --input: oklch(0.84 0 0);
-  --ring: oklch(0.6 0 0);
+  --input: #c3bcae;
+  --ring: #2346d8;
   --radius: 0.5rem;
 }
 
 /* warm charcoal, as on the site */
 .dark {
-  --background: oklch(0.218 0.004 84);
-  --foreground: oklch(0.945 0.012 84);
-  --card: oklch(0.262 0.006 84);
-  --card-foreground: oklch(0.945 0.012 84);
-  --popover: oklch(0.245 0.005 84);
-  --popover-foreground: oklch(0.945 0.012 84);
-  --primary: oklch(0.93 0.012 84);
-  --primary-foreground: oklch(0.218 0.004 84);
-  --secondary: oklch(0.3 0.006 84);
-  --secondary-foreground: oklch(0.945 0.012 84);
-  --muted: oklch(0.29 0.006 84);
-  --muted-foreground: oklch(0.73 0.012 84);
-  --accent: oklch(0.3 0.006 84);
-  --accent-foreground: oklch(0.945 0.012 84);
-  --destructive: oklch(0.72 0.17 25);
-  --border: oklch(0.34 0.007 84);
-  --input: oklch(0.45 0.01 84);
-  --ring: oklch(0.66 0.01 84);
+  --background: #1a1917;
+  --foreground: #ede8de;
+  --card: #24221f;
+  --card-foreground: #ede8de;
+  --popover: #24221f;
+  --popover-foreground: #ede8de;
+  --primary: #8fa6ff;
+  --primary-foreground: #14161f;
+  --secondary: #30344a;
+  --secondary-foreground: #c8d2ff;
+  --muted: #302e2a;
+  --muted-foreground: #bdb6aa;
+  --accent: #30344a;
+  --accent-foreground: #c8d2ff;
+  --destructive: #ff8a80;
+  --border: #3a3732;
+  --input: #57534b;
+  --ring: #8fa6ff;
 }
 
 @layer base {

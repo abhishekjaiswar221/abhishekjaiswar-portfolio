@@ -88,7 +88,7 @@ export function FilterTable({
         </p>
       </div>
       {shown.length > 0 ? (
-        <div className="overflow-hidden rounded-lg border">
+        <div className="bg-card overflow-hidden rounded-lg border">
           <Table className="table-fixed">
             <TableHeader>
               <TableRow>{head}</TableRow>
