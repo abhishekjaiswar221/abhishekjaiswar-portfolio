@@ -112,7 +112,7 @@ export function EntryList({
                   </p>
                 )}
                 {tag && (
-                  <Badge variant="outline" className="mt-1 sm:hidden">
+                  <Badge variant="secondary" className="mt-1 sm:hidden">
                     {tag}
                   </Badge>
                 )}
@@ -124,7 +124,7 @@ export function EntryList({
               )}
               {tagged && (
                 <TableCell className="hidden sm:table-cell">
-                  {tag && <Badge variant="outline">{tag}</Badge>}
+                  {tag && <Badge variant="secondary">{tag}</Badge>}
                 </TableCell>
               )}
               <TableCell className="text-muted-foreground hidden whitespace-nowrap tabular-nums lg:table-cell">

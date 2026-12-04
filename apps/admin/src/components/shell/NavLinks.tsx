@@ -48,7 +48,7 @@ export function NavLinks({
                   <LinkIcon href={link.href} />
                   <span className="min-w-0 flex-1 truncate">{link.label}</span>
                   {link.mark && (
-                    <span className="bg-primary text-primary-foreground min-w-5 rounded-full px-1.5 text-center text-xs font-medium tabular-nums leading-5">
+                    <span className="bg-highlight text-on-highlight min-w-5 rounded-full px-1.5 text-center text-xs font-medium tabular-nums leading-5">
                       {link.mark.count}
                       <span className="sr-only"> {link.mark.meaning}</span>
                     </span>

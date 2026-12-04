@@ -101,7 +101,9 @@ export default async function OverviewPage() {
                       >
                         {message.name}
                       </span>
-                      {!message.readAt && <Badge>new</Badge>}
+                      {!message.readAt && (
+                        <Badge variant="highlight">new</Badge>
+                      )}
                     </span>
                     <span className="text-muted-foreground md:order-0 order-last col-span-2 truncate md:col-span-1">
                       {message.project}

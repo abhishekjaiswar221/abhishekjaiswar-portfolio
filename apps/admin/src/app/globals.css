@@ -27,8 +27,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  /* the site's highlighter yellow, used only on the product mark */
+  /* the site's highlighter yellow, a background behind ink */
   --color-highlight: #ffd43b;
+  --color-on-highlight: #191817;
   --color-tone-home: var(--tone-home);
   --color-tone-work: var(--tone-work);
   --color-tone-writing: var(--tone-writing);

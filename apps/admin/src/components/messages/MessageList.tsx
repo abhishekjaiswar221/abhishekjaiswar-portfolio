@@ -39,7 +39,7 @@ export function MessageList({ messages }: { messages: Message[] }) {
                   <span className={`truncate ${unread ? "font-semibold" : ""}`}>
                     {message.name}
                   </span>
-                  {unread && <Badge>new</Badge>}
+                  {unread && <Badge variant="highlight">new</Badge>}
                 </Link>
                 <p className="text-muted-foreground line-clamp-1 break-all md:hidden">
                   {message.project}
