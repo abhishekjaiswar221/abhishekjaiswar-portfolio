@@ -75,7 +75,7 @@ function control(
           /* phone number pads have no minus key */
           inputMode={field.signed ? "text" : "decimal"}
           defaultValue={value}
-          className={`${height} tabular-nums sm:w-48`}
+          className={`${height} tabular-nums sm:w-48 sm:max-w-full`}
         />
       );
     default:
@@ -92,15 +92,27 @@ function control(
   }
 }
 
+/* across a whole page, numbers and one-line fields share rows; long writing,
+   uploads and tickboxes take a row each */
+function share(kind: Field["kind"]) {
+  if (kind === "number") return "min-w-0 max-w-48 flex-1 basis-28";
+  if (["text", "url", "list", "date", "colour", "select"].includes(kind))
+    return "min-w-0 flex-1 basis-80";
+  return "basis-full";
+}
+
 export function FieldControl({
   field,
   value,
   attempt,
+  wide = false,
 }: {
   field: Field;
   value: string;
   /* what the server last sent back, with any errors */
   attempt: FormState;
+  /* in a form laid out across a whole page */
+  wide?: boolean;
 }) {
   const error = attempt.errors?.[field.name];
   const id = `field-${field.name}`;
@@ -115,9 +127,9 @@ export function FieldControl({
   const isCheckbox = field.kind === "checkbox";
 
   return (
-    /* only long writing uses the whole width of a wide screen */
+    /* otherwise only long writing uses the whole width of a wide screen */
     <div
-      className={`space-y-1.5 ${field.kind === "markdown" ? "" : "max-w-2xl"}`}
+      className={`space-y-1.5 ${wide ? share(field.kind) : field.kind === "markdown" ? "" : "max-w-2xl"}`}
     >
       {isCheckbox ? (
         <div className="flex min-h-11 items-center gap-2.5 sm:min-h-9">

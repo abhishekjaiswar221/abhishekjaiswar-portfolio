@@ -26,23 +26,18 @@ export default async function SettingPage({ params }: Props) {
     : "Not saved yet";
 
   return (
-    /* the heading sits beside the form where there is room for both */
-    <div className="grid max-w-5xl items-start gap-x-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
-      <div className="lg:top-22 lg:sticky">
-        <PageHeader
-          title={setting.title}
-          note={`${setting.place}. ${edited}.`}
-        />
-      </div>
-      <div className="bg-card rounded-xl border p-4 md:p-6">
+    <>
+      <PageHeader title={setting.title} note={`${setting.place}. ${edited}.`} />
+      <div className="bg-card rounded-lg border p-4 md:p-6">
         <EntryForm
           key={setting.key}
           fields={setting.fields}
           values={value ? setting.toValues(value) : {}}
           action={saveSettings.bind(null, setting.slug)}
           submitLabel="Save changes"
+          wide
         />
       </div>
-    </div>
+    </>
   );
 }

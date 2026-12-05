@@ -22,6 +22,7 @@ export function EntryForm({
   action,
   cancelHref,
   submitLabel,
+  wide = false,
 }: {
   fields: readonly Field[];
   values: FormValues;
@@ -29,6 +30,8 @@ export function EntryForm({
   /* leave out where there is nowhere to go back to */
   cancelHref?: string;
   submitLabel: string;
+  /* on a whole page, short fields sit side by side where there is room */
+  wide?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(action, {});
   const form = useRef<HTMLFormElement>(null);
@@ -67,7 +70,9 @@ export function EntryForm({
         const data = new FormData(event.currentTarget);
         startTransition(() => formAction(data));
       }}
-      className="space-y-5"
+      className={
+        wide ? "flex flex-wrap items-start gap-x-6 gap-y-5" : "space-y-5"
+      }
     >
       {fields.map((field) => (
         <FieldControl
@@ -75,9 +80,10 @@ export function EntryForm({
           field={field}
           value={state.values?.[field.name] ?? values[field.name] ?? ""}
           attempt={state}
+          wide={wide}
         />
       ))}
-      <div className="space-y-3 pt-1">
+      <div className={`space-y-3 pt-1 ${wide ? "basis-full" : ""}`}>
         {problem && (
           <p role="alert" className="text-destructive text-sm font-medium">
             {problem}
