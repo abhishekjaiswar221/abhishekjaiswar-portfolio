@@ -88,7 +88,7 @@ These are mine to do once you ask.
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Pages             | Home, projects, links, notes index, note post and 404, ported from the static design                                             |
 | Home sections     | Hero, projects, own products, GitHub activity, services, testimonials, experience, tool stack, off-screen, globe, notes, contact |
-| Extras            | ⌘K menu, light and dark theme, music player, hurdle runner with a 400 m finish                                                   |
+| Extras            | ⌘K menu, light and dark theme, music player, hurdle runner with a 5000 m finish                                                  |
 | Data              | Neon Postgres with Drizzle; every page reads from it, and the admin tells the site to rebuild                                    |
 | Empty states      | An empty or new database gives a working site; a failed load shows a retry screen                                                |
 | Contact           | Messages saved to the inbox, spam limits, drafts kept in the tab, email copy coded                                               |
@@ -291,5 +291,5 @@ An OAuth app has one callback URL, so the deployed admin needs a second app and 
 - The contact form's limits are 3 messages an hour from one address and 30 in total. If a flood blocks real visitors, add Cloudflare Turnstile.
 - The globe calls ipwho.is and Open-Meteo from the visitor's browser. A note under the pins says so.
 - Only publish music you have the right to publish.
-- A hurdle run without a fall always takes about 15 seconds, since speed depends only on distance.
+- A hurdle run without a fall always takes about 1 minute 56 seconds, since speed depends only on distance.
 - `R2_PUBLIC_URL` in `apps/admin/.env.local` is not read by the code and can be removed.
