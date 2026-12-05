@@ -1,6 +1,7 @@
 import { FieldEntries } from "@/components/entries/FieldEntries";
 import { Contact } from "@/components/contact/Contact";
 import { Experience } from "@/components/experience/Experience";
+import { GithubActivity } from "@/components/github/GithubActivity";
 import { Globe } from "@/components/globe/Globe";
 import { Hero } from "@/components/hero/Hero";
 import { Notes } from "@/components/notes/Notes";
@@ -23,6 +24,7 @@ export default async function Home() {
       <Hero />
       <FieldEntries />
       <OwnProducts />
+      <GithubActivity />
       <Services />
       <Testimonials />
       <Experience jobs={jobs} timelineAxis={timelineAxis} />

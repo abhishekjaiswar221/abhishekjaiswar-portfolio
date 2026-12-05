@@ -30,6 +30,32 @@ export type TicketItem = {
   homeOnly?: boolean;
 };
 
+/* The GitHub activity section: whether it shows, whose it is, which blocks,
+   and the repos left out of languages and commits. The token that reads GitHub
+   is an environment variable, never stored here. */
+export type GithubSettings = {
+  show: boolean;
+  username: string;
+  stats: boolean;
+  languages: boolean;
+  graph: boolean;
+  commits: boolean;
+  commitCount: number;
+  hidden: string[];
+};
+
+/* used until the setting is first saved */
+export const GITHUB_DEFAULTS: GithubSettings = {
+  show: true,
+  username: "abhishekjaiswar221",
+  stats: true,
+  languages: true,
+  graph: true,
+  commits: true,
+  commitCount: 5,
+  hidden: [],
+};
+
 /* Values that exist once. `listening` and `runWeek` are edited by hand for now;
    Spotify and Strava can fill the same shapes later. */
 export type Settings = {
@@ -41,6 +67,7 @@ export type Settings = {
   runWeek: { km: number[]; pace: string };
   /* the experience timeline's axis */
   timelineAxis: { from: number; to: number; labels: string[] };
+  github: GithubSettings;
 };
 
 export type SettingKey = keyof Settings;

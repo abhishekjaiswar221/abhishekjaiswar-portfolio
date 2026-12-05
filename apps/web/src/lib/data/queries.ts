@@ -1,6 +1,6 @@
 /* Reads the content the public pages show. Each takes the database, so tests can
    pass a throwaway one. */
-import type { Database, SettingKey } from "@repo/db";
+import { type Database, GITHUB_DEFAULTS, type SettingKey } from "@repo/db";
 import * as table from "@repo/db/schema";
 import { and, asc, desc, eq, ne } from "drizzle-orm";
 import { formatMonth } from "../format";
@@ -39,7 +39,11 @@ export async function readSettings(db: Database): Promise<Settings> {
       `The database has no ${missing.join(", ")} setting. Load the content with: pnpm --filter web seed`,
     );
   }
-  return Object.fromEntries(values) as Settings;
+  /* github came later and has a default, so a database without it still builds */
+  return {
+    github: GITHUB_DEFAULTS,
+    ...Object.fromEntries(values),
+  } as Settings;
 }
 
 export function listSocials(db: Database): Promise<Social[]> {

@@ -8,6 +8,7 @@ import {
   FileIcon,
   FolderKanbanIcon,
   FootprintsIcon,
+  GitCommitHorizontalIcon,
   HandshakeIcon,
   ImageIcon,
   InboxIcon,
@@ -47,6 +48,7 @@ const icons: Record<string, [LucideIcon, string]> = {
   "/settings/site": [PanelBottomIcon, "text-tone-settings"],
   "/settings/listening": [MusicIcon, "text-tone-settings"],
   "/settings/running": [FootprintsIcon, "text-tone-settings"],
+  "/settings/github": [GitCommitHorizontalIcon, "text-tone-settings"],
   "/settings/timeline": [CalendarRangeIcon, "text-tone-settings"],
 };
 

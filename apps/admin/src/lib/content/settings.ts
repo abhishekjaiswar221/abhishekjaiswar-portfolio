@@ -1,7 +1,8 @@
 /* The values that exist once: for each, its form and how the stored value reads
    back into it. */
-import type { SettingKey, Settings } from "@repo/db";
+import { GITHUB_DEFAULTS, type SettingKey, type Settings } from "@repo/db";
 import {
+  githubSchema,
   heroSchema,
   listeningSchema,
   runWeekSchema,
@@ -22,6 +23,9 @@ type Definition<K extends SettingKey> = {
   fields: readonly Field[];
   schema: z.ZodType<Settings[K]>;
   toValues(value: Settings[K]): FormValues;
+  /* what the form starts with when the site has a default for a value that has
+     never been saved */
+  initial?: Settings[K];
 };
 
 export type SettingForm = Definition<SettingKey>;
@@ -135,6 +139,53 @@ export const settingForms: SettingForm[] = [
       ),
       pace,
     }),
+  }),
+  defineSetting({
+    key: "github",
+    slug: "github",
+    title: "GitHub activity",
+    place: "The GitHub section on the home page, under your own products",
+    schema: githubSchema,
+    initial: GITHUB_DEFAULTS,
+    fields: [
+      { name: "show", label: "Show the section", kind: "checkbox" },
+      {
+        name: "username",
+        label: "GitHub username",
+        kind: "text",
+        help: "The site also needs GITHUB_TOKEN in its settings. Without it the section stays hidden.",
+      },
+      { name: "stats", label: "Totals", kind: "checkbox" },
+      { name: "languages", label: "Most used languages", kind: "checkbox" },
+      { name: "graph", label: "Contribution graph", kind: "checkbox" },
+      { name: "commits", label: "Recent commits", kind: "checkbox" },
+      {
+        name: "commitCount",
+        label: "Commits to list",
+        kind: "number",
+        help: "From 1 to 10. Merges and bot commits are never listed.",
+      },
+      {
+        name: "hidden",
+        label: "Repos to leave out",
+        kind: "list",
+        optional: true,
+        help: "Repo names, separated by commas. They are left out of languages and recent commits. Private repos are never listed.",
+      },
+    ],
+    toValues: (value) => {
+      const tick = (on: boolean) => (on ? "on" : "");
+      return {
+        show: tick(value.show),
+        username: value.username,
+        stats: tick(value.stats),
+        languages: tick(value.languages),
+        graph: tick(value.graph),
+        commits: tick(value.commits),
+        commitCount: String(value.commitCount),
+        hidden: value.hidden.join(", "),
+      };
+    },
   }),
   defineSetting({
     key: "timelineAxis",

@@ -13,3 +13,12 @@ export function formatNoteDate(iso: string): string {
   const [y, m, d] = iso.split("-");
   return `${d} ${MONTHS[Number(m) - 1]} ${y}`;
 }
+
+/* "2026-09-04" → "4 Sep" */
+export function formatDayMonth(iso: string): string {
+  const [, m, d] = iso.split("-");
+  return `${Number(d)} ${MONTHS[Number(m) - 1]}`;
+}
+
+export const monthName = (iso: string) =>
+  MONTHS[Number(iso.split("-")[1]) - 1] ?? "";

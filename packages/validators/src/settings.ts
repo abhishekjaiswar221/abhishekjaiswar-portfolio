@@ -2,6 +2,7 @@
    shape the settings table stores. */
 import { z } from "zod";
 import {
+  checkbox,
   commaList,
   decimal,
   email,
@@ -106,3 +107,17 @@ export const timelineAxisSchema = z
     path: ["to"],
     message: "Use a year after the first one.",
   });
+
+export const githubSchema = z.object({
+  show: checkbox(),
+  username: text(39).regex(
+    /^[a-z\d](?:[a-z\d]|-(?=[a-z\d]))*$/i,
+    "Enter the username alone, such as octocat.",
+  ),
+  stats: checkbox(),
+  languages: checkbox(),
+  graph: checkbox(),
+  commits: checkbox(),
+  commitCount: wholeNumber(1, 10),
+  hidden: commaList({ max: 40 }),
+});

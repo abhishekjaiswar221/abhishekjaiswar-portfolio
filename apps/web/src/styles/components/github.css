@@ -1,0 +1,207 @@
+/* GitHub activity (components/github). Totals, languages, a year of days and
+   the latest commits, on plain paper cards. */
+@layer components {
+  .gh {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .gh-card {
+    min-width: 0;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-paper);
+    padding: var(--space-5);
+  }
+  .gh-card h3 {
+    font-weight: 400;
+    letter-spacing: 0;
+    margin-bottom: var(--space-4);
+  }
+
+  .gh-top {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-4);
+  }
+  .gh-top[data-only] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gh-totals {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .gh-top[data-only="totals"] .gh-totals {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gh-total {
+    display: grid;
+    align-content: center;
+    gap: var(--space-1);
+  }
+  .gh-total b {
+    font-size: var(--fs-xl);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .gh-total span {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+
+  .gh-langs ul {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .gh-langs li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) 2.5rem;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--fs-sm);
+  }
+  .gh-lang {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  /* GitHub's own colour for the language, ink grey when it has none */
+  .gh-lang i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink-3);
+    flex: none;
+  }
+  .gh-langs li > .mono {
+    text-align: right;
+  }
+  .gh-bar {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--line);
+    overflow: hidden;
+  }
+  .gh-bar span {
+    display: block;
+    height: 100%;
+    width: calc(var(--v) * 100%);
+    border-radius: inherit;
+    background: var(--accent);
+    transform-origin: left;
+  }
+  /* the bars draw out as the card settles in */
+  html.js:not(.reduced-motion) [data-reveal] .gh-bar span {
+    transform: scaleX(0);
+    transition: transform var(--dur-settle) var(--ease) 0.15s;
+  }
+  html.js:not(.reduced-motion) [data-reveal].is-in .gh-bar span {
+    transform: none;
+  }
+
+  .gh-scroll {
+    overflow-x: auto;
+    padding-bottom: var(--space-1);
+  }
+  .gh-graph {
+    display: grid;
+    gap: 3px;
+    min-width: 40rem;
+    padding: 2px;
+  }
+  .gh-month {
+    white-space: nowrap;
+    line-height: 1.4;
+    margin-bottom: var(--space-1);
+  }
+  .gh-day {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  .gh-day[data-level="1"] {
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .gh-day[data-level="2"] {
+    background: color-mix(in srgb, var(--accent) 52%, transparent);
+  }
+  .gh-day[data-level="3"] {
+    background: color-mix(in srgb, var(--accent) 76%, transparent);
+  }
+  .gh-day[data-level="4"] {
+    background: var(--accent);
+  }
+  .gh-day[data-picked] {
+    outline: 2px solid var(--ink);
+  }
+  .gh-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-3);
+  }
+  .gh-key {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .gh-key .gh-day {
+    width: 10px;
+  }
+
+  .gh-commits a {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    min-height: 44px;
+    padding-block: var(--space-3);
+    font-size: var(--fs-sm);
+  }
+  .gh-commits li + li {
+    border-top: 1px solid var(--line);
+  }
+  .gh-repo,
+  .gh-message {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gh-repo {
+    font-family: var(--font-mono);
+    color: var(--accent-ink);
+  }
+  .gh-commits a:hover .gh-message {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 759px) {
+    .gh-top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .gh-totals {
+      grid-template-columns: 1fr 1fr;
+    }
+    .gh-card {
+      padding: var(--space-4);
+    }
+    /* the message gets a line of its own */
+    .gh-commits a {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .gh-message {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      white-space: normal;
+    }
+  }
+}

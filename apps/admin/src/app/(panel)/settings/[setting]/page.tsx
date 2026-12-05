@@ -20,6 +20,7 @@ export default async function SettingPage({ params }: Props) {
   const setting = findSetting((await params).setting);
   if (!setting) notFound();
   const row = await getSetting(getDb(), setting.key);
+  const value = row?.value ?? setting.initial;
   const edited = row
     ? `Last edited ${formatDate(row.updatedAt)}`
     : "Not saved yet";
@@ -37,7 +38,7 @@ export default async function SettingPage({ params }: Props) {
         <EntryForm
           key={setting.key}
           fields={setting.fields}
-          values={row ? setting.toValues(row.value) : {}}
+          values={value ? setting.toValues(value) : {}}
           action={saveSettings.bind(null, setting.slug)}
           submitLabel="Save changes"
         />

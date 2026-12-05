@@ -47,6 +47,16 @@ const typed: Record<string, FormValues> = {
     sunday: "7",
     pace: "5:42 /km",
   },
+  github: {
+    show: "on",
+    username: "octocat",
+    stats: "on",
+    languages: "",
+    graph: "on",
+    commits: "on",
+    commitCount: "4",
+    hidden: "old-course, scratch",
+  },
   timeline: { from: "2019", to: "2026", labels: "2019, 2023, now" },
 };
 
