@@ -25,6 +25,25 @@ An upload goes to R2 and changes only that entry. The seed picture stays in the 
 
 Checked with typecheck, lint, tests, builds against a throwaway database with and without tables, the built empty site in the browser, and the live site's pictures after the move.
 
+## Icons, search and AI visibility
+
+Added on 2026-12-05: both apps have an “aj” icon (`icon.svg`, `favicon.ico`, `apple-icon.png` in each `src/app`). It is kept as files, not an admin upload: it rarely changes. Icons are the exception to the WebP rule.
+
+A scan of the local site the same day found one `h1` and a title and description on every page tried, content rendered on the server, working `robots.txt` and `sitemap.xml`, and a real 404. Missing:
+
+- [ ] Canonical address on every page
+- [ ] Structured data: `Person` and `WebSite` sitewide, `BlogPosting` and breadcrumbs on notes
+- [ ] `/llms.txt` built from the database (cheap, though no major engine has said it relies on it)
+- [ ] An RSS feed for notes
+- [ ] A share picture for each note (all pages use one card)
+- [ ] A web app manifest, and a theme colour for dark mode
+- [ ] Security headers (framing, content type, referrer), and `poweredByHeader: false`
+- [ ] A short privacy page covering the contact form and the globe's two outside services
+- [ ] After deploying: `SITE_URL`, Google Search Console and Bing Webmaster Tools, analytics
+- [ ] Links to the site from the GitHub profile, LinkedIn and other profiles
+
+Placeholder content still showing: the contact email, three testimonials, `your-handle` links, `#` and sample links, seed pictures, sample jobs and products, and the “nov 2026” status line. See [Before launch](#before-launch).
+
 ## Runner and cursors
 
 Changed on 2026-12-05. The footer's hurdle runner now ends at a 400 m finish line, stays inside its box at the top of a jump, stops speeding up at 8 pixels a frame (before, a very long run let hurdles pass through the runner), ignores a held key, and waits a moment after a fall before a press restarts it. A clean run always takes about 15 seconds, since speed depends only on distance. In the admin, everything that can be pressed shows the hand cursor; on the site the links and buttons already did.
