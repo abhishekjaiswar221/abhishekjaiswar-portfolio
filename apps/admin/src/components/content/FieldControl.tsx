@@ -1,15 +1,12 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import type { Field, FormState } from "@/lib/content/fields";
 import { AudioField } from "./AudioField";
 import { ImageField } from "./ImageField";
 import { MarkdownField } from "./MarkdownField";
+import { SelectField } from "./SelectField";
 import { ShownField } from "./ShownField";
 
 const height = "h-11 sm:h-9";
@@ -49,19 +46,7 @@ function control(
       );
     }
     case "select":
-      return (
-        <NativeSelect
-          {...shared}
-          defaultValue={value || field.options[0]?.value}
-          className="*:[select]:h-11 sm:*:[select]:h-9 w-full"
-        >
-          {field.options.map((option) => (
-            <NativeSelectOption key={option.value} value={option.value}>
-              {option.label}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
-      );
+      return <SelectField {...shared} value={value} options={field.options} />;
     case "date":
       return (
         <Input
