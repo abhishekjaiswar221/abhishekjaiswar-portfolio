@@ -1,13 +1,14 @@
 /* Site-wide content: social links, the links page, one-off settings and the
    messages sent through the contact form. */
 import { jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
-import { id, position, timestamps } from "./columns";
+import { active, id, position, timestamps } from "./columns";
 
 export const socials = pgTable("socials", {
   id,
   label: text("label").notNull().unique(),
   href: text("href").notNull(),
   position,
+  active,
   ...timestamps,
 });
 
@@ -19,6 +20,7 @@ export const links = pgTable("links", {
   /* a site route ("/notes") or a full URL */
   href: text("href").notNull(),
   position,
+  active,
   ...timestamps,
 });
 

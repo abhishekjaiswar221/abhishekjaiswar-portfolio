@@ -6,6 +6,7 @@ import {
   removeEntry,
   reorderEntries,
   saveEntry,
+  setEntryActive,
 } from "../src/lib/content/actions";
 import { testimonialsResource } from "../src/lib/content/resources/work";
 import { createEntry, listEntries } from "../src/lib/content/store";
@@ -240,4 +241,49 @@ describe("who may call them", () => {
       await expect(removeEntry(slug, 1)).rejects.toThrow("Unknown kind");
     },
   );
+});
+
+describe("setEntryActive", () => {
+  const added = async () => createEntry(testDb.db, resource, good);
+  const isOn = async () => (await listEntries(testDb.db, resource))[0]!.active;
+
+  test("switches an entry off and on, and tells the site", async () => {
+    const id = await added();
+    expect(await isOn()).toBe(true);
+
+    expect(await setEntryActive(resource.slug, id, false)).toEqual({});
+    expect(await isOn()).toBe(false);
+    expect(mocks.refreshSite).toHaveBeenCalledTimes(1);
+
+    await setEntryActive(resource.slug, id, true);
+    expect(await isOn()).toBe(true);
+  });
+
+  test("keeps an entry off when its form is saved", async () => {
+    const id = await added();
+    await setEntryActive(resource.slug, id, false);
+
+    await expect(saveEntry(resource.slug, id, {}, form(good))).rejects.toThrow(
+      "redirect",
+    );
+    expect(await isOn()).toBe(false);
+  });
+
+  test("says when the entry has gone", async () => {
+    const result = await setEntryActive(resource.slug, 999, false);
+    expect(result.problem).toContain("no longer exists");
+  });
+
+  test("refuses notes, which are drafted and published instead", async () => {
+    await expect(setEntryActive("notes", 1, false)).rejects.toThrow();
+  });
+
+  test("refuses anyone not signed in", async () => {
+    const id = await added();
+    mocks.signedIn = false;
+    await expect(setEntryActive(resource.slug, id, false)).rejects.toThrow(
+      "sign-in",
+    );
+    expect(await isOn()).toBe(true);
+  });
 });

@@ -7,7 +7,7 @@ import {
   pgTable,
   text,
 } from "drizzle-orm/pg-core";
-import { id, position, timestamps } from "./columns";
+import { active, id, position, timestamps } from "./columns";
 
 export const photos = pgTable("photos", {
   id,
@@ -15,6 +15,7 @@ export const photos = pgTable("photos", {
   alt: text("alt").notNull(),
   caption: text("caption").notNull(),
   position,
+  active,
   ...timestamps,
 });
 
@@ -23,6 +24,7 @@ export const watching = pgTable("watching", {
   title: text("title").notNull(),
   note: text("note").notNull(),
   position,
+  active,
   ...timestamps,
 });
 
@@ -37,6 +39,7 @@ export const pins = pgTable(
     photo: text("photo").notNull(),
     note: text("note").notNull(),
     position,
+    active,
     ...timestamps,
   },
   (t) => [

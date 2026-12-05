@@ -1,5 +1,6 @@
 /* Seeds a throwaway Postgres with the first-time content and checks the pages
    get that content back, in the order they show it. */
+import * as table from "@repo/db/schema";
 import { notes as notesTable, settings } from "@repo/db/schema";
 import { createTestDb } from "@repo/db/testing";
 import { eq } from "drizzle-orm";
@@ -33,6 +34,32 @@ afterAll(() => test.close());
 const newestFirst = [...notes].sort((a, b) => b.date.localeCompare(a.date));
 
 describe("queries", () => {
+  it("leaves out whatever has been switched off", async () => {
+    const own = await createTestDb();
+    await seedContent(own.db);
+    const lists = [
+      [table.socials, query.listSocials],
+      [table.links, query.listLinkRows],
+      [table.projects, query.listProjects],
+      [table.repos, query.listRepos],
+      [table.products, query.listProducts],
+      [table.services, query.listServices],
+      [table.processSteps, query.listSteps],
+      [table.testimonials, query.listTestimonials],
+      [table.jobs, query.listJobs],
+      [table.tools, query.listStack],
+      [table.photos, query.listPhotos],
+      [table.watching, query.listWatching],
+      [table.pins, query.listPins],
+    ] as const;
+    for (const [t, list] of lists) {
+      expect(await list(own.db)).not.toHaveLength(0);
+      await own.db.update(t).set({ active: false });
+      expect(await list(own.db)).toEqual([]);
+    }
+    await own.close();
+  });
+
   it("dates each main page by its own content", async () => {
     const changed = await query.lastChanges(test.db);
     for (const path of ["/", "/projects", "/notes", "/links"] as const) {

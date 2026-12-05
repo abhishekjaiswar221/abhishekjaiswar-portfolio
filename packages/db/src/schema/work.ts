@@ -10,7 +10,7 @@ import {
   pgTable,
   text,
 } from "drizzle-orm/pg-core";
-import { id, position, timestamps } from "./columns";
+import { active, id, position, timestamps } from "./columns";
 
 export const projectStatus = pgEnum("project_status", [
   "live",
@@ -34,6 +34,7 @@ export const projects = pgTable("projects", {
   shot: text("shot").notNull(),
   siteUrl: text("site_url"),
   codeUrl: text("code_url"),
+  active,
   ...timestamps,
 });
 
@@ -53,6 +54,7 @@ export const repos = pgTable("repos", {
   archived: boolean("archived").notNull().default(false),
   homepage: text("homepage"),
   codeUrl: text("code_url"),
+  active,
   ...timestamps,
 });
 
@@ -66,6 +68,7 @@ export const products = pgTable("products", {
   blurb: text("blurb").notNull(),
   status: productStatus("status").notNull(),
   position,
+  active,
   ...timestamps,
 });
 
@@ -74,6 +77,7 @@ export const services = pgTable("services", {
   title: text("title").notNull(),
   text: text("text").notNull(),
   position,
+  active,
   ...timestamps,
 });
 
@@ -83,6 +87,7 @@ export const processSteps = pgTable("process_steps", {
   title: text("title").notNull(),
   text: text("text").notNull(),
   position,
+  active,
   ...timestamps,
 });
 
@@ -92,6 +97,7 @@ export const testimonials = pgTable("testimonials", {
   name: text("name").notNull(),
   role: text("role").notNull(),
   position,
+  active,
   ...timestamps,
 });
 
@@ -112,6 +118,7 @@ export const jobs = pgTable(
     spanFrom: integer("span_from").notNull(),
     spanTo: integer("span_to").notNull(),
     position,
+    active,
     ...timestamps,
   },
   (t) => [check("jobs_span_order", sql`${t.spanTo} > ${t.spanFrom}`)],
@@ -129,5 +136,6 @@ export const tools = pgTable("tools", {
   /* SVG path data */
   paths: text("paths").array().notNull(),
   position,
+  active,
   ...timestamps,
 });

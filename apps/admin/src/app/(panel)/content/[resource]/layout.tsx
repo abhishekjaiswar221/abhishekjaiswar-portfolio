@@ -41,6 +41,8 @@ export default async function ResourceLayout({
 async function List({ resource }: { resource: Resource }) {
   const rows = await listEntries(getDb(), resource);
   const newHref = `/content/${resource.slug}/new`;
+  const off = rows.filter((row) => row.active === false).length;
+  const tally = `${countOf(rows.length, resource.noun)}${off ? `, ${off} off` : ""}`;
 
   return (
     <>
@@ -48,7 +50,7 @@ async function List({ resource }: { resource: Resource }) {
         title={resource.title}
         note={
           rows.length > 0
-            ? `${countOf(rows.length, resource.noun)}. ${resource.place}.`
+            ? `${tally}. ${resource.place}.`
             : `${resource.place}.`
         }
         action={

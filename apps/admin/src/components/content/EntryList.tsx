@@ -4,6 +4,7 @@ import { TableCell, TableHead } from "@/components/ui/table";
 import type { Resource, Row } from "@/lib/content/resource";
 import { isManual } from "@/lib/content/store";
 import { formatDate } from "@/lib/format";
+import { ActiveSwitch } from "./ActiveSwitch";
 import { ClickableRow } from "./ClickableRow";
 import { FilterTable } from "./FilterTable";
 import { SortableRow } from "./SortableRows";
@@ -16,6 +17,7 @@ export function EntryList({
   rows: Row[];
 }) {
   const manual = isManual(resource);
+  const switchable = Boolean(resource.table.active);
   const entries = rows.map((row) => ({ row, ...resource.summary(row) }));
   const detailed = entries.some((entry) => entry.detail);
   const tagged = entries.some((entry) => entry.tag);
@@ -41,10 +43,12 @@ export function EntryList({
             <TableHead className="hidden w-28 sm:table-cell">Tag</TableHead>
           )}
           <TableHead className="hidden w-28 lg:table-cell">Edited</TableHead>
+          {switchable && <TableHead className="w-20">On site</TableHead>}
         </>
       }
       rows={entries.map(({ row, title, detail, tag }) => {
         const href = `/content/${resource.slug}/${row.id}`;
+        const off = row.active === false;
         const cells = (
           <>
             <TableCell>
@@ -53,7 +57,9 @@ export function EntryList({
                 scroll={false}
                 className="flex min-h-9 flex-col justify-center rounded-sm underline-offset-4 hover:underline"
               >
-                <span className="line-clamp-2 break-words font-medium sm:line-clamp-1">
+                <span
+                  className={`line-clamp-2 break-words font-medium sm:line-clamp-1 ${off ? "text-muted-foreground" : ""}`}
+                >
                   {title}
                 </span>
               </Link>
@@ -82,12 +88,23 @@ export function EntryList({
             <TableCell className="text-muted-foreground hidden whitespace-nowrap tabular-nums lg:table-cell">
               {formatDate(row.updatedAt)}
             </TableCell>
+            {switchable && (
+              <TableCell>
+                <ActiveSwitch
+                  slug={resource.slug}
+                  id={row.id}
+                  title={title}
+                  active={!off}
+                />
+              </TableCell>
+            )}
           </>
         );
         return {
           id: row.id,
           title,
-          text: [title, detail, tag].filter(Boolean).join(" "),
+          /* so a search for "off" finds what is switched off */
+          text: [title, detail, tag, off && "off"].filter(Boolean).join(" "),
           row: manual ? (
             <SortableRow key={row.id} id={row.id} href={href} title={title}>
               {cells}

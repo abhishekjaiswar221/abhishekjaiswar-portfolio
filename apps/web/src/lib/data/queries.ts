@@ -1,5 +1,5 @@
-/* Reads the content the public pages show. Each takes the database, so tests can
-   pass a throwaway one. */
+/* Reads the content the public pages show, leaving out whatever has been
+   switched off. Each takes the database, so tests can pass a throwaway one. */
 import type { Database } from "@repo/db";
 import * as table from "@repo/db/schema";
 import { and, asc, desc, eq, ne } from "drizzle-orm";
@@ -42,6 +42,7 @@ export function listSocials(db: Database): Promise<Social[]> {
   return db
     .select({ label: t.label, href: t.href })
     .from(t)
+    .where(eq(t.active, true))
     .orderBy(asc(t.position), asc(t.id));
 }
 
@@ -50,6 +51,7 @@ export async function listLinkRows(db: Database): Promise<LinkRow[]> {
   const rows = await db
     .select({ title: t.title, sub: t.sub, href: t.href })
     .from(t)
+    .where(eq(t.active, true))
     .orderBy(asc(t.position), asc(t.id));
   /* the admin accepts only a site path or an https address */
   return rows.map((row) => ({ ...row, href: row.href as LinkRow["href"] }));
@@ -59,6 +61,7 @@ export async function listProjects(db: Database): Promise<Project[]> {
   const rows = await db
     .select()
     .from(table.projects)
+    .where(eq(table.projects.active, true))
     .orderBy(desc(table.projects.no));
   return rows.map((row) => ({
     no: row.no,
@@ -81,6 +84,7 @@ export async function listRepos(db: Database): Promise<Repo[]> {
   const rows = await db
     .select()
     .from(table.repos)
+    .where(eq(table.repos.active, true))
     .orderBy(desc(table.repos.pushedOn), asc(table.repos.name));
   return rows.map((row) => ({
     name: row.name,
@@ -101,6 +105,7 @@ export function listProducts(db: Database): Promise<Product[]> {
   return db
     .select({ name: t.name, years: t.years, blurb: t.blurb, status: t.status })
     .from(t)
+    .where(eq(t.active, true))
     .orderBy(asc(t.position), asc(t.id));
 }
 
@@ -109,6 +114,7 @@ export function listServices(db: Database): Promise<Service[]> {
   return db
     .select({ title: t.title, text: t.text })
     .from(t)
+    .where(eq(t.active, true))
     .orderBy(asc(t.position), asc(t.id));
 }
 
@@ -117,6 +123,7 @@ export function listSteps(db: Database): Promise<Service[]> {
   return db
     .select({ title: t.title, text: t.text })
     .from(t)
+    .where(eq(t.active, true))
     .orderBy(asc(t.position), asc(t.id));
 }
 
@@ -125,6 +132,7 @@ export function listTestimonials(db: Database): Promise<Testimonial[]> {
   return db
     .select({ quote: t.quote, name: t.name, role: t.role })
     .from(t)
+    .where(eq(t.active, true))
     .orderBy(asc(t.position), asc(t.id));
 }
 
@@ -132,6 +140,7 @@ export async function listJobs(db: Database): Promise<Job[]> {
   const rows = await db
     .select()
     .from(table.jobs)
+    .where(eq(table.jobs.active, true))
     .orderBy(asc(table.jobs.position), asc(table.jobs.id));
   return rows.map((row) => ({
     role: row.role,
@@ -148,6 +157,7 @@ export async function listStack(db: Database): Promise<ToolGroup[]> {
   const rows = await db
     .select()
     .from(table.tools)
+    .where(eq(table.tools.active, true))
     .orderBy(asc(table.tools.position), asc(table.tools.id));
   const groups = new Map<string, ToolGroup>();
   for (const { section, name, brand, brandDark, viewBox, paths } of rows) {
@@ -163,6 +173,7 @@ export function listPhotos(db: Database): Promise<Photo[]> {
   return db
     .select({ src: t.src, alt: t.alt, caption: t.caption })
     .from(t)
+    .where(eq(t.active, true))
     .orderBy(asc(t.position), asc(t.id));
 }
 
@@ -171,6 +182,7 @@ export function listWatching(db: Database): Promise<Show[]> {
   return db
     .select({ title: t.title, note: t.note })
     .from(t)
+    .where(eq(t.active, true))
     .orderBy(asc(t.position), asc(t.id));
 }
 
@@ -186,6 +198,7 @@ export function listPins(db: Database): Promise<Pin[]> {
       note: t.note,
     })
     .from(t)
+    .where(eq(t.active, true))
     .orderBy(asc(t.position), asc(t.id));
 }
 

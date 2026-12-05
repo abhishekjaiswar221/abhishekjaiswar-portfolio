@@ -103,6 +103,29 @@ export async function removeEntry(slug: string, id: number) {
   redirect(`/content/${resource.slug}?deleted=1${staleFlag(told)}`);
 }
 
+/* off keeps the entry here and leaves it off the site */
+export async function setEntryActive(
+  slug: string,
+  id: unknown,
+  active: unknown,
+): Promise<{ problem?: string }> {
+  await requireAdmin();
+  const resource = resourceFor(slug);
+  if (!resource.table.active || typeof active !== "boolean") {
+    throw new Error("This can't be switched on or off.");
+  }
+  const rowId = parseId(id);
+  const found =
+    rowId !== null && (await updateEntry(getDb(), resource, rowId, { active }));
+  if (!found) {
+    refresh();
+    return { problem: gone };
+  }
+  const told = await publish();
+  refresh();
+  return told ? {} : { problem: siteBehind };
+}
+
 /* the whole list's ids, in their new order */
 export async function reorderEntries(
   slug: string,

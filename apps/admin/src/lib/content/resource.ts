@@ -9,12 +9,14 @@ export type ContentTable = PgTable & {
   id: AnyPgColumn;
   updatedAt: AnyPgColumn;
   position?: AnyPgColumn;
+  /* where an entry can be switched off */
+  active?: AnyPgColumn;
 };
 
 /* the columns a form is responsible for */
 type Input<T extends ContentTable> = Omit<
   T["$inferInsert"],
-  "id" | "position" | "createdAt" | "updatedAt"
+  "id" | "position" | "active" | "createdAt" | "updatedAt"
 >;
 
 export type Row = { id: number; updatedAt: Date } & Record<string, unknown>;
