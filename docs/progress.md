@@ -1,8 +1,26 @@
 # Portfolio v2: progress update
 
-As of 2026-12-03
+As of 2026-12-05
 
 ## Where to resume
+
+The home page has a GitHub activity section. Next: [give it a token](#github-activity), restart the web dev server and check it with live data.
+
+## GitHub activity
+
+Added on 2026-12-05, under your own products: contributions and public repositories, most used languages, a year of days with the longest streak and best day, and recent commits. The admin's Settings, GitHub activity page shows or hides the section and each block, sets the username and the number of commits, and leaves named repos out of languages and commits.
+
+- [ ] Make a fine-grained token at github.com/settings/personal-access-tokens with repository access “Public repositories” and no extra permissions
+- [ ] Put it in `apps/web/.env.local` as `GITHUB_TOKEN` and restart the web dev server
+- [ ] When deploying, set `GITHUB_TOKEN` for the build as well as the running site
+
+Without a token, or if GitHub rejects it, the section is left out and the build still passes. Repos are read as public only. The contribution total is whatever GitHub counts for the profile. Recent commits come from the default branch of the ten most recently pushed repos, at most three from each, without merges or bots.
+
+The answer from GitHub is kept for an hour, so the home page is now rebuilt hourly. On Cloudflare that timed rebuild needs OpenNext's revalidation queue.
+
+Checked with typecheck, lint, tests (41 web, 128 admin with 9 skipped), a production build with a rejected token, and a copy of both apps: the section was fed the public GitHub data of 2026-12-05 in place of the token request, and the admin form saved to a throwaway database. **The request with a real token has not been run.**
+
+## Earlier
 
 Images and music can now be uploaded from the admin. Next: [let the site read them](#4-images-and-outside-services) by adding the R2 settings to `apps/web/.env.local`, then [set up the email copy](#2-make-the-contact-form-work).
 
@@ -279,7 +297,7 @@ Spam protection is a hidden field that only scripts fill in, plus limits per hou
 - [x] Upload images from the admin to Cloudflare R2, and let the site load them
 - [ ] In Cloudflare, make a second R2 token with “Object Read only” on the bucket, and put it in `apps/web/.env.local` with the account ID and bucket name (see `.env.example`). Restart both dev servers
 - [ ] Upload one picture from the real admin and check it shows on the site
-- [ ] Show live repos from GitHub on the projects page
+- [ ] Show live repos from GitHub on the projects page (the token for the activity section can be reused)
 - [ ] Fill the running week from Strava
 - [ ] Set up booking with Cal.com
 
@@ -293,6 +311,7 @@ The site will start on a free `workers.dev` address with no domain of its own. C
 - [ ] Set the [settings](#settings-the-apps-need) on the deployed apps, with a new `REVALIDATE_SECRET`. The web build needs `DATABASE_URL`
 - [ ] Check on Cloudflare that an admin change reaches the site and that a new note gets a page
 - [ ] Check the Worker's size against the plan's limit (3 MiB compressed on Free, 10 MiB on Paid). A timed rebuild, if wanted later, also needs a queue
+- [ ] Add the revalidation queue for the home page's hourly rebuild
 - [ ] Set up Vercel for previews
 - [ ] Create a second GitHub OAuth app for the deployed admin
 - [ ] Add Cloudflare Web Analytics
