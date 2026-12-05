@@ -1,6 +1,6 @@
 # Portfolio v2: progress report
 
-As of 2026-12-05
+As of 2026-12-06
 
 - [Where it stands](#where-it-stands)
 - [Waiting on you](#waiting-on-you)
@@ -24,7 +24,7 @@ The site and the admin are built and work on this PC against the live Neon datab
 | Enquiry email                | Code ready, **waiting on you**    |
 | Deployment                   | Set up, **waiting on you**        |
 | Strava running week, Cal.com | Not started                       |
-| Browser tests, CI            | CI written; no browser tests      |
+| Browser tests, CI            | CI running; no browser tests      |
 
 All work is on `dev-v2`.
 
@@ -37,13 +37,13 @@ Counted in the live database on 2026-12-05.
 - [ ] **Contact email** (Footer and contact): still `hello@abhishekjaiswar.dev`. With no domain of your own it probably receives nothing, and “Book a 30-min call” goes there too
 - [ ] **Testimonials:** the 3 invented ones were hidden on 2026-12-05, so the section is left out. Add real ones, then delete the invented ones
 - [ ] **Projects:** 3 of 4 still use a seed picture, and there are sample `example.com` and `your-handle` links
-- [ ] **Repos:** 11 hand-added entries, many of them samples (8 rows with `your-handle`, 6 with `example.com`). `the-shopping-booth` hides your real repo of that name
+- [ ] **Repos:** 11 hand-added entries, many of them samples (8 rows with `your-handle`, 6 with `example.com`). `the-shopping-booth` shows in place of your real repo of that name; hide or delete the sample
 - [ ] **Experience:** all 4 jobs use a seed logo, and 3 mention “Placeholder”
 - [ ] **Products:** “Placeholder Kit” is a sample; check the other three
 - [ ] **Notes:** 7 are published and 1 has a body. Write the other six or unpublish them, and replace the sample picture in the written one
 - [ ] **Photos and globe pins:** all 4 photos and all 8 pins use seed pictures
 - [ ] **Status line** (Hero): still says “nov 2026”
-- [ ] **Profile picture** (Settings): upload one, which also becomes the site's icon, or keep your initials
+- [ ] **Profile picture** (Settings): upload one, which also shows in the admin and becomes both apps' icons, or keep your initials. A picture uploaded before 2026-12-06 needs uploading again for the round tab icon
 - [ ] **Read through** the services, process steps, watching list and running week
 - [ ] **Links page:** add the Spotify playlist and résumé rows once both exist
 - [ ] **Messages:** delete the “Test enquiry”
@@ -52,7 +52,7 @@ Counted in the live database on 2026-12-05.
 
 - [ ] Set up the enquiry email, using the steps at the top of [apps-script/contact-email.gs](apps-script/contact-email.gs). Both `CONTACT_EMAIL` settings are empty
 - [ ] Confirm these are your profiles, since search engines are told they are: `github.com/abhishekjaiswar221`, `linkedin.com/in/abhishekjai221`, `x.com/abhishekjai221`
-- [ ] Under Repos, From GitHub, switch off practice repos
+- [ ] Under Repos, From GitHub, switch off practice repos, and try **Refresh from GitHub**
 - [ ] On GitHub, give repos the topic `client`, `product` or `tool` so the filters fill. The links page's Quick Quote row points at the products filter
 - [ ] Press play on your uploaded track on the site
 - [ ] Open Settings, Unused files, and delete one file you don't need, to prove your R2 token can delete
@@ -61,7 +61,6 @@ Counted in the live database on 2026-12-05.
 
 ### 3. Decide
 
-- [ ] **Your three uncommitted files:** fixed ports in both `package.json` files, and an emptied `SITE_URL` in `apps/admin/.env.example`. Commit them or drop them
 - [ ] **Deploy:** add the repository secrets and create the Cloudflare storage, see [deploy.md](deploy.md)
 - [ ] **Strava and Cal.com:** each needs an account of yours, and for Strava an API app
 
@@ -71,39 +70,44 @@ These are mine to do once you ask.
 
 | Item                                                  | Priority      |
 | ----------------------------------------------------- | ------------- |
-| Cloudflare deployment setup                           | Next          |
+| First Cloudflare deploy, and fixing what it turns up  | Next          |
 | Running week from Strava                              | Planned       |
 | Booking with Cal.com                                  | Planned       |
-| Browser tests and a CI workflow                       | Before launch |
+| Browser tests                                         | Before launch |
 | A share picture for each note                         | Nice to have  |
 | RSS feed for notes                                    | Nice to have  |
 | Web app manifest, browser colour for dark mode        | Nice to have  |
 | Privacy page for the contact form and the globe       | Nice to have  |
 | Fix the files failing `pnpm format:check`             | Upkeep        |
 | Optimise images given as outside `https://` addresses | Upkeep        |
+| Newer versions of the GitHub Actions (Node 20 ones)   | Upkeep        |
 
 ## Done
 
-| Area              | What's in place                                                                                                                  |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Pages             | Home, projects, links, notes index, note post and 404, ported from the static design                                             |
-| Home sections     | Hero, projects, own products, GitHub activity, services, testimonials, experience, tool stack, off-screen, globe, notes, contact |
-| Extras            | ⌘K menu, light and dark theme, music player, hurdle runner with a 5000 m finish                                                  |
-| Data              | Neon Postgres with Drizzle; every page reads from it, and the admin tells the site to rebuild                                    |
-| Empty states      | An empty or new database gives a working site; a failed load shows a retry screen                                                |
-| Contact           | Messages saved to the inbox, spam limits, drafts kept in the tab, email copy coded                                               |
-| GitHub            | Activity section and live repo list, controlled from the admin                                                                   |
-| Admin             | GitHub sign-in for one account, all content editable, settings, inbox, search, Ctrl+S, Ctrl+K, unused-file cleanup               |
-| Uploads           | Pictures and music to R2. A project screenshot and a track uploaded from the admin load on the local site                        |
-| Search and AI     | Page titles and descriptions, canonical addresses, structured data, `/llms.txt`, sitemap, robots file, share picture             |
-| Safety and polish | Security headers, own icon for both apps, hand cursor on admin controls, show and hide switches, drag to reorder                 |
-| Docs and upkeep   | README with setup and operations, seed script, tests, commit and push hooks                                                      |
+| Area              | What's in place                                                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Pages             | Home, projects, links, notes index, note post and 404, ported from the static design                                              |
+| Home sections     | Hero, projects, own products, GitHub activity, services, testimonials, experience, tool stack, off-screen, globe, notes, contact  |
+| Extras            | ⌘K menu, light and dark theme, music player, hurdle runner with a 5000 m finish                                                   |
+| Data              | Neon Postgres with Drizzle; every page reads from it, and the admin tells the site to rebuild                                     |
+| Empty states      | An empty or new database gives a working site; a failed load shows a retry screen                                                 |
+| Contact           | Messages saved to the inbox, spam limits, drafts kept in the tab, email copy coded                                                |
+| GitHub            | Activity section and repo list; every public repo listed in the admin with a show switch; read every six hours or on demand       |
+| Profile picture   | Upload one for the links page, which also makes the site's icons, or show initials                                                |
+| Cloudflare        | OpenNext setup for both apps, and a GitHub Actions workflow that checks, builds and deploys                                       |
+| Admin             | GitHub sign-in for one account, all content editable, settings, inbox, search, Ctrl+S, Ctrl+K, unused-file cleanup, own dropdowns |
+| Uploads           | Pictures and music to R2. A project screenshot and a track uploaded from the admin load on the local site                         |
+| Search and AI     | Page titles and descriptions, canonical addresses, structured data, `/llms.txt`, sitemap, robots file, share picture              |
+| Safety and polish | Security headers, own icon for both apps, hand cursor on admin controls, show and hide switches, drag to reorder                  |
+| Docs and upkeep   | README with setup and operations, seed script, tests, commit and push hooks                                                       |
 
-On 2026-12-05, typecheck, lint, tests (39 validator, 6 database, 18 storage, 67 web, 142 admin with 9 skipped) and both builds passed.
+On 2026-12-05, typecheck, lint and tests (39 validator, 6 database, 18 storage, 71 web, 164 admin with 9 skipped) passed on this PC. The [first GitHub Actions run](https://github.com/abhishekjaiswar221/abhishekjaiswar-portfolio/actions/runs/47541767851), on `f7246b6`, passed the checks and built the admin; it skipped the site's build for lack of secrets.
 
 ## Not yet proven
 
-- Anything on Cloudflare: the build, the hourly rebuild, security headers, Worker size
+- Either app running in Cloudflare's runtime: pages, the six-hourly rebuild, security headers, uploaded images
+- Uploading a profile picture to R2 from the signed-in admin, and the icon on a phone's home screen
+- The public site reading GitHub again after **Refresh from GitHub**
 - The enquiry email script in a real Google account
 - Deleting from the real R2 bucket
 - Structured data in Google's Rich Results Test, and the WebP share picture on social sites (both need the deployed site)
@@ -113,8 +117,9 @@ On 2026-12-05, typecheck, lint, tests (39 validator, 6 database, 18 storage, 67 
 
 The site starts on a free `workers.dev` address with no domain of its own. Setup steps are in [deploy.md](deploy.md). On 2026-12-05 the site's Worker measured 1.7 MiB compressed and the admin's 2.7 MiB. Smart App Control blocks Cloudflare's runtime on this PC, so preview and deploy run on GitHub Actions.
 
-- [x] Set up OpenNext, with the page cache in R2, the tag cache in D1 and a queue for the hourly rebuild
-- [ ] See the GitHub Actions run try the built site
+- [x] Set up OpenNext, with the page cache in R2, the tag cache in D1 and a queue for timed rebuilds
+- [x] Run the checks and the admin's build on GitHub Actions
+- [ ] Add the repository secrets, then see the run build the site and try it
 - [ ] Create the R2 bucket and D1 database, then push to `release`
 - [ ] Set the [settings](#settings-the-apps-need) on both deployed apps, with a new `REVALIDATE_SECRET`. The web build needs `DATABASE_URL` and `GITHUB_TOKEN`, and `SITE_URL` must be the public address
 - [ ] Create a second GitHub OAuth app for the deployed admin
@@ -133,6 +138,16 @@ Main features, newest first. `git log` has every commit.
 
 | Commit                | Part             | What it does                                                                       |
 | --------------------- | ---------------- | ---------------------------------------------------------------------------------- |
+| `cbf84ba`             | Admin sidebar    | The profile picture in place of the aj mark                                        |
+| `2668b35`             | Round icons      | The tab icon cut to a circle, in both apps                                         |
+| `a3e6f18`             | Dev ports        | The site on 3000, the admin on 3001                                                |
+| `daed5af`             | GitHub refresh   | GitHub is read every six hours, with a button to refresh at once                   |
+| `5256f23`             | GitHub repos     | Every public repo listed under Repos, each with a show switch                      |
+| `150ff99`             | Icons            | The site's icons are made from the profile picture                                 |
+| `59419f0`             | Admin dropdowns  | Dropdowns drawn in the admin's own style                                           |
+| `eb1e04c`             | Profile picture  | Upload one for the links page, or show initials                                    |
+| `f7246b6`             | CI               | GitHub Actions checks, builds and deploys to Cloudflare                            |
+| `1fdb04c`             | Cloudflare       | Both apps set up for Cloudflare Workers                                            |
 | `f8507e1`             | Sections         | Hide the off-screen section, running chart, listening card or globe                |
 | `bb51dca`             | On and off       | Switch entries on and off the site                                                 |
 | `5c5eef2`             | Admin settings   | Settings pages stacked like the list pages                                         |
@@ -221,7 +236,7 @@ Content lives in the database, apart from the layout.
 
 ## Database
 
-All content has a table in `packages/db/src/schema`. Values that exist once (hero copy, footer line, contact email, the track on repeat, the running week, the timeline axis, the GitHub options) are rows in `settings`. Note bodies are stored as Markdown. The sign-in tables are in `schema/auth.ts`.
+All content has a table in `packages/db/src/schema`. Values that exist once (hero copy, footer line, contact email, the track on repeat, the running week, the timeline axis, the GitHub options, the section switches, the profile picture) are rows in `settings`, as is the admin's stored copy of GitHub's repo list. Note bodies are stored as Markdown. The sign-in tables are in `schema/auth.ts`.
 
 | Command                            | What it does                                 |
 | ---------------------------------- | -------------------------------------------- |
@@ -237,20 +252,21 @@ If a command fails to connect with `ENOTFOUND`, check the network's DNS. The hom
 
 ### Settings the apps need
 
-| Where                   | Setting                | Used for                                   |
-| ----------------------- | ---------------------- | ------------------------------------------ |
-| `apps/web/.env.local`   | `DATABASE_URL`         | Reading content, **also during a build**   |
-| `apps/web/.env.local`   | `REVALIDATE_SECRET`    | Accepting the admin's rebuild requests     |
-| `apps/web/.env.local`   | `CONTACT_EMAIL_URL`    | The Apps Script web app, optional          |
-| `apps/web/.env.local`   | `CONTACT_EMAIL_SECRET` | The secret that script checks              |
-| `apps/web/.env.local`   | `SITE_URL`             | The public address, set once deployed      |
-| `apps/web/.env.local`   | `GITHUB_TOKEN`         | GitHub activity and repos, also in a build |
-| `apps/web/.env.local`   | `R2_*` (four settings) | Serving uploaded images, a read-only token |
-| `apps/admin/.env.local` | `R2_*` (four settings) | Uploading images                           |
-| `apps/admin/.env.local` | `SITE_URL`             | The site to tell, locally port 3000        |
-| `apps/admin/.env.local` | `REVALIDATE_SECRET`    | The same value as the web app's            |
+| Where                   | Setting                | Used for                                          |
+| ----------------------- | ---------------------- | ------------------------------------------------- |
+| `apps/web/.env.local`   | `DATABASE_URL`         | Reading content, **also during a build**          |
+| `apps/web/.env.local`   | `REVALIDATE_SECRET`    | Accepting the admin's rebuild requests            |
+| `apps/web/.env.local`   | `CONTACT_EMAIL_URL`    | The Apps Script web app, optional                 |
+| `apps/web/.env.local`   | `CONTACT_EMAIL_SECRET` | The secret that script checks                     |
+| `apps/web/.env.local`   | `SITE_URL`             | The public address, set once deployed             |
+| `apps/web/.env.local`   | `GITHUB_TOKEN`         | GitHub activity and repos, also in a build        |
+| `apps/web/.env.local`   | `R2_*` (four settings) | Serving uploaded images, a read-only token        |
+| `apps/admin/.env.local` | `R2_*` (four settings) | Uploading images                                  |
+| `apps/admin/.env.local` | `SITE_URL`             | The site to tell, locally port 3000               |
+| `apps/admin/.env.local` | `REVALIDATE_SECRET`    | The same value as the web app's                   |
+| `apps/admin/.env.local` | `GITHUB_TOKEN`         | A higher GitHub limit for the repo list, optional |
 
-On 2026-12-05 all but the two `CONTACT_EMAIL` settings were filled in on this PC. Without `SITE_URL` the sitemap is empty and share previews point at the local address.
+On 2026-12-05 all but the two `CONTACT_EMAIL` settings were filled in on this PC; the admin's optional `GITHUB_TOKEN` was added to the list afterwards. Without `SITE_URL` the sitemap is empty and share previews point at the local address.
 
 ### How changes reach the site
 
