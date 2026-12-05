@@ -206,12 +206,14 @@ Sign in to the admin. Ctrl+S saves, Ctrl+K jumps to a screen.
 | Photos, Watching, Globe pins | the off-screen section and the globe                     |
 | Social links, Links page     | footer, contact and `/links`                             |
 | Messages                     | enquiries from the contact form                          |
-| Settings                     | hero, footer and email, music, running, timeline, GitHub |
+| Settings                     | hero, footer, sections, music, running, timeline, GitHub |
 | Unused files                 | nothing; clears old uploads from storage                 |
 
 **Order.** Drag a row by its handle in any list you order by hand.
 
 **Hiding.** The switch in each list's **Visibility** column shows or hides an entry. A hidden entry stays in the admin and leaves the website. Notes use draft and published instead. A hidden entry under Repos no longer stands in for the GitHub repo of the same name, so that repo shows again; to hide a GitHub repo, use Settings, GitHub.
+
+**Sections.** Settings, Sections hides the off-screen section, the running chart, the listening card or the globe and keeps their content. Hiding the listening card also drops the now playing line from the tickets.
 
 **Images and music.** Uploads are available for project screenshots, company logos, photos, globe pin photos, pictures in notes, and the track under Settings, Listening. Pictures become WebP (up to 5 MB); music is an MP3 (up to 15 MB). A logo's width and height are set by hand.
 
