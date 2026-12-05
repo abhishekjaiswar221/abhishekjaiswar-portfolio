@@ -26,7 +26,7 @@ The site and the admin are built and work on this PC against the live Neon datab
 | Strava running week, Cal.com | Not started                       |
 | Browser tests, CI            | CI running; no browser tests      |
 
-All work is on `dev-v2`.
+All work is on `dev-v2`, pushed to GitHub up to `1ffe4dd` on 2026-12-06.
 
 ## Waiting on you
 
@@ -57,6 +57,7 @@ Counted in the live database on 2026-12-05.
 - [ ] Press play on your uploaded track on the site
 - [ ] Open Settings, Unused files, and delete one file you don't need, to prove your R2 token can delete
 - [ ] Use each editing screen and the inbox once
+- [ ] Check the GitHub Actions run for the 2026-12-06 push
 - [ ] Renew the GitHub token before it expires
 
 ### 3. Decide
@@ -93,7 +94,7 @@ These are mine to do once you ask.
 | Empty states      | An empty or new database gives a working site; a failed load shows a retry screen                                                 |
 | Contact           | Messages saved to the inbox, spam limits, drafts kept in the tab, email copy coded                                                |
 | GitHub            | Activity section and repo list; every public repo listed in the admin with a show switch; read every six hours or on demand       |
-| Profile picture   | Upload one for the links page, which also makes the site's icons, or show initials                                                |
+| Profile picture   | Shown on the links page and in the admin sidebar; both apps' tab icons are cut from it in a circle. Or show initials              |
 | Cloudflare        | OpenNext setup for both apps, and a GitHub Actions workflow that checks, builds and deploys                                       |
 | Admin             | GitHub sign-in for one account, all content editable, settings, inbox, search, Ctrl+S, Ctrl+K, unused-file cleanup, own dropdowns |
 | Uploads           | Pictures and music to R2. A project screenshot and a track uploaded from the admin load on the local site                         |
@@ -101,12 +102,13 @@ These are mine to do once you ask.
 | Safety and polish | Security headers, own icon for both apps, hand cursor on admin controls, show and hide switches, drag to reorder                  |
 | Docs and upkeep   | README with setup and operations, seed script, tests, commit and push hooks                                                       |
 
-On 2026-12-05, typecheck, lint and tests (39 validator, 6 database, 18 storage, 71 web, 164 admin with 9 skipped) passed on this PC. The [first GitHub Actions run](https://github.com/abhishekjaiswar221/abhishekjaiswar-portfolio/actions/runs/47541767851), on `f7246b6`, passed the checks and built the admin; it skipped the site's build for lack of secrets.
+On 2026-12-06, typecheck, lint, tests (39 validator, 6 database, 22 storage, 68 web, 164 admin with 9 skipped) and the admin's build passed on this PC. The [first GitHub Actions run](https://github.com/abhishekjaiswar221/abhishekjaiswar-portfolio/actions/runs/47541767851), on `f7246b6`, passed the checks and built the admin; it skipped the site's build for lack of secrets.
 
 ## Not yet proven
 
 - Either app running in Cloudflare's runtime: pages, the six-hourly rebuild, security headers, uploaded images
 - Uploading a profile picture to R2 from the signed-in admin, and the icon on a phone's home screen
+- The round tab icon and the picture in the admin sidebar, in a browser
 - The public site reading GitHub again after **Refresh from GitHub**
 - The enquiry email script in a real Google account
 - Deleting from the real R2 bucket
@@ -230,7 +232,7 @@ Content lives in the database, apart from the layout.
 - **Share and search:** `lib/site-url.ts` and `lib/share-image.ts` feed the preview tags, `app/sitemap.ts` and `app/robots.ts`. The sitemap lists only notes that are written.
 - **Contact form:** what a visitor types is kept in the tab by `lib/contact-draft.ts` until it is sent. The server action in `lib/contact-action.ts` checks the fields, saves with `lib/enquiries.ts`, then emails with `lib/enquiry-email.ts` after replying to the visitor.
 - **Motion:** `lib/reveal.ts` drives `data-reveal`, `data-decode` and `data-count`. It respects reduced motion and shows everything if the script fails.
-- **Uploads:** `packages/storage` talks to R2. Both apps serve `/media/<name>` from the bucket, the admin only to its signed-in user.
+- **Uploads:** `packages/storage` talks to R2. Both apps serve `/media/<name>` from the bucket, the admin only to its signed-in user, apart from the profile icons.
 - **Images:** WebP, quality 90 in production. The dev server serves quality 70, because Next adds that value to the allowed list in development.
 - **Globe:** cobe is pinned to 2.0.1 because the label projection maths matches that version. The globe loads only near the screen, stops when idle and falls back to a static image without WebGL.
 
@@ -282,12 +284,13 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 
 - **Content:** add, edit and delete projects, repos, products, services, process steps, testimonials, experience, tools, notes, photos, watching, globe pins, social links and links page rows. Lists ordered by hand are rearranged by dragging a row by its handle.
 - **Sections:** Settings, Sections hides the off-screen section, running chart, listening card or globe and keeps their content.
-- **Hiding:** every list but notes has an **Visibility** switch, marked Shown or Hidden. A hidden entry stays in the admin and leaves the website.
+- **Hiding:** every list but notes has a **Visibility** switch, marked Shown or Hidden. A hidden entry stays in the admin and leaves the website.
 - **Notes:** the body is Markdown, with a preview beside it and a button that adds an image.
 - **Images:** upload one, or type an address. Large pictures are shrunk to 2400 pixels and saved as WebP, up to 5 MB.
 - **Working with lists:** each is a table with a search box. An entry opens in a sidebar and keeps its own address.
 - **Saving:** Ctrl+S or ⌘S saves, and leaving the page with unsaved changes asks first.
 - **Settings:** the hero, footer and contact email, the profile picture, the track on repeat, the running week, the timeline axis and GitHub. Unused files clears old uploads.
+- **Pictures of you:** the sidebar and the tab icon use the uploaded profile picture. The account button at the top right uses the GitHub one.
 - **Messages:** newest first, with an unread count. Opening one marks it read. The site's contact form fills it.
 
 Each kind of content has one description in `src/lib/content/resources` and one Zod schema in `packages/validators`; the list and form screens are built from those.
@@ -302,14 +305,15 @@ This is done on this PC. These steps are for setting up another machine.
 2. Copy the client ID, then generate a client secret.
 3. Open `https://api.github.com/users/<username>` and copy the number in the `id` field.
 4. Put the three values in `apps/admin/.env.local` as `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `ADMIN_GITHUB_ID`. The database address and the cookie secret are already there.
-5. Run `pnpm --filter admin dev --port 3001` and open `http://localhost:3001`.
+5. Run `pnpm --filter admin dev` and open `http://localhost:3001`.
 
 An OAuth app has one callback URL, so the deployed admin needs a second app and its own values. `.env.example` explains every setting.
 
 ## Good to know
 
 - Don't add a `loading.tsx` above `content/[resource]` or `messages` in the admin: one shared loading screen used to cover the table.
-- Every new admin page, server action or query starts with `requireAdmin()`.
+- Every new admin page, server action or query starts with `requireAdmin()`. The one exception is reading the profile picture (`src/lib/profile.ts`), which the sign-in page needs for its tab icon.
+- The apps run on fixed ports, 3000 for the site and 3001 for the admin. If another project holds one, `pnpm dev` fails for that app.
 - Note bodies are plain Markdown, not MDX: Cloudflare Workers block `eval`.
 - The contact form's limits are 3 messages an hour from one address and 30 in total. If a flood blocks real visitors, add Cloudflare Turnstile.
 - The globe calls ipwho.is and Open-Meteo from the visitor's browser. A note under the pins says so.
