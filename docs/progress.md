@@ -4,21 +4,22 @@ As of 2026-12-05
 
 ## Where to resume
 
-The home page has a GitHub activity section. Next: [give it a token](#github-activity), restart the web dev server and check it with live data.
+The home page has a GitHub activity section, working with live data on this PC. Next: show live repos from GitHub on the projects page.
 
 ## GitHub activity
 
 Added on 2026-12-05, under your own products: contributions and public repositories, most used languages, a year of days with the longest streak and best day, and recent commits. The admin's Settings, GitHub activity page shows or hides the section and each block, sets the username and the number of commits, and leaves named repos out of languages and commits.
 
-- [ ] Make a fine-grained token at github.com/settings/personal-access-tokens with repository access “Public repositories” and no extra permissions
-- [ ] Put it in `apps/web/.env.local` as `GITHUB_TOKEN` and restart the web dev server
+- [x] Make a fine-grained token at github.com/settings/personal-access-tokens with repository access “Public repositories” and no extra permissions
+- [x] Put it in `apps/web/.env.local` as `GITHUB_TOKEN`
+- [ ] Renew the token before it expires; the section is left out once GitHub rejects it
 - [ ] When deploying, set `GITHUB_TOKEN` for the build as well as the running site
 
 Without a token, or if GitHub rejects it, the section is left out and the build still passes. Repos are read as public only. The contribution total is whatever GitHub counts for the profile. Recent commits come from the default branch of the ten most recently pushed repos, at most three from each, without merges or bots.
 
 The answer from GitHub is kept for an hour, so the home page is now rebuilt hourly. On Cloudflare that timed rebuild needs OpenNext's revalidation queue.
 
-Checked with typecheck, lint, tests (41 web, 128 admin with 9 skipped), a production build with a rejected token, and a copy of both apps: the section was fed the public GitHub data of 2026-12-05 in place of the token request, and the admin form saved to a throwaway database. **The request with a real token has not been run.**
+Checked with typecheck, lint, tests (41 web, 128 admin with 9 skipped), a production build with a rejected token, and a copy of both apps: the section was fed the public GitHub data of 2026-12-05 in place of the token request, and the admin form saved to a throwaway database. With the real token, the section loaded on the local site on 2026-12-05 with no console errors.
 
 ## Earlier
 
