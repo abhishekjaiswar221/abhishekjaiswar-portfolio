@@ -93,6 +93,24 @@ export const AVATAR_DEFAULTS: AvatarSettings = { show: "photo" };
 
 /* Values that exist once. `listening` and `runWeek` are edited by hand for now;
    Spotify and Strava can fill the same shapes later. */
+export type GithubRepo = {
+  name: string;
+  description: string;
+  language: string;
+  /* YYYY-MM-DD */
+  updated: string;
+  archived: boolean;
+  url: string;
+};
+
+/* the admin's copy of GitHub's repo list, so GitHub is not asked on every visit */
+export type GithubRepoList = {
+  username: string;
+  /* when GitHub gave it, as an ISO time */
+  readAt: string;
+  repos: GithubRepo[];
+};
+
 export type Settings = {
   hero: { status: string; lede: string; ticket: TicketItem[] };
   site: { footerLine: string; contactEmail: string; linksBio: string };
@@ -105,6 +123,8 @@ export type Settings = {
   github: GithubSettings;
   sections: SectionSettings;
   avatar: AvatarSettings;
+  /* not edited: written when the admin reads GitHub */
+  githubRepos: GithubRepoList;
 };
 
 export type SettingKey = keyof Settings;

@@ -168,7 +168,7 @@ The bucket needs no public address: both apps serve files at `/media/<name>`.
 1. Make a [fine-grained token](https://github.com/settings/personal-access-tokens) with repository access **Public repositories** and no extra permissions.
 2. Put it in `apps/web/.env.local` as `GITHUB_TOKEN` and restart the site.
 
-Without it, or once it expires, the activity section is left out and the projects page shows only the admin's entries. Renew it before it expires. GitHub's answer is kept for an hour.
+Without it, or once it expires, the activity section is left out and the projects page shows only the admin's entries. Renew it before it expires. GitHub's answer is kept for six hours.
 
 ### Enquiry email (optional)
 
@@ -219,7 +219,7 @@ Sign in to the admin. Ctrl+S saves, Ctrl+K jumps to a screen.
 
 **Old uploads.** Replacing or deleting something leaves its file in the bucket. Unused files, under Settings, lists the uploads that nothing in the database refers to, and deletes the ones you tick. Uploads from the last day are left out. Deleting can't be undone, and “unused” is judged by the database this admin is connected to: don't delete from here if another database shares the bucket. If the admin said the site is behind, save any entry first, so no page still shows an old file.
 
-**GitHub.** Settings, GitHub shows or hides the activity section and each block, turns the repo list off, and leaves named repos out. The Repos screen also lists every public repo with a switch that does the same. Give a repo the topic `client`, `product` or `tool` on GitHub to file it under that filter.
+**GitHub.** Settings, GitHub shows or hides the activity section and each block, turns the repo list off, and leaves named repos out. The Repos screen also lists every public repo with a switch that does the same. The site and that list read GitHub every six hours; **Refresh from GitHub** on the same screen reads it at once for both. Give a repo the topic `client`, `product` or `tool` on GitHub to file it under that filter.
 
 **Search and AI.** Once `SITE_URL` is set, the site adds canonical addresses and structured data, and serves `/sitemap.xml` and `/llms.txt`, all written from the same content. After deploying, check a page with Google's [Rich Results Test](https://search.google.com/test/rich-results) and submit the sitemap in Search Console.
 

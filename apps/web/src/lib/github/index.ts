@@ -1,5 +1,6 @@
 /* Reads GitHub for the activity section and the projects page. The answer is
-   kept for an hour; if a later read fails, the last good one stays up. */
+   kept for six hours; if a later read fails, the last good one stays up. A change
+   saved in the admin, or its refresh button, makes the next visit read again. */
 import "server-only";
 import type { GithubSettings } from "@repo/db";
 import { unstable_cache } from "next/cache";
@@ -11,7 +12,7 @@ import {
 } from "./activity";
 import { toRepos } from "./repos";
 
-const HOUR = 60 * 60;
+const KEPT_SECONDS = 6 * 60 * 60;
 
 const readUser = unstable_cache(
   async (username: string): Promise<RawUser> => {
@@ -39,7 +40,7 @@ const readUser = unstable_cache(
   },
   /* renamed when the query asks for more, so an older answer is not reused */
   ["github-user-2"],
-  { revalidate: HOUR },
+  { revalidate: KEPT_SECONDS },
 );
 
 /* null when there is no token or GitHub can't be read: the pages then do

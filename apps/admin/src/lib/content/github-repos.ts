@@ -1,17 +1,16 @@
 /* The account's public repos, as the site lists them: forks, repos never pushed
    to and the profile's own repo are left out. Public repos need no token; one
-   in GITHUB_TOKEN only raises GitHub's hourly limit. */
-export type GithubRepo = {
-  name: string;
-  description: string;
-  language: string;
-  /* YYYY-MM-DD */
-  updated: string;
-  archived: boolean;
-  url: string;
-};
+   in GITHUB_TOKEN only raises GitHub's hourly limit.
 
-export type RepoListing = { repos: GithubRepo[] } | { problem: string };
+   The list is stored in the database, so it lasts across restarts, and GitHub
+   is asked again only once it is old or when someone presses refresh. */
+import type { Database, GithubRepo, GithubRepoList } from "@repo/db";
+import { getSetting, saveSetting } from "./store";
+
+export type RepoListing =
+  /* with both, GitHub could not be read and this is the list from before */
+  | { repos: GithubRepo[]; readAt: Date; problem?: string }
+  | { repos?: undefined; problem: string };
 
 type Answer = {
   name: string;
@@ -26,22 +25,33 @@ type Answer = {
 
 const PAGE = 100;
 const PAGES = 5;
-/* without a token GitHub allows 60 questions an hour, and every switch redraws
-   the list */
-export const KEPT_MS = 5 * 60 * 1000;
-
-const kept = new Map<string, { at: number; repos: GithubRepo[] }>();
+export const KEPT_MS = 6 * 60 * 60 * 1000;
 
 export async function listGithubRepos(
+  db: Database,
   username: string,
   {
     token,
+    fresh = false,
     send = fetch,
     now = Date.now(),
-  }: { token?: string; send?: typeof fetch; now?: number } = {},
+  }: {
+    token?: string;
+    /* ask GitHub however new the stored list is */
+    fresh?: boolean;
+    send?: typeof fetch;
+    now?: number;
+  } = {},
 ): Promise<RepoListing> {
-  const held = kept.get(username);
-  if (held && now - held.at < KEPT_MS) return { repos: held.repos };
+  const stored = (await getSetting(db, "githubRepos"))?.value as
+    GithubRepoList | undefined;
+  const held =
+    stored?.username === username
+      ? { repos: stored.repos, readAt: new Date(stored.readAt) }
+      : undefined;
+  if (!fresh && held && now - held.readAt.getTime() < KEPT_MS) return held;
+  const failed = (problem: string): RepoListing =>
+    held ? { ...held, problem } : { problem };
 
   try {
     const found: Answer[] = [];
@@ -59,10 +69,9 @@ export async function listGithubRepos(
         },
       );
       if (response.status === 403 || response.status === 429) {
-        return {
-          problem:
-            "GitHub's hourly limit is used up. Try later, or set GITHUB_TOKEN for the admin.",
-        };
+        return failed(
+          "GitHub's hourly limit is used up. Try later, or set GITHUB_TOKEN for the admin.",
+        );
       }
       if (!response.ok) throw new Error(`GitHub answered ${response.status}.`);
       const batch = (await response.json()) as Answer[];
@@ -86,10 +95,15 @@ export async function listGithubRepos(
             },
           ],
     );
-    kept.set(username, { at: now, repos });
-    return { repos };
+    const readAt = new Date(now);
+    await saveSetting(db, "githubRepos", {
+      username,
+      readAt: readAt.toISOString(),
+      repos,
+    });
+    return { repos, readAt };
   } catch (error) {
     console.error("GitHub's repo list could not be read:", error);
-    return { problem: "GitHub couldn't be read. Reload to try again." };
+    return failed("GitHub couldn't be read. Try again later.");
   }
 }

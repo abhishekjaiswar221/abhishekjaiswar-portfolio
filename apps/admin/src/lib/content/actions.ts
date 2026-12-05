@@ -10,6 +10,7 @@ import { getDb } from "@/lib/db";
 import { refreshSite } from "@/lib/site";
 import type { FormState } from "./fields";
 import { fieldErrors, parseId, readForm } from "./form";
+import { listGithubRepos } from "./github-repos";
 import { siteBehind } from "./notices";
 import { findResource } from "./resources";
 import { findSetting } from "./settings";
@@ -123,6 +124,27 @@ export async function setEntryActive(
     refresh();
     return { problem: gone };
   }
+  const told = await publish();
+  refresh();
+  return told ? {} : { problem: siteBehind };
+}
+
+/* Reads GitHub now, for the admin's list and for the site, whatever either has
+   stored */
+export async function refreshGithubRepos(): Promise<{ problem?: string }> {
+  await requireAdmin();
+  const db = getDb();
+  const stored = (await getSetting(db, "github"))?.value;
+  const { username } = {
+    ...GITHUB_DEFAULTS,
+    ...(stored as GithubSettings | undefined),
+  };
+  const listing = await listGithubRepos(db, username, {
+    token: process.env.GITHUB_TOKEN?.trim(),
+    fresh: true,
+  });
+  if (listing.problem) return { problem: listing.problem };
+  /* rebuilding the site's pages makes it read GitHub again too */
   const told = await publish();
   refresh();
   return told ? {} : { problem: siteBehind };

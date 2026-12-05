@@ -5,23 +5,24 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { TableCell, TableHead, TableRow } from "@/components/ui/table";
 import { setRepoShown } from "@/lib/content/actions";
-import { listGithubRepos } from "@/lib/content/github-repos";
+import { KEPT_MS, listGithubRepos } from "@/lib/content/github-repos";
 import { getSetting } from "@/lib/content/store";
 import { getDb } from "@/lib/db";
-import { countOf, formatDay } from "@/lib/format";
+import { countOf, formatDateTime, formatDay } from "@/lib/format";
 import { ActiveSwitch } from "./ActiveSwitch";
 import { FilterTable } from "./FilterTable";
+import { RefreshRepos } from "./RefreshRepos";
 
 export async function GithubRepos({ written }: { written: string[] }) {
   const stored = (await getSetting(getDb(), "github"))?.value;
   const settings = { ...GITHUB_DEFAULTS, ...(stored as object | undefined) };
-  const listing = await listGithubRepos(settings.username, {
+  const listing = await listGithubRepos(getDb(), settings.username, {
     token: process.env.GITHUB_TOKEN?.trim(),
   });
   const left = new Set(settings.hidden.map((name) => name.toLowerCase()));
   /* an entry of the same name above shows in a repo's place */
   const replaced = new Set(written.map((name) => name.toLowerCase()));
-  const repos = "repos" in listing ? listing.repos : [];
+  const repos = listing.repos ?? [];
   const off = repos.filter((repo) => left.has(repo.name.toLowerCase())).length;
 
   return (
@@ -31,7 +32,7 @@ export async function GithubRepos({ written }: { written: string[] }) {
           From GitHub
         </h2>
         <p className="text-muted-foreground text-sm">
-          {"repos" in listing &&
+          {listing.repos &&
             `${countOf(repos.length, "public repo")}${off ? `, ${off} hidden` : ""}. `}
           A hidden repo is left off the projects page, languages and recent
           commits until you switch it back.{" "}
@@ -44,13 +45,23 @@ export async function GithubRepos({ written }: { written: string[] }) {
           </Link>
         </p>
       </div>
-      {"problem" in listing ? (
+      {listing.repos && (
+        <p className="text-muted-foreground text-xs">
+          Read from GitHub {formatDateTime(listing.readAt)}. It is read again
+          every {KEPT_MS / 3_600_000} hours, or when you refresh.
+        </p>
+      )}
+      {listing.problem && (
         <p role="alert" className="text-destructive text-sm">
           {listing.problem}
         </p>
-      ) : (
+      )}
+      {/* with no list there is no search box to sit beside */}
+      {!listing.repos && <RefreshRepos />}
+      {listing.repos && (
         <FilterTable
           label="GitHub repos"
+          action={<RefreshRepos />}
           head={
             <>
               <TableHead className="md:w-[30%]">Repo</TableHead>

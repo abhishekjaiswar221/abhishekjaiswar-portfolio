@@ -94,6 +94,19 @@ describe("queries", () => {
     }
   });
 
+  it("leaves the admin's copy of GitHub's list out of the site", async () => {
+    const before = await query.lastChanges(test.db);
+    await test.db.insert(settings).values({
+      key: "githubRepos",
+      value: { username: "octocat", readAt: "2099-01-01", repos: [] },
+      updatedAt: new Date("2099-01-01"),
+    });
+
+    expect(await query.readSettings(test.db)).not.toHaveProperty("githubRepos");
+    expect(await query.lastChanges(test.db)).toEqual(before);
+    await test.db.delete(settings).where(eq(settings.key, "githubRepos"));
+  });
+
   it("returns the ordered lists as they were written", async () => {
     const { db } = test;
     expect(await query.listSocials(db)).toEqual(socials);

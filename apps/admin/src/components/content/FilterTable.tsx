@@ -26,6 +26,7 @@ export function FilterTable({
   rows,
   unreadFilter = false,
   sortSlug,
+  action,
 }: {
   /* what is listed, in the plural: "testimonials" */
   label: string;
@@ -35,6 +36,8 @@ export function FilterTable({
   unreadFilter?: boolean;
   /* the kind of content, where its rows are put in order by hand */
   sortSlug?: string;
+  /* a button that sits beside the search box */
+  action?: React.ReactNode;
 }) {
   const [query, setQuery] = useState("");
   const [onlyUnread, setOnlyUnread] = useState(false);
@@ -80,6 +83,7 @@ export function FilterTable({
             className="h-11 pl-8 sm:h-9"
           />
         </div>
+        {action}
         {unreadFilter && (
           <div role="group" aria-label="Show" className="flex gap-1">
             {[

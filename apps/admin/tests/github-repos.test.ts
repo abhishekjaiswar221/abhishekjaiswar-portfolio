@@ -33,45 +33,81 @@ const answering = (body: unknown, status = 200) =>
   vi.fn(async () => Response.json(body, { status }));
 
 describe("reading GitHub", () => {
+  let testDb: Awaited<ReturnType<typeof createTestDb>>;
+
+  beforeEach(async () => {
+    testDb = await createTestDb();
+  });
+
+  afterEach(async () => {
+    await testDb.close();
+  });
+
   test("lists what the site would list", async () => {
     const send = answering([
       repo("shop"),
       repo("copy", { fork: true }),
       repo("secret", { private: true }),
       repo("empty", { pushed_at: null }),
-      repo("Reader-A"),
+      repo("Reader"),
     ]);
 
-    const listing = await listGithubRepos("reader-a", { send });
+    const listing = await listGithubRepos(testDb.db, "reader", { send });
 
-    expect(listing).toMatchObject({
-      repos: [{ name: "shop", updated: "2026-11-02" }],
-    });
+    expect(listing.repos).toMatchObject([
+      { name: "shop", updated: "2026-11-02" },
+    ]);
   });
 
-  test("asks again only after a while", async () => {
+  test("asks again only once the stored list is old, or when told to", async () => {
     const send = answering([repo("shop")]);
+    const read = (now: number, fresh = false) =>
+      listGithubRepos(testDb.db, "reader", { send, now, fresh });
 
-    await listGithubRepos("reader-b", { send, now: 0 });
-    await listGithubRepos("reader-b", { send, now: KEPT_MS - 1 });
+    await read(0);
+    await read(KEPT_MS - 1);
     expect(send).toHaveBeenCalledTimes(1);
 
-    await listGithubRepos("reader-b", { send, now: KEPT_MS });
+    await read(KEPT_MS);
     expect(send).toHaveBeenCalledTimes(2);
+
+    await read(KEPT_MS + 1, true);
+    expect(send).toHaveBeenCalledTimes(3);
+  });
+
+  test("does not show one account's list for another", async () => {
+    await listGithubRepos(testDb.db, "reader", {
+      send: answering([repo("shop")]),
+    });
+
+    const listing = await listGithubRepos(testDb.db, "other", {
+      send: answering([repo("blog")]),
+    });
+
+    expect(listing.repos).toMatchObject([{ name: "blog" }]);
   });
 
   test.each([
     ["the limit is used up", 403, /hourly limit/],
     ["GitHub fails", 500, /couldn't be read/],
-  ])("says so when %s", async (_, status, said) => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
+  ])(
+    "says so when %s, keeping the list from before",
+    async (_, status, said) => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const failing = { send: answering({}, status), fresh: true };
 
-    const listing = await listGithubRepos(`reader-${status}`, {
-      send: answering({}, status),
-    });
+      const none = await listGithubRepos(testDb.db, "reader", failing);
+      expect(none.problem).toMatch(said);
+      expect(none.repos).toBeUndefined();
 
-    expect(listing).toHaveProperty("problem", expect.stringMatching(said));
-  });
+      await listGithubRepos(testDb.db, "reader", {
+        send: answering([repo("shop")]),
+      });
+      const before = await listGithubRepos(testDb.db, "reader", failing);
+      expect(before.problem).toMatch(said);
+      expect(before.repos).toMatchObject([{ name: "shop" }]);
+    },
+  );
 });
 
 describe("switching a repo", () => {

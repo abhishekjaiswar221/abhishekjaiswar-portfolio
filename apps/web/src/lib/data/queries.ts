@@ -23,9 +23,16 @@ import type {
   ToolGroup,
 } from "./types";
 
+/* every value a person saves. The admin's stored copy of GitHub's repo list is
+   not one, and storing it must not date the pages. */
+const edited = (t: typeof table.settings) => ne(t.key, "githubRepos");
+
 /* a value never saved reads as empty */
 export async function readSettings(db: Database): Promise<Settings> {
-  const rows = await db.select().from(table.settings);
+  const rows = await db
+    .select()
+    .from(table.settings)
+    .where(edited(table.settings));
   const saved = Object.fromEntries(
     rows.map((row) => [row.key, row.value]),
   ) as Partial<Settings>;
@@ -241,7 +248,7 @@ export function listWrittenNotes(db: Database) {
 /* When the content of each main page was last saved, for the sitemap. A row
    that was deleted leaves no trace, and GitHub's changes aren't counted. */
 export async function lastChanges(db: Database) {
-  const newest = async (t: typeof table.settings | typeof table.socials) => {
+  const newest = async (t: typeof table.socials) => {
     const [row] = await db
       .select({ at: t.updatedAt })
       .from(t)
@@ -262,9 +269,15 @@ export async function lastChanges(db: Database) {
     .where(published)
     .orderBy(desc(table.notes.updatedAt))
     .limit(1);
-  const [settings, socials, links, repos, ...home] = await Promise.all(
+  const [saved] = await db
+    .select({ at: table.settings.updatedAt })
+    .from(table.settings)
+    .where(edited(table.settings))
+    .orderBy(desc(table.settings.updatedAt))
+    .limit(1);
+  const settings = saved?.at;
+  const [socials, links, repos, ...home] = await Promise.all(
     [
-      table.settings,
       table.socials,
       table.links,
       table.repos,

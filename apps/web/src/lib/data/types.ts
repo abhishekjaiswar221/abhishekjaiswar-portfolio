@@ -1,8 +1,11 @@
 /* The shapes the pages draw. lib/data/queries.ts reads them from the database,
    and scripts/content holds the first-time content in the same shapes. */
+import type { Settings as StoredSettings } from "@repo/db/schema";
 import type { Route } from "next";
 
-export type { Settings, TicketItem } from "@repo/db/schema";
+export type { TicketItem } from "@repo/db/schema";
+/* the admin's stored copy of GitHub's repo list is not part of the site */
+export type Settings = Omit<StoredSettings, "githubRepos">;
 
 export type Social = { label: string; href: string };
 

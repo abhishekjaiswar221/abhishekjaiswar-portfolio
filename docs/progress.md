@@ -256,7 +256,7 @@ On 2026-12-05 all but the two `CONTACT_EMAIL` settings were filled in on this PC
 
 Pages are built from the database and cached. After a save, delete or reorder, the admin calls the site, and each page is rebuilt on its next visit. A note published after a build gets its page when first requested.
 
-If the site can't be reached, the change is still saved and the admin says the site is behind. Saving any entry again retries. The home and projects pages are also rebuilt hourly for the GitHub data. Other pages show changes made any other way (the seed script, a migration, the database console) only after the next admin change or a new build.
+If the site can't be reached, the change is still saved and the admin says the site is behind. Saving any entry again retries. The home and projects pages are also rebuilt every six hours for the GitHub data, and Refresh from GitHub on the admin's Repos screen does it at once. Other pages show changes made any other way (the seed script, a migration, the database console) only after the next admin change or a new build.
 
 ## Admin
 
