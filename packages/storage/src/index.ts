@@ -8,6 +8,34 @@ export * from "./media";
 
 const FOLDER = "uploads/";
 
+export type StoredFile = { name: string; size: number; uploaded: Date };
+
+const tag = (xml: string, name: string) =>
+  xml.match(new RegExp(`<${name}>([^<]*)</${name}>`))?.[1];
+
+/* One page of R2's XML listing. Anything that isn't an upload of ours is passed
+   over, so it can never be offered for deleting. */
+function readListing(xml: string) {
+  if (!xml.includes("<ListBucketResult")) {
+    throw new Error("R2 sent something that is not a file list.");
+  }
+  const files: StoredFile[] = [];
+  for (const [, entry = ""] of xml.matchAll(/<Contents>(.*?)<\/Contents>/gs)) {
+    const key = tag(entry, "Key") ?? "";
+    const name = key.slice(FOLDER.length);
+    if (!key.startsWith(FOLDER) || !isMediaName(name)) continue;
+    const uploaded = new Date(tag(entry, "LastModified") ?? "");
+    if (Number.isNaN(uploaded.getTime())) {
+      throw new Error(`R2 gave no date for ${name}.`);
+    }
+    files.push({ name, size: Number(tag(entry, "Size") ?? 0), uploaded });
+  }
+  const more = tag(xml, "IsTruncated") === "true";
+  const next = more ? tag(xml, "NextContinuationToken") : undefined;
+  if (more && !next) throw new Error("R2 cut the file list short.");
+  return { files, next: next?.replaceAll("&amp;", "&") };
+}
+
 /* Cloudflare shows the account's ID and its whole S3 address side by side, so
    either one is accepted */
 const endpoint = (account: string) =>
@@ -35,10 +63,11 @@ export function createStorage(
     service: "s3",
     region: "auto",
   });
-  const address = (name: string) =>
-    `${endpoint(config.accountId)}/${config.bucket}/${FOLDER}${name}`;
-  const request = async (name: string, init?: RequestInit) =>
-    send(await client.sign(address(name), init));
+  const bucket = `${endpoint(config.accountId)}/${config.bucket}`;
+  const ask = async (url: string, init?: RequestInit) =>
+    send(await client.sign(url, init));
+  const request = (name: string, init?: RequestInit) =>
+    ask(`${bucket}/${FOLDER}${name}`, init);
 
   return {
     async put(name: string, bytes: Uint8Array<ArrayBuffer>) {
@@ -54,6 +83,33 @@ export function createStorage(
     /* a player asks for one stretch of a track at a time */
     get: (name: string, range?: string) =>
       request(name, range ? { headers: { range } } : undefined),
+    /* every upload in the bucket, a thousand at a time */
+    async list() {
+      const files: StoredFile[] = [];
+      let next: string | undefined;
+      do {
+        const query = new URLSearchParams({
+          "list-type": "2",
+          prefix: FOLDER,
+        });
+        if (next) query.set("continuation-token", next);
+        const response = await ask(`${bucket}?${query}`);
+        if (!response.ok) {
+          throw new Error(`R2 refused to list the files (${response.status}).`);
+        }
+        const page = readListing(await response.text());
+        files.push(...page.files);
+        next = page.next;
+      } while (next);
+      return files;
+    },
+    async remove(name: string) {
+      if (!isMediaName(name)) throw new Error("That is not an uploaded file.");
+      const response = await request(name, { method: "DELETE" });
+      if (!response.ok) {
+        throw new Error(`R2 refused to delete the file (${response.status}).`);
+      }
+    },
   };
 }
 

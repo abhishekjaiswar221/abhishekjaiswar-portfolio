@@ -173,3 +173,64 @@ describe("serveMedia", () => {
     expect((await serveMedia(null, "a.webp")).status).toBe(404);
   });
 });
+
+describe("clearing out", () => {
+  const entry = (key: string, size = 10) =>
+    `<Contents><Key>${key}</Key><LastModified>2026-11-01T10:00:00.000Z</LastModified><Size>${size}</Size></Contents>`;
+  const listing = (entries: string, next?: string) =>
+    new Response(
+      `<?xml version="1.0"?><ListBucketResult><IsTruncated>${Boolean(next)}</IsTruncated>${next ? `<NextContinuationToken>${next}</NextContinuationToken>` : ""}${entries}</ListBucketResult>`,
+    );
+
+  it("lists every upload, page by page, and nothing else", async () => {
+    const pages = [
+      listing(entry("uploads/one.webp", 120), "abc="),
+      listing(
+        entry("uploads/two.mp3") +
+          entry("uploads/notes.txt") +
+          entry("uploads/deeper/three.webp"),
+      ),
+    ];
+    const { asked, storage } = r2(() => pages.shift()!);
+    const files = await storage.list();
+    expect(files.map((file) => file.name)).toEqual(["one.webp", "two.mp3"]);
+    expect(files[0]).toEqual({
+      name: "one.webp",
+      size: 120,
+      uploaded: new Date("2026-11-01T10:00:00.000Z"),
+    });
+    const [first, second] = asked.map((request) => new URL(request.url));
+    expect(first?.pathname).toBe("/bucket");
+    expect(first?.searchParams.get("prefix")).toBe("uploads/");
+    expect(second?.searchParams.get("continuation-token")).toBe("abc=");
+  });
+
+  it("fails rather than guess at a list it cannot read", async () => {
+    for (const response of [
+      new Response("no", { status: 403 }),
+      new Response("<html></html>"),
+      new Response(
+        "<ListBucketResult><IsTruncated>true</IsTruncated></ListBucketResult>",
+      ),
+    ]) {
+      await expect(r2(() => response).storage.list()).rejects.toThrow();
+    }
+  });
+
+  it("deletes one upload", async () => {
+    const { asked, storage } = r2(() => new Response(null, { status: 204 }));
+    await storage.remove("one.webp");
+    expect(asked[0]?.method).toBe("DELETE");
+    expect(asked[0]?.url).toBe(
+      "https://account.r2.cloudflarestorage.com/bucket/uploads/one.webp",
+    );
+  });
+
+  it("deletes nothing outside the uploads, and says when R2 refuses", async () => {
+    const outside = r2(() => new Response(null, { status: 204 }));
+    await expect(outside.storage.remove("../one.webp")).rejects.toThrow();
+    expect(outside.asked).toHaveLength(0);
+    const refused = r2(() => new Response("no", { status: 403 }));
+    await expect(refused.storage.remove("one.webp")).rejects.toThrow("403");
+  });
+});

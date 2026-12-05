@@ -35,10 +35,13 @@ export const navigation = (unread: number): NavSection[] => [
   })),
   {
     title: "Settings",
-    links: settingForms.map((setting) => ({
-      href: `/settings/${setting.slug}`,
-      label: setting.title,
-    })),
+    links: [
+      ...settingForms.map((setting) => ({
+        href: `/settings/${setting.slug}`,
+        label: setting.title,
+      })),
+      { href: "/files", label: "Unused files" },
+    ],
   },
 ];
 

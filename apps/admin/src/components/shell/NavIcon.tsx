@@ -6,6 +6,7 @@ import {
   BriefcaseIcon,
   CalendarRangeIcon,
   FileIcon,
+  FileXIcon,
   FolderKanbanIcon,
   FootprintsIcon,
   GitCommitHorizontalIcon,
@@ -50,6 +51,7 @@ const icons: Record<string, [LucideIcon, string]> = {
   "/settings/running": [FootprintsIcon, "text-tone-settings"],
   "/settings/github": [GitCommitHorizontalIcon, "text-tone-settings"],
   "/settings/timeline": [CalendarRangeIcon, "text-tone-settings"],
+  "/files": [FileXIcon, "text-tone-settings"],
 };
 
 export function NavIcon({
