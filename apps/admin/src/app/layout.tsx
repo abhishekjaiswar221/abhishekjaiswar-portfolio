@@ -1,5 +1,8 @@
+import { siteIcons } from "@repo/storage/icons";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
+import { connection } from "next/server";
+import { getAvatar } from "@/lib/profile";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -10,10 +13,16 @@ const bricolage = Bricolage_Grotesque({
   axes: ["opsz"],
 });
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: { default: "Admin · abhishek jaiswar", template: "%s · Admin" },
   robots: { index: false, follow: false },
 };
+
+/* the icons follow the profile picture; a build has no database to ask */
+export async function generateMetadata(): Promise<Metadata> {
+  await connection();
+  return { ...metadata, icons: siteIcons(await getAvatar()) };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

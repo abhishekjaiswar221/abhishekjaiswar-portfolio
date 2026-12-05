@@ -1,7 +1,7 @@
 "use client";
 
 /* Uploads the profile picture: cut to a square in the browser, along with the
-   small PNG the site uses as its icon. */
+   small square and round PNGs used as icons. */
 import { uploadPortrait } from "@/lib/content/portrait-action";
 import { ICON_EDGE, PORTRAIT_EDGE, prepareSquare } from "@/lib/prepare-image";
 import { UploadButton } from "./UploadButton";
@@ -9,6 +9,10 @@ import { UploadButton } from "./UploadButton";
 async function send(data: FormData) {
   const picture = data.get("file") as File;
   data.set("icon", await prepareSquare(picture, ICON_EDGE, "image/png"));
+  data.set(
+    "roundIcon",
+    await prepareSquare(picture, ICON_EDGE, "image/png", { round: true }),
+  );
   return uploadPortrait(data);
 }
 

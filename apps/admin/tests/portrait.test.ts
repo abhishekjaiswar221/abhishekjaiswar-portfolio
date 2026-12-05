@@ -16,16 +16,17 @@ const icon = () =>
   );
 
 describe("storing the profile picture", () => {
-  test("keeps the two under one name", async () => {
+  test("keeps the three under one name", async () => {
     const put = vi.fn(async (name: string) => void name);
 
-    const result = await storePortrait({ put }, webp(), icon());
+    const result = await storePortrait({ put }, webp(), icon(), icon());
 
     const names = put.mock.calls.map(([name]) => name);
-    expect(names).toHaveLength(2);
+    expect(names).toHaveLength(3);
     expect(names.every(isMediaName)).toBe(true);
-    expect(names[0]).toBe(names[1]!.replace(/webp$/, "png"));
-    expect(result).toEqual({ path: `${MEDIA_PATH}${names[1]}` });
+    expect(names[0]).toBe(names[2]!.replace(/\.webp$/, ".png"));
+    expect(names[1]).toBe(names[2]!.replace(/\.webp$/, "-round.png"));
+    expect(result).toEqual({ path: `${MEDIA_PATH}${names[2]}` });
   });
 
   test.each([
@@ -36,7 +37,7 @@ describe("storing the profile picture", () => {
   ])("stores nothing when %s", async (_, picture, small) => {
     const put = vi.fn(async () => {});
 
-    const result = await storePortrait({ put }, picture, small);
+    const result = await storePortrait({ put }, picture, small, icon());
 
     expect(result).toHaveProperty("problem");
     expect(put).not.toHaveBeenCalled();

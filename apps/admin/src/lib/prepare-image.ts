@@ -65,12 +65,14 @@ export function middleSquare(width: number, height: number) {
 }
 
 /* The middle of a picture as a square of the given type. A WebP is never made
-   larger than its source; an icon is always the size asked for. Throws an Error
+   larger than its source; an icon is always the size asked for. `round` leaves
+   the corners clear, which only a PNG here is asked to do. Throws an Error
    whose message can be shown. */
 export async function prepareSquare(
   file: File,
   edge: number,
   type: "image/webp" | "image/png",
+  { round = false } = {},
 ): Promise<File> {
   const picture = await createImageBitmap(file).catch(() => {
     throw new Error("That file can't be read as a picture.");
@@ -82,6 +84,11 @@ export async function prepareSquare(
     canvas.width = size;
     canvas.height = size;
     const context = canvas.getContext("2d");
+    if (round && context) {
+      context.beginPath();
+      context.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      context.clip();
+    }
     context?.drawImage(
       picture,
       from.x,

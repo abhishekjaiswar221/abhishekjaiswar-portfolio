@@ -6,5 +6,10 @@ import { storePortrait } from "./portrait";
 
 export async function uploadPortrait(data: FormData) {
   await requireAdmin();
-  return storePortrait(storageFromEnv(), data.get("file"), data.get("icon"));
+  return storePortrait(
+    storageFromEnv(),
+    data.get("file"),
+    data.get("icon"),
+    data.get("roundIcon"),
+  );
 }

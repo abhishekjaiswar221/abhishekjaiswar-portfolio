@@ -1,3 +1,4 @@
+import { siteIcons } from "@repo/storage/icons";
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Mono } from "next/font/google";
 import { CommandMenu } from "@/components/cmdk/CommandMenu";
@@ -7,7 +8,6 @@ import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/nav/Nav";
 import { NowPlaying } from "@/components/player/NowPlaying";
 import { getSettings, getSocials } from "@/lib/data";
-import { siteIcons } from "@/lib/icons";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 import { identity } from "@/lib/structured-data";
 import { shareImages } from "@/lib/share-image";

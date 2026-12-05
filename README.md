@@ -215,7 +215,7 @@ Sign in to the admin. Ctrl+S saves, Ctrl+K jumps to a screen.
 
 **Sections.** Settings, Sections hides the off-screen section, the running chart, the listening card or the globe and keeps their content. Hiding the listening card also drops the now playing line from the tickets.
 
-**Images and music.** Uploads are available for project screenshots, company logos, photos, globe pin photos, pictures in notes, the profile picture under Settings, Profile picture (which also becomes the site's icon), and the track under Settings, Listening. Pictures become WebP (up to 5 MB); music is an MP3 (up to 15 MB). A logo's width and height are set by hand.
+**Images and music.** Uploads are available for project screenshots, company logos, photos, globe pin photos, pictures in notes, the profile picture under Settings, Profile picture (which also shows in the admin and becomes both apps' icons, round in the tab), and the track under Settings, Listening. Pictures become WebP (up to 5 MB); music is an MP3 (up to 15 MB). A logo's width and height are set by hand.
 
 **Old uploads.** Replacing or deleting something leaves its file in the bucket. Unused files, under Settings, lists the uploads that nothing in the database refers to, and deletes the ones you tick. Uploads from the last day are left out. Deleting can't be undone, and “unused” is judged by the database this admin is connected to: don't delete from here if another database shares the bucket. If the admin said the site is behind, save any entry first, so no page still shows an old file.
 

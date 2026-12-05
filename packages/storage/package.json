@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./media": "./src/media.ts"
+    "./media": "./src/media.ts",
+    "./icons": "./src/icons.ts"
   },
   "scripts": {
     "test": "vitest run",

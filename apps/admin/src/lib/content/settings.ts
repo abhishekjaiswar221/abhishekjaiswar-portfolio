@@ -106,7 +106,7 @@ export const settingForms: SettingForm[] = [
     key: "avatar",
     slug: "avatar",
     title: "Profile picture",
-    place: "The circle on the links page, and the site's icons",
+    place: "The circle on the links page, this admin, and the icons of both",
     schema: avatarSchema,
     initial: AVATAR_DEFAULTS,
     fields: [
@@ -115,7 +115,7 @@ export const settingForms: SettingForm[] = [
         label: "Picture",
         kind: "portrait",
         optional: true,
-        help: "An upload is cut to a square from the middle and also becomes the site's tab and home-screen icon. A typed address changes only the links page.",
+        help: "An upload is cut to a square from the middle. It also shows in this admin and becomes the tab icon, cut to a circle, and the home-screen icon of both apps. A typed address makes no icons.",
       },
       {
         name: "show",

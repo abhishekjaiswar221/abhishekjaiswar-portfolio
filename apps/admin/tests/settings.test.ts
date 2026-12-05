@@ -144,6 +144,15 @@ describe("saving a setting", () => {
       "icon",
       "/media/portrait-abc123.png",
     );
+    expect(uploaded?.value).not.toHaveProperty("tabIcon");
+
+    const newer = { photo: "/media/avatar-abc123.webp", show: "photo" };
+    await saveSettings("avatar", {}, form(newer));
+    const round = await getSetting(testDb.db, "avatar");
+    expect(round?.value).toHaveProperty(
+      "tabIcon",
+      "/media/avatar-abc123-round.png",
+    );
 
     const address = { photo: "/img/me.webp", show: "photo" };
     await saveSettings("avatar", {}, form(address));

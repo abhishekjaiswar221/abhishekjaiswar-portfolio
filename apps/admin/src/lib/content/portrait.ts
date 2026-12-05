@@ -1,5 +1,5 @@
-/* Checks and stores the profile picture with the PNG icon made from it. The two
-   share a name, which is how the settings schema finds the icon again. */
+/* Checks and stores the profile picture with the PNG icons made from it. They
+   share a name, which is how the settings schema finds the icons again. */
 import type { Storage } from "@repo/storage";
 import {
   isPng,
@@ -20,6 +20,7 @@ export async function storePortrait(
   storage: Pick<Storage, "put"> | null,
   file: unknown,
   icon: unknown,
+  roundIcon: unknown,
 ): Promise<Upload> {
   if (!storage) {
     return {
@@ -29,13 +30,22 @@ export async function storePortrait(
   }
   const picture = await bytesOf(file);
   const small = await bytesOf(icon);
-  if (!picture || !small || !isWebp(picture) || !isPng(small)) {
+  const round = await bytesOf(roundIcon);
+  if (
+    !picture ||
+    !small ||
+    !round ||
+    !isWebp(picture) ||
+    !isPng(small) ||
+    !isPng(round)
+  ) {
     return { problem: "That picture could not be saved. Choose it again." };
   }
   const name = mediaName(PORTRAIT_NAME);
   try {
-    /* the icon first, so the picture's address never points at a missing one */
-    await storage.put(name.replace(/webp$/, "png"), small);
+    /* the icons first, so the picture's address never points at missing ones */
+    await storage.put(name.replace(/\.webp$/, ".png"), small);
+    await storage.put(name.replace(/\.webp$/, "-round.png"), round);
     await storage.put(name, picture);
   } catch (error) {
     console.error("A profile picture could not be uploaded:", error);

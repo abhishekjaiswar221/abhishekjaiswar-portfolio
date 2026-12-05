@@ -57,21 +57,28 @@ export const siteDetailsSchema = z.object({
   linksBio: text(300),
 });
 
-/* an uploaded profile picture, which has an icon beside it. A typed address has
-   none, and the site keeps its usual icons. */
-const PORTRAIT = /^\/media\/portrait-[a-z0-9]+\.webp$/;
+/* an uploaded profile picture, which has icons beside it: a square one, and for
+   `avatar` uploads a round one too. A typed address has none, and the usual
+   icons stay. */
+const PORTRAIT = /^\/media\/(portrait|avatar)-[a-z0-9]+\.webp$/;
 
 export const avatarSchema = z
   .object({
     photo: optionalWebpImage(),
     show: z.enum(["photo", "initials"], "Choose one of the two."),
   })
-  .transform(({ photo, show }) => ({
-    ...(photo && { photo }),
-    ...(photo &&
-      PORTRAIT.test(photo) && { icon: photo.replace(/webp$/, "png") }),
-    show,
-  }));
+  .transform(({ photo, show }) => {
+    const uploaded = photo?.match(PORTRAIT)?.[1];
+    return {
+      ...(photo && { photo }),
+      ...(photo && uploaded && { icon: photo.replace(/\.webp$/, ".png") }),
+      ...(photo &&
+        uploaded === "avatar" && {
+          tabIcon: photo.replace(/\.webp$/, "-round.png"),
+        }),
+      show,
+    };
+  });
 
 export const listeningSchema = z
   .object({ track: text(120), artist: text(120), audio: optionalMp3() })
