@@ -1,14 +1,17 @@
 /* Hurdle runner, ported from design/js/game.js. A stick runner on a track
    jumps the hurdles; the score is distance in metres, and the run is won at
-   the finish line, one lap of a running track. It never starts on its own, and all state lives here, outside React, so frames never re-render. */
+   a 5K finish line. It never starts on its own, and all state lives here, outside React, so frames never re-render. */
 import { prefersReducedMotion } from "@/lib/reveal";
 
 const KEY = "fn-best";
 /* tall enough that the runner's head stays inside at the top of a jump */
 const H = 160;
 const GROUND = 132;
-const RX = 56;
-const FINISH_M = 400;
+/* the runner stands mid-track, but on a narrow one moves back so there is
+   still this much room to see a hurdle coming */
+const AHEAD = 360;
+const EDGE = 56;
+const FINISH_M = 5000;
 /* the track is drawn at 10 pixels a metre */
 const FINISH = FINISH_M * 10;
 /* clear ground between the last hurdle and the line */
@@ -16,6 +19,8 @@ const RUN_IN = 160;
 const FONT = '12px "DM Mono", monospace';
 /* pixels a 60Hz frame: past this a hurdle can't be reacted to */
 const MAX_SPEED = 8;
+/* frames between hurdles at the least; a jump lasts about 30 */
+const MIN_GAP = 48;
 /* a press still meant as a jump mustn't wipe the result of a fall */
 const RESTART_MS = 600;
 
@@ -30,7 +35,7 @@ export type GameHooks = {
 function readBest() {
   try {
     const v = parseInt(localStorage.getItem(KEY) ?? "", 10);
-    /* a best from when the run had no end is held to the lap */
+    /* a best from when the run had no end is held to the finish */
     return Number.isFinite(v) && v > 0 ? Math.min(v, FINISH_M) : 0;
   } catch {
     return 0;
@@ -48,6 +53,8 @@ function saveBest(v: number) {
 export class HurdleGame {
   private raf = 0;
   private W = 600;
+  /* where the runner stands */
+  private rx = EDGE;
   private C: Colors = {
     ink: "#191817",
     muted: "#6B665E",
@@ -100,11 +107,15 @@ export class HurdleGame {
     this.canvas.style.width = `${this.W}px`;
     this.canvas.style.height = `${H}px`;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const rx = Math.round(Math.max(EDGE, Math.min(this.W / 2, this.W - AHEAD)));
+    /* hurdles already on the track keep their distance from the runner */
+    for (const o of this.obs) o.x += rx - this.rx;
+    this.rx = rx;
     this.draw();
   }
 
   private paintScore() {
-    this.hooks.onScore(`${this.score} m · best ${this.best} m`);
+    this.hooks.onScore(`${this.score} of ${FINISH_M} m · best ${this.best} m`);
   }
 
   private runner(x: number, groundY: number, phase: number, fallen: boolean) {
@@ -165,8 +176,9 @@ export class HurdleGame {
   }
 
   /* time on the track in 60Hz frames, so pauses don't count */
-  private seconds() {
-    return (this.t / 60).toFixed(1);
+  private time() {
+    const s = Math.round(this.t / 60);
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   }
 
   private draw() {
@@ -183,20 +195,20 @@ export class HurdleGame {
     ctx.font = FONT;
     const step = 120;
     /* marks are measured from the runner, so they agree with the score */
-    for (let x = ((RX - this.dist) % step) - step; x < W; x += step) {
-      const m = Math.round((this.dist + x - RX) / 10);
+    for (let x = ((this.rx - this.dist) % step) - step; x < W; x += step) {
+      const m = Math.round((this.dist + x - this.rx) / 10);
       /* the marks stop short of the line, which has its own name */
-      if (m < 0 || m > FINISH_M - 8) continue;
+      if (m < 0 || m > FINISH_M - 12) continue;
       ctx.fillRect(Math.round(x), GROUND + 4, 14, 2);
       ctx.fillText(`${m} m`, Math.round(x) + 2, GROUND + 20);
     }
     /* drawn a little back, so the winner stands clear of it */
-    const line = RX - 24 + FINISH - this.dist;
+    const line = this.rx - 24 + FINISH - this.dist;
     if (line < W) this.finishLine(line);
     this.obs.forEach((o) => this.hurdle(o));
     const still = !this.running || prefersReducedMotion();
     this.runner(
-      RX,
+      this.rx,
       GROUND - this.y,
       still ? 0 : Math.floor(this.t / 6) % 2,
       this.over && !this.won,
@@ -204,7 +216,7 @@ export class HurdleGame {
     if (this.running) return;
     ctx.fillStyle = this.C.ink;
     const msg = this.over
-      ? `${this.won ? `finished ${FINISH_M} m in ${this.seconds()} s` : `fell at ${this.score} m`} · space or tap to go again`
+      ? `${this.won ? `finished ${FINISH_M} m in ${this.time()}` : `fell at ${this.score} m`} · space or tap to go again`
       : this.t
         ? "paused · space or tap to resume"
         : "space or tap to start running";
@@ -212,10 +224,10 @@ export class HurdleGame {
       ctx.measureText(msg).width > W - 16 ? msg.split(" · ") : [msg];
     lines.forEach((line, i) => {
       const w = ctx.measureText(line).width;
-      const x = Math.max(
-        8,
-        Math.min(Math.max(RX + 30, W / 2 - w / 2), W - 8 - w),
-      );
+      /* centred, or beside a runner who is paused mid-jump up there */
+      const beside = this.rx + 20;
+      const x =
+        this.y > 0 && beside + w <= W - 8 ? beside : Math.max(8, W / 2 - w / 2);
       ctx.fillText(line, x, 34 - (lines.length - 1 - i) * 18);
     });
   }
@@ -256,24 +268,27 @@ export class HurdleGame {
     if (this.y === 0) this.vy = 0;
     this.next -= k;
     /* a new hurdle starts off screen; none so late that it crowds the line */
-    const place = this.dist + this.W + 10 - RX;
+    const place = this.dist + this.W + 10 - this.rx;
     if (this.next <= 0 && place < FINISH - RUN_IN) {
       this.obs.push({
         x: this.W + 10,
         w: 12,
         h: 18 + Math.round(Math.random() * 10),
       });
-      this.next =
+      this.next = Math.max(
+        MIN_GAP,
         60 +
-        Math.round(Math.random() * 60) -
-        Math.min(25, Math.floor(this.score / 20));
+          Math.round(Math.random() * 60) -
+          Math.min(25, Math.floor(this.score / 20)),
+      );
     }
     for (const o of this.obs) o.x -= this.speed * k;
     this.obs = this.obs.filter((o) => o.x > -30);
     /* collision: the runner's feet against the hurdle's bar and posts */
     const feet = GROUND - this.y;
     return this.obs.some(
-      (o) => RX + 6 > o.x && RX - 6 < o.x + o.w && feet > GROUND - o.h + 2,
+      (o) =>
+        this.rx + 6 > o.x && this.rx - 6 < o.x + o.w && feet > GROUND - o.h + 2,
     );
   }
 
@@ -333,7 +348,7 @@ export class HurdleGame {
     this.paintScore();
     this.hooks.onAnnounce(
       won
-        ? `Finished ${FINISH_M} metres in ${this.seconds()} seconds.`
+        ? `Finished ${FINISH_M} metres in ${this.time()}.`
         : `Fell at ${this.score} metres. Best ${this.best} metres.`,
     );
     this.draw();
