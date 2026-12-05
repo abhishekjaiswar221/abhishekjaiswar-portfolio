@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getWrittenNotes } from "@/lib/data";
+import { getLastChanges, getWrittenNotes } from "@/lib/data";
 import { siteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -7,10 +7,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   /* a sitemap needs whole addresses */
   if (!site) return [];
   const at = (path: string) => new URL(path, site).href;
-  const notes = await getWrittenNotes();
+  const [notes, changed] = await Promise.all([
+    getWrittenNotes(),
+    getLastChanges(),
+  ]);
   return [
-    ...["/", "/projects", "/notes", "/links"].map((path) => ({
+    ...(["/", "/projects", "/notes", "/links"] as const).map((path) => ({
       url: at(path),
+      lastModified: changed[path],
     })),
     ...notes.map((note) => ({
       url: at(`/notes/${note.slug}`),

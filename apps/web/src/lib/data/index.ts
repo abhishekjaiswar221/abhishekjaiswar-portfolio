@@ -37,6 +37,12 @@ export const getWatching = reader(query.listWatching, []);
 export const getPins = reader(query.listPins, []);
 export const getNotes = reader(query.listNotes, []);
 export const getWrittenNotes = reader(query.listWrittenNotes, []);
+export const getLastChanges = reader(query.lastChanges, {
+  "/": undefined,
+  "/projects": undefined,
+  "/notes": undefined,
+  "/links": undefined,
+});
 export const getNote = cache((slug: string) =>
   orEmpty(() => query.findNote(getDb(), slug), undefined),
 );

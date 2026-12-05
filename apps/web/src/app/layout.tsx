@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Mono } from "next/font/google";
 import { CommandMenu } from "@/components/cmdk/CommandMenu";
+import { JsonLd } from "@/components/JsonLd";
 import { Footer } from "@/components/footer/Footer";
 import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/nav/Nav";
 import { NowPlaying } from "@/components/player/NowPlaying";
 import { getSettings, getSocials } from "@/lib/data";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
+import { identity } from "@/lib/structured-data";
 import { shareImages } from "@/lib/share-image";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -29,11 +32,10 @@ export const metadata: Metadata = {
       "Abhishek Jaiswar · I make real products for people with big ideas",
     template: "%s · Abhishek Jaiswar",
   },
-  description:
-    "Developer from India. I build products for founders, ship my own things, and write down what I learn. Fixed price in ₹.",
+  description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
-    siteName: "Abhishek Jaiswar",
+    siteName: SITE_NAME,
     images: shareImages,
   },
   twitter: { card: "summary_large_image", images: shareImages },
@@ -52,6 +54,7 @@ const headScript = `(function(){var d=document.documentElement;d.classList.add("
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [socials, { site }] = await Promise.all([getSocials(), getSettings()]);
+  const address = siteUrl();
 
   return (
     <html
@@ -67,6 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <JsonLd data={address && identity(address, socials)} />
         <Nav />
         <main id="main">{children}</main>
         <Footer />

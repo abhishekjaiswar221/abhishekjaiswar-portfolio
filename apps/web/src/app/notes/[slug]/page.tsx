@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { NoteBody } from "@/components/notes/NoteBody";
-import { getNote, getNotes } from "@/lib/data";
+import { getNote, getNotes, getWrittenNotes } from "@/lib/data";
 import { formatNoteDate } from "@/lib/format";
 import { nextNote } from "@/lib/notes";
+import { canonical } from "@/lib/seo";
 import { shareImages } from "@/lib/share-image";
+import { siteUrl } from "@/lib/site-url";
+import { article } from "@/lib/structured-data";
 
 /* The published notes are rendered at build time. One published later is
    rendered when first asked for, and any other address is a 404. */
@@ -22,6 +26,7 @@ export async function generateMetadata({
   return {
     title: note.title,
     description: note.summary,
+    alternates: canonical(`/notes/${slug}`),
     openGraph: {
       type: "article",
       title: `${note.title} · Abhishek Jaiswar`,
@@ -39,11 +44,21 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
   const note = await getNote(slug);
   if (!note) notFound();
   const next = nextNote(await getNotes(), slug);
+  const address = siteUrl();
+  const written = await getWrittenNotes();
+  const structured =
+    address && note.body
+      ? article(address, note, {
+          image: shareImages[0]!.url,
+          updatedAt: written.find((n) => n.slug === slug)?.updatedAt,
+        })
+      : undefined;
   /* the arrow stays on the same line as the title's last word */
   const lastWord = next ? next.title.lastIndexOf(" ") + 1 : 0;
 
   return (
     <article className="post">
+      <JsonLd data={structured} />
       <div className="wrap post-col">
         <Link className="link-mono" href="/notes">
           ← all notes

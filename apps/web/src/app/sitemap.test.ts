@@ -3,6 +3,7 @@ import robots from "./robots";
 import sitemap from "./sitemap";
 
 vi.mock("@/lib/data", () => ({
+  getLastChanges: async () => ({ "/": new Date("2026-11-03") }),
   getWrittenNotes: async () => [
     { slug: "a-note", updatedAt: new Date("2026-11-02") },
   ],
@@ -23,6 +24,7 @@ describe("sitemap and robots", () => {
       "https://example.workers.dev/links",
       "https://example.workers.dev/notes/a-note",
     ]);
+    expect(entries[0]?.lastModified).toEqual(new Date("2026-11-03"));
     expect(robots().sitemap).toBe("https://example.workers.dev/sitemap.xml");
   });
 

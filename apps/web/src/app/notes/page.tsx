@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { PostList } from "@/components/notes/PostList";
 import { PageHead } from "@/components/PageHead";
 import { getNotes } from "@/lib/data";
+import { canonical } from "@/lib/seo";
 import { shareImages } from "@/lib/share-image";
+import { siteUrl } from "@/lib/site-url";
+import { noteList } from "@/lib/structured-data";
 
 const description =
   "The notebook: process, engineering, pricing, and what running and travel taught me about building.";
@@ -10,6 +14,7 @@ const description =
 export const metadata: Metadata = {
   title: "Notes",
   description,
+  alternates: canonical("/notes"),
   openGraph: {
     title: "Notes · Abhishek Jaiswar",
     description,
@@ -19,9 +24,11 @@ export const metadata: Metadata = {
 
 export default async function NotesPage() {
   const notes = await getNotes();
+  const address = siteUrl();
 
   return (
     <>
+      <JsonLd data={address && noteList(address)} />
       <PageHead
         title={
           <>

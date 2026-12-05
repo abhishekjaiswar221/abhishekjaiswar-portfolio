@@ -33,6 +33,13 @@ afterAll(() => test.close());
 const newestFirst = [...notes].sort((a, b) => b.date.localeCompare(a.date));
 
 describe("queries", () => {
+  it("dates each main page by its own content", async () => {
+    const changed = await query.lastChanges(test.db);
+    for (const path of ["/", "/projects", "/notes", "/links"] as const) {
+      expect(changed[path]).toBeInstanceOf(Date);
+    }
+  });
+
   it("returns the ordered lists as they were written", async () => {
     const { db } = test;
     expect(await query.listSocials(db)).toEqual(socials);

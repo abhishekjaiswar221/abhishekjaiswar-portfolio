@@ -219,6 +219,56 @@ export function listWrittenNotes(db: Database) {
     .orderBy(desc(t.date), desc(t.id));
 }
 
+/* When the content of each main page was last saved, for the sitemap. A row
+   that was deleted leaves no trace, and GitHub's changes aren't counted. */
+export async function lastChanges(db: Database) {
+  const newest = async (t: typeof table.settings | typeof table.socials) => {
+    const [row] = await db
+      .select({ at: t.updatedAt })
+      .from(t)
+      .orderBy(desc(t.updatedAt))
+      .limit(1);
+    return row?.at;
+  };
+  /* every content table has the same column; the type names two of them */
+  const of = (t: object) => newest(t as typeof table.socials);
+  const latest = (dates: (Date | undefined)[]) =>
+    dates.reduce<Date | undefined>(
+      (a, b) => (b && (!a || b > a) ? b : a),
+      undefined,
+    );
+  const [written] = await db
+    .select({ at: table.notes.updatedAt })
+    .from(table.notes)
+    .where(published)
+    .orderBy(desc(table.notes.updatedAt))
+    .limit(1);
+  const [settings, socials, links, repos, ...home] = await Promise.all(
+    [
+      table.settings,
+      table.socials,
+      table.links,
+      table.repos,
+      table.projects,
+      table.products,
+      table.services,
+      table.processSteps,
+      table.testimonials,
+      table.jobs,
+      table.tools,
+      table.photos,
+      table.watching,
+      table.pins,
+    ].map(of),
+  );
+  return {
+    "/": latest([settings, socials, written?.at, ...home]),
+    "/projects": repos,
+    "/notes": written?.at,
+    "/links": latest([settings, socials, links]),
+  };
+}
+
 export async function findNote(
   db: Database,
   slug: string,

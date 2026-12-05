@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Ticket } from "@/components/Ticket";
 import { getLinkRows, getSettings, getSocials } from "@/lib/data";
 import type { LinkRow } from "@/lib/data/types";
+import { canonical } from "@/lib/seo";
 import { shareImages } from "@/lib/share-image";
 
 const description =
@@ -11,6 +12,7 @@ const description =
 export const metadata: Metadata = {
   title: "Links",
   description,
+  alternates: canonical("/links"),
   openGraph: {
     title: "Links · Abhishek Jaiswar",
     description,
