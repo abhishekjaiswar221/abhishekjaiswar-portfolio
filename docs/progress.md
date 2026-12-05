@@ -21,9 +21,15 @@ The seed stays, to try the site with every section filled: `pnpm --filter @repo/
 | Notes: pictures in the body        | Added with the button beside the editor      |
 | Settings, Listening: music         | An MP3                                       |
 
-An upload goes to R2 and changes only that entry. The seed picture stays in the repo, and a replaced upload stays in the bucket.
+An upload goes to R2 and changes only that entry. The seed picture stays in the repo, and a replaced upload stays in the bucket until it is [cleared out](#unused-files).
 
 Checked with typecheck, lint, tests, builds against a throwaway database with and without tables, the built empty site in the browser, and the live site's pictures after the move.
+
+## Unused files
+
+Added on 2026-12-05: the admin's Settings, Unused files screen lists uploads that nothing in the database refers to, and deletes the ticked ones after a confirmation. It reads every table, leaves out uploads from the last day, checks again at the moment of deleting, deletes nothing if the bucket or database can't be read, and warns when the database uses none of the files. It judges only by the database it is connected to.
+
+Checked with typecheck, lint, tests and, in the browser, a throwaway copy with a local database and a folder in place of the bucket. It has not been tried against the real bucket.
 
 ## GitHub activity
 
@@ -106,7 +112,7 @@ The preview page was temporary and has been removed. None of the admin changes h
 - [ ] The running week from Strava, booking with Cal.com
 - [ ] [Deploy to Cloudflare](#5-deploy)
 - [ ] Browser tests and a CI workflow
-- [ ] Clean up replaced images in the bucket, if it ever matters
+- [x] Clean up replaced images in the bucket (Settings, Unused files)
 
 ## Summary
 
@@ -258,7 +264,7 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 
 Each kind of content has one description in `src/lib/content/resources` and one Zod schema in `packages/validators`; the list and form screens are built from those.
 
-Replaced or deleted images stay in the bucket. In the sidebar, the browser's Back button leaves without asking about unsaved changes.
+Replaced or deleted images stay in the bucket until cleared out from Unused files. In the sidebar, the browser's Back button leaves without asking about unsaved changes.
 
 ### First-time setup
 

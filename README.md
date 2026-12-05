@@ -207,8 +207,11 @@ Sign in to the admin. Ctrl+S saves, Ctrl+K jumps to a screen.
 | Social links, Links page     | footer, contact and `/links`                             |
 | Messages                     | enquiries from the contact form                          |
 | Settings                     | hero, footer and email, music, running, timeline, GitHub |
+| Unused files                 | nothing; clears old uploads from storage                 |
 
-**Images and music.** Uploads are available for project screenshots, company logos, photos, globe pin photos, pictures in notes, and the track under Settings, Listening. Pictures become WebP (up to 5 MB); music is an MP3 (up to 15 MB). A logo's width and height are set by hand. Replaced files stay in the bucket.
+**Images and music.** Uploads are available for project screenshots, company logos, photos, globe pin photos, pictures in notes, and the track under Settings, Listening. Pictures become WebP (up to 5 MB); music is an MP3 (up to 15 MB). A logo's width and height are set by hand.
+
+**Old uploads.** Replacing or deleting something leaves its file in the bucket. Unused files, under Settings, lists the uploads that nothing in the database refers to, and deletes the ones you tick. Uploads from the last day are left out. Deleting can't be undone, and “unused” is judged by the database this admin is connected to: don't delete from here if another database shares the bucket. If the admin said the site is behind, save any entry first, so no page still shows an old file.
 
 **GitHub.** Settings, GitHub shows or hides the activity section and each block, turns the repo list off, and leaves named repos out. Give a repo the topic `client`, `product` or `tool` on GitHub to file it under that filter.
 
