@@ -209,6 +209,10 @@ Sign in to the admin. Ctrl+S saves, Ctrl+K jumps to a screen.
 | Settings                     | hero, footer and email, music, running, timeline, GitHub |
 | Unused files                 | nothing; clears old uploads from storage                 |
 
+**Order.** Drag a row by its handle in any list you order by hand.
+
+**On and off.** The switch in each list's **On site** column takes an entry off the site and keeps it in the admin. Notes use draft and published instead. A switched-off entry under Repos no longer stands in for the GitHub repo of the same name, so that repo shows again; to hide a GitHub repo, use Settings, GitHub.
+
 **Images and music.** Uploads are available for project screenshots, company logos, photos, globe pin photos, pictures in notes, and the track under Settings, Listening. Pictures become WebP (up to 5 MB); music is an MP3 (up to 15 MB). A logo's width and height are set by hand.
 
 **Old uploads.** Replacing or deleting something leaves its file in the bucket. Unused files, under Settings, lists the uploads that nothing in the database refers to, and deletes the ones you tick. Uploads from the last day are left out. Deleting can't be undone, and “unused” is judged by the database this admin is connected to: don't delete from here if another database shares the bucket. If the admin said the site is behind, save any entry first, so no page still shows an old file.
@@ -231,6 +235,7 @@ Sign in to the admin. Ctrl+S saves, Ctrl+K jumps to a screen.
 | ---------------------------------------- | --------------------------------------------------------------------------- |
 | `ENOTFOUND` when reaching the database   | The network's DNS may refuse Neon's addresses. Try `1.1.1.1` and `1.0.0.1`. |
 | "The database has no tables yet"         | `pnpm --filter @repo/db migrate`                                            |
+| `column "active" does not exist`         | The database is behind the code: `pnpm --filter @repo/db migrate`           |
 | `<NAME> is not set`                      | Add it to that app's env file and restart.                                  |
 | Admin says the site is behind            | Check the site is running and both apps share `REVALIDATE_SECRET`.          |
 | Uploaded pictures don't show on the site | Check the web app's four `R2_` settings and restart.                        |

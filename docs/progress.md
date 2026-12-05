@@ -35,7 +35,7 @@ All work is on `dev-v2`. It has been pushed up to `765ee48`; later commits are o
 Counted in the live database on 2026-12-05.
 
 - [ ] **Contact email** (Footer and contact): still `hello@abhishekjaiswar.dev`. With no domain of your own it probably receives nothing, and “Book a 30-min call” goes there too
-- [ ] **Testimonials:** all 3 are invented. Replace them or delete them; an empty section is left out
+- [ ] **Testimonials:** all 3 are invented. Replace them, delete them or switch them off; an empty section is left out
 - [ ] **Projects:** 3 of 4 still use a seed picture, and there are sample `example.com` and `your-handle` links
 - [ ] **Repos:** 11 hand-added entries, many of them samples (8 rows with `your-handle`, 6 with `example.com`). `the-shopping-booth` hides your real repo of that name
 - [ ] **Experience:** all 4 jobs use a seed logo, and 3 mention “Placeholder”
@@ -96,10 +96,10 @@ These are mine to do once you ask.
 | Admin             | GitHub sign-in for one account, all content editable, settings, inbox, search, Ctrl+S, Ctrl+K, unused-file cleanup               |
 | Uploads           | Pictures and music to R2. A project screenshot and a track uploaded from the admin load on the local site                        |
 | Search and AI     | Page titles and descriptions, canonical addresses, structured data, `/llms.txt`, sitemap, robots file, share picture             |
-| Safety and polish | Security headers, own icon for both apps, hand cursor on admin controls                                                          |
+| Safety and polish | Security headers, own icon for both apps, hand cursor on admin controls, on/off switches, drag to reorder                        |
 | Docs and upkeep   | README with setup and operations, seed script, tests, commit and push hooks                                                      |
 
-On 2026-12-05, typecheck, lint, tests (39 validator, 6 database, 18 storage, 63 web, 135 admin with 9 skipped) and both builds passed.
+On 2026-12-05, typecheck, lint, tests (39 validator, 6 database, 18 storage, 67 web, 140 admin with 9 skipped) and both builds passed.
 
 ## Not yet proven
 
@@ -132,6 +132,9 @@ Main features, newest first. `git log` has every commit.
 
 | Commit                | Part             | What it does                                                                       |
 | --------------------- | ---------------- | ---------------------------------------------------------------------------------- |
+| `bb51dca`             | On and off       | Switch entries on and off the site                                                 |
+| `5c5eef2`             | Admin settings   | Settings pages stacked like the list pages                                         |
+| `9dfb164`             | Admin lists      | Lists are put in order by dragging                                                 |
 | `7e831ab`             | Search and AI    | Canonical addresses, structured data, llms.txt, sitemap dates, security headers    |
 | `943751f`             | Icons            | The aj icon for both apps                                                          |
 | `0e30de6`             | Hurdle runner    | A 400 m finish line, after fixing the jump and the speed                           |
@@ -260,6 +263,7 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 ### What it does
 
 - **Content:** add, edit and delete projects, repos, products, services, process steps, testimonials, experience, tools, notes, photos, watching, globe pins, social links and links page rows. Lists ordered by hand are rearranged by dragging a row by its handle.
+- **On and off:** every list but notes has an **On site** switch. A switched-off entry stays in the admin and leaves the site.
 - **Notes:** the body is Markdown, with a preview beside it and a button that adds an image.
 - **Images:** upload one, or type an address. Large pictures are shrunk to 2400 pixels and saved as WebP, up to 5 MB.
 - **Working with lists:** each is a table with a search box. An entry opens in a sidebar and keeps its own address.
