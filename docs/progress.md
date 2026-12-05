@@ -105,7 +105,7 @@ The preview page was temporary and has been removed. None of the admin changes h
 
 - [ ] The running week from Strava, booking with Cal.com
 - [ ] [Deploy to Cloudflare](#5-deploy)
-- [ ] Browser tests, a CI workflow and an up-to-date README
+- [ ] Browser tests and a CI workflow
 - [ ] Clean up replaced images in the bucket, if it ever matters
 
 ## Summary
@@ -366,7 +366,7 @@ Found in a review of the code on 2026-12-01. These are in addition to the steps 
 
 - [ ] **Browser tests:** `apps/web` now has tests for its queries, note rendering and the revalidate route, but there are no browser tests (Playwright was proposed).
 - [ ] **Automatic checks:** there is no CI workflow in the repo, so checks run only through the local commit and push hooks.
-- [ ] **README:** it leaves out `packages/db`, `packages/validators`, `pnpm test` and the settings the web app now needs.
+- [x] **README:** rewritten on 2026-12-05 with setup, settings, commands and troubleshooting.
 - [ ] **Format check:** `pnpm format:check` fails on `AGENTS.md`, `CLAUDE.md`, `commitlint.config.mjs` and both apps' `package.json`. These files have Windows line endings on this PC; with those ignored, Prettier would change nothing.
 
 Typecheck, lint and tests passed during the review. The admin run had 110 tests passed and 9 skipped; a test in `content-resources.test.ts` runs only for kinds of content that reject repeated values. The review did not include a browser check or a connection to the live database.
