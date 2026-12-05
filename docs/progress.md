@@ -4,11 +4,11 @@ As of 2026-12-05
 
 ## Where to resume
 
-The home page has a GitHub activity section, working with live data on this PC. Next: show live repos from GitHub on the projects page.
+The home page's GitHub activity section and the projects page now read live data from GitHub on this PC. Next: tidy the [repo list](#live-repos) in the admin, then the running week from Strava and booking with Cal.com.
 
 ## GitHub activity
 
-Added on 2026-12-05, under your own products: contributions and public repositories, most used languages, a year of days with the longest streak and best day, and recent commits. The admin's Settings, GitHub activity page shows or hides the section and each block, sets the username and the number of commits, and leaves named repos out of languages and commits.
+Added on 2026-12-05, under your own products: contributions and public repositories, most used languages, a year of days with the longest streak and best day, and recent commits. The admin's Settings, GitHub page shows or hides the section and each block, sets the username and the number of commits, and leaves named repos out of languages and commits.
 
 - [x] Make a fine-grained token at github.com/settings/personal-access-tokens with repository access “Public repositories” and no extra permissions
 - [x] Put it in `apps/web/.env.local` as `GITHUB_TOKEN`
@@ -20,6 +20,19 @@ Without a token, or if GitHub rejects it, the section is left out and the build 
 The answer from GitHub is kept for an hour, so the home page is now rebuilt hourly. On Cloudflare that timed rebuild needs OpenNext's revalidation queue.
 
 Checked with typecheck, lint, tests (41 web, 128 admin with 9 skipped), a production build with a rejected token, and a copy of both apps: the section was fed the public GitHub data of 2026-12-05 in place of the token request, and the admin form saved to a throwaway database. With the real token, the section loaded on the local site on 2026-12-05 with no console errors.
+
+## Live repos
+
+The projects page lists every public repo, forks aside, newest push first. The repo named after the account (the profile readme) and empty repos are skipped. Entries under Content, Repos show beside them, for private work; one with the same name as a GitHub repo stands in for it. Settings, GitHub switches the GitHub list off or leaves named repos out, and that list also applies to languages and recent commits. If GitHub can't be read, the page shows the admin entries alone.
+
+A repo sits under “client work”, “products” or “tools” when it has the topic `client`, `product` or `tool` on GitHub. A filter with nothing under it is not offered.
+
+- [ ] Delete the placeholder entries under Repos. `the-shopping-booth` is hiding the real repo of that name
+- [ ] Leave out practice repos under Settings, GitHub
+- [ ] Add the filter topics to the repos on GitHub (none had one on 2026-12-05)
+- [ ] The links page's Quick Quote row points at the products filter: tag a repo `product` or change the row
+
+Checked with typecheck, lint, tests (45 web, 128 admin with 9 skipped) and the local site with the real token: 47 cards, 36 from GitHub and 11 admin entries, on desktop and phone widths. The new admin switch was not tried in a browser.
 
 ## Earlier
 
@@ -71,7 +84,7 @@ The preview page was temporary and has been removed. None of the admin changes h
 
 ### Left to build
 
-- [ ] Live repos from GitHub, the running week from Strava, booking with Cal.com
+- [ ] The running week from Strava, booking with Cal.com
 - [ ] [Deploy to Cloudflare](#5-deploy)
 - [ ] Browser tests, a CI workflow and an up-to-date README
 - [ ] Clean up replaced images in the bucket, if it ever matters
@@ -298,7 +311,7 @@ Spam protection is a hidden field that only scripts fill in, plus limits per hou
 - [x] Upload images from the admin to Cloudflare R2, and let the site load them
 - [ ] In Cloudflare, make a second R2 token with “Object Read only” on the bucket, and put it in `apps/web/.env.local` with the account ID and bucket name (see `.env.example`). Restart both dev servers
 - [ ] Upload one picture from the real admin and check it shows on the site
-- [ ] Show live repos from GitHub on the projects page (the token for the activity section can be reused)
+- [x] Show live repos from GitHub on the projects page
 - [ ] Fill the running week from Strava
 - [ ] Set up booking with Cal.com
 
