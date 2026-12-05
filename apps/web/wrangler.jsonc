@@ -1,0 +1,38 @@
+// The public site on Cloudflare Workers, built by OpenNext. Settings with secrets
+// are set with `wrangler secret put`, never here. See docs/deploy.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "abhishekjaiswar",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // resizes the pictures next/image asks for
+  "images": { "binding": "IMAGES" },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "abhishekjaiswar" },
+  ],
+  // built pages
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "portfolio-next-cache",
+    },
+  ],
+  // which pages the admin has asked to be built again
+  "d1_databases": [
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "portfolio-tag-cache",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+    },
+  ],
+  // runs the hourly rebuilds one page at a time
+  "durable_objects": {
+    "bindings": [
+      { "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" },
+    ],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
+  "observability": { "enabled": true },
+}

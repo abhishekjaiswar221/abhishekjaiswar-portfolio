@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "cf:build": "node ../../scripts/cloudflare.mjs build",
+    "cf:preview": "node ../../scripts/cloudflare.mjs preview",
+    "cf:deploy": "node ../../scripts/cloudflare.mjs deploy",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
@@ -37,6 +40,7 @@
     "shiki": "^4.6.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.20",
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "^4",
@@ -47,6 +51,7 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "4.171.0"
   }
 }

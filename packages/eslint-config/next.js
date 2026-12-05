@@ -16,6 +16,7 @@ export const nextConfig = [
     "out/**",
     "build/**",
     ".open-next/**",
+    ".wrangler/**",
     "next-env.d.ts",
   ]),
 ];

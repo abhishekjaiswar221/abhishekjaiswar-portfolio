@@ -1,0 +1,15 @@
+// The admin on Cloudflare Workers, built by OpenNext. Settings with secrets are
+// set with `wrangler secret put`, never here. See docs/deploy.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "abhishekjaiswar-admin",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  // the second flag lets the admin call the site on the same workers.dev account
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "abhishekjaiswar-admin" },
+  ],
+  "observability": { "enabled": true },
+}

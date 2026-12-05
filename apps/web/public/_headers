@@ -1,0 +1,8 @@
+# Static files are served without running the app, so next.config's headers don't
+# reach them.
+/*
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000
+
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
