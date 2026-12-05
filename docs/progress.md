@@ -1,165 +1,144 @@
-# Portfolio v2: progress update
+# Portfolio v2: progress report
 
 As of 2026-12-05
 
-## Where to resume
+- [Where it stands](#where-it-stands)
+- [Waiting on you](#waiting-on-you)
+- [Left to build](#left-to-build)
+- [Done](#done)
+- [Not yet proven](#not-yet-proven)
+- [Deploying](#deploying)
+- Reference: [commits](#commit-history), [how it's built](#how-its-built), [database](#database), [admin](#admin)
 
-The home page's GitHub activity section and the projects page now read live data from GitHub on this PC. Next: tidy the [repo list](#live-repos) in the admin, then the running week from Strava and booking with Cal.com.
+## Where it stands
 
-## Empty states and the seed
+The site and the admin are built and work on this PC against the live Neon database, GitHub and R2. **Nothing is deployed, and much of the content is still placeholder.** Those two things stand between here and launch.
 
-A database with tables but no content, or with no tables yet, now gives a working site: the hero and contact form show, empty sections are left out, and the projects and notes pages say there is nothing yet. A database that can't be reached still fails, so a build never publishes a blank site; a visitor then sees “This page didn't load” with a button to try again.
+| Area                         | State                             |
+| ---------------------------- | --------------------------------- |
+| Public site (`apps/web`)     | Built                             |
+| Admin (`apps/admin`)         | Built                             |
+| Database, uploads, GitHub    | Working on this PC                |
+| Search and AI visibility     | Built; takes effect once deployed |
+| Real content                 | **Waiting on you**                |
+| Enquiry email                | Code ready, **waiting on you**    |
+| Deployment                   | Not started                       |
+| Strava running week, Cal.com | Not started                       |
+| Browser tests, CI            | Not started                       |
 
-The seed stays, to try the site with every section filled: `pnpm --filter @repo/db migrate`, then `pnpm --filter web seed`. It was trimmed to three repos and three notes. Its pictures are in `apps/web/public/seed`; `public/img` holds only the site's own images. On 2026-12-05 the 20 picture addresses in the live database were changed from `/img/` to `/seed/`.
+All work is on `dev-v2`. It has been pushed up to `765ee48`; later commits are only on this PC.
 
-| Where an image or file is uploaded | What to know                                 |
-| ---------------------------------- | -------------------------------------------- |
-| Projects: screenshot               | One per project                              |
-| Experience: company logo           | Also set its width and height by hand        |
-| Photos                             | One per travel photo                         |
-| Globe pins: photo                  | Four seed pins share one placeholder picture |
-| Notes: pictures in the body        | Added with the button beside the editor      |
-| Settings, Listening: music         | An MP3                                       |
+## Waiting on you
 
-An upload goes to R2 and changes only that entry. The seed picture stays in the repo, and a replaced upload stays in the bucket until it is [cleared out](#unused-files).
+### 1. Replace placeholder content (in the admin)
 
-Checked with typecheck, lint, tests, builds against a throwaway database with and without tables, the built empty site in the browser, and the live site's pictures after the move.
+Counted in the live database on 2026-12-05.
 
-## Icons, search and AI visibility
+- [ ] **Contact email** (Footer and contact): still `hello@abhishekjaiswar.dev`. With no domain of your own it probably receives nothing, and “Book a 30-min call” goes there too
+- [ ] **Testimonials:** all 3 are invented. Replace them or delete them; an empty section is left out
+- [ ] **Projects:** 3 of 4 still use a seed picture, and there are sample `example.com` and `your-handle` links
+- [ ] **Repos:** 11 hand-added entries, many of them samples (8 rows with `your-handle`, 6 with `example.com`). `the-shopping-booth` hides your real repo of that name
+- [ ] **Experience:** all 4 jobs use a seed logo, and 3 mention “Placeholder”
+- [ ] **Products:** “Placeholder Kit” is a sample; check the other three
+- [ ] **Notes:** 7 are published and 1 has a body. Write the other six or unpublish them, and replace the sample picture in the written one
+- [ ] **Photos and globe pins:** all 4 photos and all 8 pins use seed pictures
+- [ ] **Status line** (Hero): still says “nov 2026”
+- [ ] **Read through** the services, process steps, watching list and running week
+- [ ] **Links page:** add the Spotify playlist and résumé rows once both exist
+- [ ] **Messages:** delete the “Test enquiry”
 
-Added on 2026-12-05: both apps have an “aj” icon (`icon.svg`, `favicon.ico`, `apple-icon.png` in each `src/app`). It is kept as files, not an admin upload: it rarely changes. Icons are the exception to the WebP rule.
+### 2. Set up and check
 
-A scan of the local site the same day found one `h1` and a title and description on every page tried, content rendered on the server, working `robots.txt` and `sitemap.xml`, and a real 404. Missing:
+- [ ] Set up the enquiry email, using the steps at the top of [apps-script/contact-email.gs](apps-script/contact-email.gs). Both `CONTACT_EMAIL` settings are empty
+- [ ] Confirm these are your profiles, since search engines are told they are: `github.com/abhishekjaiswar221`, `linkedin.com/in/abhishekjai221`, `x.com/abhishekjai221`
+- [ ] Under Settings, GitHub, leave out practice repos (none are left out yet)
+- [ ] On GitHub, give repos the topic `client`, `product` or `tool` so the filters fill. The links page's Quick Quote row points at the products filter
+- [ ] Press play on your uploaded track on the site
+- [ ] Open Settings, Unused files, and delete one file you don't need, to prove your R2 token can delete
+- [ ] Use each editing screen and the inbox once
+- [ ] Renew the GitHub token before it expires
 
-- [x] Canonical address on every page
-- [x] Structured data: `Person` and `WebSite` sitewide, services and projects on the home page, the repo list, `BlogPosting` and breadcrumbs on notes
-- [x] `/llms.txt` built from the database (cheap, though no major engine has said it relies on it)
-- [x] Last-changed dates for the four main pages in the sitemap
-- [ ] An RSS feed for notes
-- [ ] A share picture for each note (all pages use one card)
-- [ ] A web app manifest, and a theme colour for dark mode
-- [x] Security headers (framing, content type, referrer) on both apps, and `poweredByHeader: false`
-- [ ] A short privacy page covering the contact form and the globe's two outside services
-- [ ] After deploying: `SITE_URL`, Google Search Console and Bing Webmaster Tools, analytics
-- [ ] Links to the site from the GitHub profile, LinkedIn and other profiles
+### 3. Decide
 
-Canonical addresses, structured data, `/llms.txt` and the sitemap need `SITE_URL`; without it they are left out. Testimonials are in neither the structured data nor `/llms.txt`. A sitemap date moves when something is saved, not when a row is deleted or GitHub changes. Checked with tests and a local production build with a sample address; not yet with Google's Rich Results Test, which needs the deployed site. On Cloudflare, check the headers are still sent.
+- [ ] **Push `dev-v2` to GitHub?** I don't push without your go-ahead
+- [ ] **Your three uncommitted files:** fixed ports in both `package.json` files, and an emptied `SITE_URL` in `apps/admin/.env.example`. Commit them or drop them
+- [ ] **Start deploying?** It needs your Cloudflare account, see [Deploying](#deploying)
+- [ ] **Strava and Cal.com:** each needs an account of yours, and for Strava an API app
 
-Placeholder content still showing: the contact email, three testimonials, `your-handle` links, `#` and sample links, seed pictures, sample jobs and products, and the “nov 2026” status line. See [Before launch](#before-launch).
+## Left to build
 
-## Runner and cursors
+These are mine to do once you ask.
 
-Changed on 2026-12-05. The footer's hurdle runner now ends at a 400 m finish line, stays inside its box at the top of a jump, stops speeding up at 8 pixels a frame (before, a very long run let hurdles pass through the runner), ignores a held key, and waits a moment after a fall before a press restarts it. A clean run always takes about 15 seconds, since speed depends only on distance. In the admin, everything that can be pressed shows the hand cursor; on the site the links and buttons already did.
+| Item                                                  | Priority      |
+| ----------------------------------------------------- | ------------- |
+| Cloudflare deployment setup                           | Next          |
+| Running week from Strava                              | Planned       |
+| Booking with Cal.com                                  | Planned       |
+| Browser tests and a CI workflow                       | Before launch |
+| A share picture for each note                         | Nice to have  |
+| RSS feed for notes                                    | Nice to have  |
+| Web app manifest, browser colour for dark mode        | Nice to have  |
+| Privacy page for the contact form and the globe       | Nice to have  |
+| Fix the files failing `pnpm format:check`             | Upkeep        |
+| Optimise images given as outside `https://` addresses | Upkeep        |
 
-## Unused files
+## Done
 
-Added on 2026-12-05: the admin's Settings, Unused files screen lists uploads that nothing in the database refers to, and deletes the ticked ones after a confirmation. It reads every table, leaves out uploads from the last day, checks again at the moment of deleting, deletes nothing if the bucket or database can't be read, and warns when the database uses none of the files. It judges only by the database it is connected to.
+| Area              | What's in place                                                                                                                  |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Pages             | Home, projects, links, notes index, note post and 404, ported from the static design                                             |
+| Home sections     | Hero, projects, own products, GitHub activity, services, testimonials, experience, tool stack, off-screen, globe, notes, contact |
+| Extras            | ⌘K menu, light and dark theme, music player, hurdle runner with a 400 m finish                                                   |
+| Data              | Neon Postgres with Drizzle; every page reads from it, and the admin tells the site to rebuild                                    |
+| Empty states      | An empty or new database gives a working site; a failed load shows a retry screen                                                |
+| Contact           | Messages saved to the inbox, spam limits, drafts kept in the tab, email copy coded                                               |
+| GitHub            | Activity section and live repo list, controlled from the admin                                                                   |
+| Admin             | GitHub sign-in for one account, all content editable, settings, inbox, search, Ctrl+S, Ctrl+K, unused-file cleanup               |
+| Uploads           | Pictures and music to R2. A project screenshot and a track uploaded from the admin load on the local site                        |
+| Search and AI     | Page titles and descriptions, canonical addresses, structured data, `/llms.txt`, sitemap, robots file, share picture             |
+| Safety and polish | Security headers, own icon for both apps, hand cursor on admin controls                                                          |
+| Docs and upkeep   | README with setup and operations, seed script, tests, commit and push hooks                                                      |
 
-Checked with typecheck, lint, tests and, in the browser, a throwaway copy with a local database and a folder in place of the bucket. It has not been tried against the real bucket.
+On 2026-12-05, typecheck, lint, tests (39 validator, 6 database, 18 storage, 63 web, 135 admin with 9 skipped) and both builds passed.
 
-## GitHub activity
+## Not yet proven
 
-Added on 2026-12-05, under your own products: contributions and public repositories, most used languages, a year of days with the longest streak and best day, and recent commits. The admin's Settings, GitHub page shows or hides the section and each block, sets the username and the number of commits, and leaves named repos out of languages and commits.
+- Anything on Cloudflare: the build, the hourly rebuild, security headers, Worker size
+- The enquiry email script in a real Google account
+- Deleting from the real R2 bucket
+- Structured data in Google's Rich Results Test, and the WebP share picture on social sites (both need the deployed site)
+- Every signed-in admin screen on the live content; several were checked only in a copy with a throwaway database
 
-- [x] Make a fine-grained token at github.com/settings/personal-access-tokens with repository access “Public repositories” and no extra permissions
-- [x] Put it in `apps/web/.env.local` as `GITHUB_TOKEN`
-- [ ] Renew the token before it expires; the section is left out once GitHub rejects it
-- [ ] When deploying, set `GITHUB_TOKEN` for the build as well as the running site
+## Deploying
 
-Without a token, or if GitHub rejects it, the section is left out and the build still passes. Repos are read as public only. The contribution total is whatever GitHub counts for the profile. Recent commits come from the default branch of the ten most recently pushed repos, at most three from each, without merges or bots.
+The site starts on a free `workers.dev` address with no domain of its own.
 
-The answer from GitHub is kept for an hour, so the home page is now rebuilt hourly. On Cloudflare that timed rebuild needs OpenNext's revalidation queue.
+- [ ] Deploy to Cloudflare with OpenNext, with the page cache in R2 and the tag cache in D1
+- [ ] Add the revalidation queue for the hourly rebuild of the home and projects pages
+- [ ] Set the [settings](#settings-the-apps-need) on both deployed apps, with a new `REVALIDATE_SECRET`. The web build needs `DATABASE_URL` and `GITHUB_TOKEN`, and `SITE_URL` must be the public address
+- [ ] Create a second GitHub OAuth app for the deployed admin
+- [ ] Check that an admin change reaches the site, that a new note gets a page, and that the headers are sent
+- [ ] Check the Worker's size against the plan's limit (noted on 2026-12-01 as 3 MiB compressed on Free, 10 MiB on Paid)
+- [ ] Submit the sitemap in Google Search Console and Bing Webmaster Tools, run the Rich Results Test, and add Cloudflare Web Analytics
+- [ ] Paste a link into the places you share it and check the preview picture
+- [ ] Link to the site from GitHub, LinkedIn and X
+- [ ] Set up Vercel for previews
 
-Checked with typecheck, lint, tests (41 web, 128 admin with 9 skipped), a production build with a rejected token, and a copy of both apps: the section was fed the public GitHub data of 2026-12-05 in place of the token request, and the admin form saved to a throwaway database. With the real token, the section loaded on the local site on 2026-12-05 with no console errors.
+Cloudflare [recommends vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/) over OpenNext for new Next.js apps, but it was still in beta when checked. The plan stays with OpenNext; run `npx vinext check` before deploying to compare. On 2026-12-01 `@opennextjs/cloudflare` 1.20.19 asked for Next `>=15.5.29 <16` or `>=16.4.5`, so both apps use 16.4.6.
 
-## Live repos
+## Commit history
 
-The projects page lists every public repo, forks aside, newest push first. The repo named after the account (the profile readme) and empty repos are skipped. Entries under Content, Repos show beside them, for private work; one with the same name as a GitHub repo stands in for it. Settings, GitHub switches the GitHub list off or leaves named repos out, and that list also applies to languages and recent commits. If GitHub can't be read, the page shows the admin entries alone.
-
-A repo sits under “client work”, “products” or “tools” when it has the topic `client`, `product` or `tool` on GitHub. A filter with nothing under it is not offered.
-
-- [ ] Delete the placeholder entries under Repos. `the-shopping-booth` is hiding the real repo of that name
-- [ ] Leave out practice repos under Settings, GitHub
-- [ ] Add the filter topics to the repos on GitHub (none had one on 2026-12-05)
-- [ ] The links page's Quick Quote row points at the products filter: tag a repo `product` or change the row
-
-Checked with typecheck, lint, tests (45 web, 128 admin with 9 skipped) and the local site with the real token: 47 cards, 36 from GitHub and 11 admin entries, on desktop and phone widths. The new admin switch was not tried in a browser.
-
-## Earlier
-
-Images and music can be uploaded from the admin. The web app's R2 settings are filled in on this PC; an upload from the signed-in admin showing on the site is still to be confirmed. Then [set up the email copy](#2-make-the-contact-form-work).
-
-To run the apps: `pnpm --filter web dev --port 3000` and `pnpm --filter admin dev --port 3001`.
-
-## Later on 2026-12-03
-
-| Work                                          | State                                     | Checked how                                     |
-| --------------------------------------------- | ----------------------------------------- | ----------------------------------------------- |
-| Table no longer covered when an entry opens   | Done                                      | A copy of the admin with a local database       |
-| Admin top bar, Ctrl+K, full-width screens     | Done                                      | The same copy, wide and phone widths            |
-| Play the track on repeat from an uploaded MP3 | Done, **needs the web app's R2 settings** | The same copy, with a folder standing in for R2 |
-
-The copy had its own database and a stand-in sign-in, so none of this has been tried by the signed-in owner on the live content.
-
-The table was covered because one loading screen wrapped every admin page. Each list now has its own loading boundary; don't add a `loading.tsx` above `content/[resource]` or `messages`.
-
-Music: upload an MP3 (up to 15 MB) under Settings, Listening. Visitors hear it only after pressing play. The hero ticket line labelled "now playing" always shows that track, and gets the play button too. Only upload music you have the right to publish.
-
-## Progress on 2026-12-02 and 03
-
-| Work                                              | State                                    | Checked how                                                         |
-| ------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------- |
-| Contact messages saved for the admin inbox        | Done                                     | In the browser, against the live database                           |
-| Enquiry copy by email, through Google Apps Script | Code done, **not set up**                | Tests only                                                          |
-| Admin lists as tables, entries in a sidebar       | Done                                     | Preview page with sample rows                                       |
-| Light and dark button, admin and site             | Done                                     | Site in the browser; admin in the preview page                      |
-| Admin search and unread filter                    | Done                                     | Preview page; the unread filter was not clicked through             |
-| Ctrl+S, save pop-up, unsaved-changes warning      | Done                                     | Preview page                                                        |
-| Share previews, sitemap, robots file              | Done, needs `SITE_URL` once deployed     | Local server with a sample address                                  |
-| Contact message drafts                            | Done                                     | In the browser                                                      |
-| Image upload to R2                                | Done, **site not yet set up to read it** | Real bucket with a test image; upload buttons with stand-in storage |
-
-All of it is committed on `dev-v2`.
-
-The preview page was temporary and has been removed. None of the admin changes has been tried by the signed-in owner on the live content.
-
-### Waiting on the owner
-
-- [x] Add the four `R2_` settings to `apps/web/.env.local`
-- [ ] Upload a picture from the admin and check it on the site
-- [ ] Upload a track under Settings, Listening, and play it on the site
-- [ ] Try search, saving and the sidebar on the real admin
-- [ ] Set up the enquiry email (`docs/apps-script/contact-email.gs`)
-- [ ] Delete the “Test enquiry” message
-- [ ] Replace the placeholder content listed under [Before launch](#before-launch)
-
-### Left to build
-
-- [ ] The running week from Strava, booking with Cal.com
-- [ ] [Deploy to Cloudflare](#5-deploy)
-- [ ] Browser tests and a CI workflow
-- [x] Clean up replaced images in the bucket (Settings, Unused files)
-
-## Summary
-
-Every page in the static Field Notebook design (`design/`) is now ported to `apps/web` (Next 16.4, React 19.2, Tailwind 4): the home page, projects, links, the notes index, the note post and the 404 page. All work is on branch `dev-v2`, one conventional commit per feature. Lint and typecheck pass, and each part was checked in the browser.
-
-`packages/db` holds the schema, three migrations and a seed script, all tested against an in-memory Postgres. The Neon database (Singapore) has the 20 tables, all three migrations and the current content. **The site now reads that content from the database**, and the admin tells it to rebuild its pages after a change. This was tested with a local production build, and on 2026-12-02 the owner confirmed that an admin change works on this PC. It has not been tried on Cloudflare.
-
-The admin app (`apps/admin`) can edit all the content and read contact messages. **GitHub sign-in is set up on this PC** (see [Admin](#admin)). Not every editing screen has been tried on the live database yet. Image uploads to Cloudflare R2 are built. On 2026-12-03 a test image was written to the bucket, served by a local production build and deleted. An upload from the signed-in admin has not been tried.
-
-**The contact form saves each enquiry to the database**, where the admin inbox reads it. This was checked in the browser against the live database on 2026-12-02, which left one message named “Test enquiry” in the inbox to delete. The copy by email is written but not set up, so no email is sent yet.
-
-On 2026-12-03 the admin got tables with a sidebar, search, Ctrl+S and a light and dark button; the site got share previews, a sitemap, a robots file and contact drafts. The admin screens were checked in a temporary preview page with sample rows, because the browser used for testing can't sign in, so try them once on the real admin.
-
-The site is not ready to launch. Much of the content is still placeholder.
-
-## What's done
-
-Newest first.
+Main features, newest first. `git log` has every commit.
 
 | Commit                | Part             | What it does                                                                       |
 | --------------------- | ---------------- | ---------------------------------------------------------------------------------- |
+| `7e831ab`             | Search and AI    | Canonical addresses, structured data, llms.txt, sitemap dates, security headers    |
+| `943751f`             | Icons            | The aj icon for both apps                                                          |
+| `0e30de6`             | Hurdle runner    | A 400 m finish line, after fixing the jump and the speed                           |
+| `c53c9cd`             | Admin cursors    | The hand cursor on everything that can be pressed                                  |
+| `36e13b6`             | Unused files     | Lists and deletes uploads nothing uses                                             |
+| `201837f`             | README           | Setup and operations guide                                                         |
+| `0955f6d`             | Empty states     | Empty sections left out; an empty database still works                             |
 | `9c803f0`             | Music            | The track on repeat plays from an MP3 kept in R2                                   |
 | `8eef114`             | Admin frame      | Top bar with account menu, Ctrl+K jump box, full-width screens                     |
 | `f6bedda`             | Admin lists fix  | Opening an entry leaves the table on screen                                        |
@@ -285,7 +264,7 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 - **Images:** upload one, or type an address. Large pictures are shrunk to 2400 pixels and saved as WebP, up to 5 MB.
 - **Working with lists:** each is a table with a search box. An entry opens in a sidebar and keeps its own address.
 - **Saving:** Ctrl+S or ⌘S saves, and leaving the page with unsaved changes asks first.
-- **Settings:** the hero, footer and contact email, the track on repeat, the running week and the timeline axis.
+- **Settings:** the hero, footer and contact email, the track on repeat, the running week, the timeline axis and GitHub. Unused files clears old uploads.
 - **Messages:** newest first, with an unread count. Opening one marks it read. The site's contact form fills it.
 
 Each kind of content has one description in `src/lib/content/resources` and one Zod schema in `packages/validators`; the list and form screens are built from those.
@@ -304,109 +283,13 @@ This is done on this PC. These steps are for setting up another machine.
 
 An OAuth app has one callback URL, so the deployed admin needs a second app and its own values. `.env.example` explains every setting.
 
-## Before launch
+## Good to know
 
-The biggest item is the testimonials, which are invented quotes. Replace the content in the admin. The contact email matters more now, because the form shows it when a message fails to send.
-
-- [ ] Set up the email copy of each enquiry (`docs/apps-script/contact-email.gs`)
-- [ ] Delete the “Test enquiry” message from the inbox
-- [ ] After deploying, set `SITE_URL` for the web build, then paste a link into the sites you share on and check the preview picture shows (it is WebP)
-- [ ] Replace the placeholder contact email (Footer and contact)
-- [ ] Replace the three placeholder testimonials
-- [ ] Replace placeholder projects and screenshots
-- [ ] Replace placeholder repos and the `your-handle` GitHub links (repos and projects)
-- [ ] Replace placeholder products, jobs and company logos
-- [ ] Review the service copy
-- [ ] Write the notes: six of seven have no body, and the sample post needs its real picture
-- [ ] Replace travel photos and globe pins; four pins share one placeholder photo
-- [ ] Update the hero status line, which still says Nov 2026, and confirm the ticket
-- [ ] Add the Spotify playlist and résumé rows to the links page once both exist
-
-The globe calls two outside services from the visitor's browser, as in the design: ipwho.is for the rough city and Open-Meteo for the weather. A note under the pins tells visitors this, and the result is kept only for the browser tab.
-
-## Next up
-
-In order. Step 1 is done, and so is the sign-in setup in step 3.
-
-### 1. Read the site from the database (done)
-
-- [x] Check that OpenNext supports the Next version in use
-- [x] Replace `src/content/*.ts` with database queries
-- [x] Render note bodies from Markdown, with Shiki for code
-- [x] Let a new note get a page without a new build
-- [x] Add a secret `/api/revalidate` route and call it when the admin changes content
-- [x] Make the running chart's scale follow the data
-- [x] Replace the label match that hid a ticket line with a "home only" flag
-
-On OpenNext, checked on 2026-12-01: `@opennextjs/cloudflare` 1.20.19 asks for Next `>=15.5.29 <16` or `>=16.4.5`, so 16.3.0 could not be deployed and both apps moved to 16.4.6. [A reported failure of dynamic routes on a 16.4 test release](https://github.com/opennextjs/opennextjs-cloudflare/issues/1355) is closed as fixed. Nothing has been deployed yet, so none of this is proven on Cloudflare.
-
-On notes: Cloudflare Workers block `eval`, so MDX stored in the database cannot be evaluated when a page is requested. Bodies are therefore stored as plain Markdown, and Shiki uses its JavaScript regex engine.
-
-### 2. Make the contact form work
-
-- [x] Save each message to `contact_messages` with a server action, so it shows in the admin inbox
-- [x] Show an error if saving fails, and the thank-you only when it succeeds
-- [x] Add spam protection and a limit on repeat sends
-- [ ] Email each enquiry through Google Apps Script. The code is ready; the setup steps are at the top of `docs/apps-script/contact-email.gs`
-
-The site will run on a free Cloudflare address with no domain of its own, so email goes through a script in the owner's Google account in place of Resend. An enquiry is saved first, and a failed email is only logged.
-
-Spam protection is a hidden field that only scripts fill in, plus limits per hour: 3 messages from one address and 30 in total. A flood can use up the total and block real visitors for that hour; the form then shows the contact email. If that happens, add Cloudflare Turnstile.
-
-### 3. Admin sign-in
-
-- [x] Create the GitHub OAuth app and fill in its three values (see [First-time setup](#first-time-setup))
-- [ ] Try every editing screen and the inbox on the live database
-
-### 4. Images and outside services
-
-- [x] Upload images from the admin to Cloudflare R2, and let the site load them
-- [x] Fill in the `R2_` settings in `apps/web/.env.local` (see `.env.example`; the token should be “Object Read only”)
-- [ ] Upload one picture from the real admin and check it shows on the site
-- [x] Show live repos from GitHub on the projects page
-- [ ] Fill the running week from Strava
-- [ ] Set up booking with Cal.com
-
-The track on repeat and the watching list stay hand-edited for now.
-
-### 5. Deploy
-
-The site will start on a free `workers.dev` address with no domain of its own. Cloudflare now [recommends vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/), still in beta, over OpenNext for new Next.js apps. The plan stays with OpenNext; run `npx vinext check` before deploying to compare. Uploaded images are already served through the site, so the bucket's `r2.dev` address can be switched off. An R2 binding could later replace the web app's token.
-
-- [ ] Deploy to Cloudflare with OpenNext, with the incremental cache in R2 and the tag cache in D1
-- [ ] Set the [settings](#settings-the-apps-need) on the deployed apps, with a new `REVALIDATE_SECRET`. The web build needs `DATABASE_URL`
-- [ ] Check on Cloudflare that an admin change reaches the site and that a new note gets a page
-- [ ] Check the Worker's size against the plan's limit (3 MiB compressed on Free, 10 MiB on Paid). A timed rebuild, if wanted later, also needs a queue
-- [ ] Add the revalidation queue for the home page's hourly rebuild
-- [ ] Set up Vercel for previews
-- [ ] Create a second GitHub OAuth app for the deployed admin
-- [ ] Add Cloudflare Web Analytics
-
-The content under [Before launch](#before-launch) can be replaced in the admin at any point. Editing the files in `apps/web/scripts` doesn't change a database that already has content.
-
-## Gaps
-
-Found in a review of the code on 2026-12-01. These are in addition to the steps above and the launch list.
-
-### Fix before launch
-
-- [x] **Link previews:** every page names the preview card, now a WebP file. Needs `SITE_URL` once deployed.
-- [x] **Search:** a sitemap and a robots file.
-- [ ] **Outside images:** an image with an `https://` address shows, but unoptimised, because `apps/web/next.config.ts` allows no outside hosts. Uploaded images are served from `/media/` and are not affected.
-
-### Project upkeep
-
-- [ ] **Browser tests:** `apps/web` now has tests for its queries, note rendering and the revalidate route, but there are no browser tests (Playwright was proposed).
-- [ ] **Automatic checks:** there is no CI workflow in the repo, so checks run only through the local commit and push hooks.
-- [x] **README:** rewritten on 2026-12-05 with setup, settings, commands and troubleshooting.
-- [ ] **Format check:** `pnpm format:check` fails on `AGENTS.md`, `CLAUDE.md`, `commitlint.config.mjs` and both apps' `package.json`. These files have Windows line endings on this PC; with those ignored, Prettier would change nothing.
-
-Typecheck, lint and tests passed during the review. The admin run had 110 tests passed and 9 skipped; a test in `content-resources.test.ts` runs only for kinds of content that reject repeated values. The review did not include a browser check or a connection to the live database.
-
-After step 1, typecheck, lint, tests and both builds pass on Next 16.4.6: 39 validator, 6 database, 16 web and 116 admin tests, with 9 skipped. On a local production build, the home page and a note were checked in the browser with no console errors, and an admin-style rebuild request made cached pages render again.
-
-After step 2, typecheck, lint and tests pass, with 27 web tests. In the browser, a message was saved to the live database, and a blocked request showed the error and left the form filled in. No build was run, and the email script has not run in a Google account.
-
-After the 2026-12-03 changes, typecheck, lint, tests and both builds pass: 39 validator, 6 database, 34 web and 119 admin tests, with 9 skipped.
-
-After image upload, typecheck, lint, tests and both builds pass: 39 validator, 6 database, 10 storage, 34 web and 123 admin tests, with 9 skipped. The upload buttons were checked in the browser with a stand-in for storage.
+- Don't add a `loading.tsx` above `content/[resource]` or `messages` in the admin: one shared loading screen used to cover the table.
+- Every new admin page, server action or query starts with `requireAdmin()`.
+- Note bodies are plain Markdown, not MDX: Cloudflare Workers block `eval`.
+- The contact form's limits are 3 messages an hour from one address and 30 in total. If a flood blocks real visitors, add Cloudflare Turnstile.
+- The globe calls ipwho.is and Open-Meteo from the visitor's browser. A note under the pins says so.
+- Only publish music you have the right to publish.
+- A hurdle run without a fall always takes about 15 seconds, since speed depends only on distance.
+- `R2_PUBLIC_URL` in `apps/admin/.env.local` is not read by the code and can be removed.
