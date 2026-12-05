@@ -5,26 +5,32 @@
     display: inline-grid;
     place-items: center;
     flex: none;
-    width: 28px;
-    height: 28px;
-    border: 1.5px solid var(--ink);
+    width: 22px;
+    height: 22px;
+    border: 0;
+    padding: 0;
     border-radius: 50%;
-    background: var(--paper-2);
-    color: var(--ink);
+    /* a faint disc: enough to read as a button */
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    color: var(--ink-2);
     cursor: pointer;
+  }
+  .play-btn svg {
+    width: 9px;
+    height: 9px;
   }
   /* a finger-sized target around a small button */
   .play-btn::after {
     content: "";
     position: absolute;
-    inset: -9px;
+    inset: -11px;
   }
   .play-btn:hover {
     color: var(--accent-ink);
-    border-color: var(--accent-ink);
+    background: color-mix(in srgb, var(--accent-ink) 14%, transparent);
   }
   .ticket .play-btn {
-    margin: -8px 0 -8px 0.5em;
+    margin: -5px 0 -5px 0.4em;
     vertical-align: middle;
   }
   .eq.is-still b {

@@ -21,9 +21,18 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    min-width: 44px;
     font-size: var(--fs-sm);
     color: var(--ink-2);
+  }
+  /* a finger-sized target even for "X", without widening the word or the line
+     drawn under it */
+  .footer-links a::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: max(100%, 44px);
+    translate: -50% 0;
   }
   .footer-links a:hover {
     color: var(--accent-ink);
