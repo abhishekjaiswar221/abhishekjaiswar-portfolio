@@ -8,11 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableHeader, TableRow } from "@/components/ui/table";
 import { matches } from "@/lib/content/filter";
+import { SortableRows } from "./SortableRows";
 
 export type FilterRow = {
   id: number;
   /* everything the search looks through */
   text: string;
+  /* what the row is called, where rows can be dragged */
+  title?: string;
   unread?: boolean;
   row: React.ReactNode;
 };
@@ -22,6 +25,7 @@ export function FilterTable({
   head,
   rows,
   unreadFilter = false,
+  sortSlug,
 }: {
   /* what is listed, in the plural: "testimonials" */
   label: string;
@@ -29,6 +33,8 @@ export function FilterTable({
   head: React.ReactNode;
   rows: FilterRow[];
   unreadFilter?: boolean;
+  /* the kind of content, where its rows are put in order by hand */
+  sortSlug?: string;
 }) {
   const [query, setQuery] = useState("");
   const [onlyUnread, setOnlyUnread] = useState(false);
@@ -37,6 +43,16 @@ export function FilterTable({
     (row) => matches(row.text, query) && (!onlyUnread || row.unread),
   );
   const filtering = shown.length < rows.length;
+  const table = (list: FilterRow[]) => (
+    <div className="bg-card overflow-hidden rounded-lg border">
+      <Table className="table-fixed">
+        <TableHeader>
+          <TableRow>{head}</TableRow>
+        </TableHeader>
+        <TableBody>{list.map((row) => row.row)}</TableBody>
+      </Table>
+    </div>
+  );
 
   const clear = () => {
     setQuery("");
@@ -44,7 +60,7 @@ export function FilterTable({
   };
 
   return (
-    /* moving entries makes no sense in part of a list, so the arrows hide */
+    /* moving entries makes no sense in part of a list, so the handles hide */
     <div
       className="group/filter space-y-3"
       data-filtering={filtering || undefined}
@@ -88,14 +104,13 @@ export function FilterTable({
         </p>
       </div>
       {shown.length > 0 ? (
-        <div className="bg-card overflow-hidden rounded-lg border">
-          <Table className="table-fixed">
-            <TableHeader>
-              <TableRow>{head}</TableRow>
-            </TableHeader>
-            <TableBody>{shown.map((row) => row.row)}</TableBody>
-          </Table>
-        </div>
+        sortSlug ? (
+          <SortableRows slug={sortSlug} rows={rows}>
+            {(ordered) => table(ordered.filter((row) => shown.includes(row)))}
+          </SortableRows>
+        ) : (
+          table(shown)
+        )
       ) : (
         <div className="border-input flex flex-col items-start gap-3 rounded-lg border border-dashed p-6">
           <p className="text-muted-foreground break-words text-sm">

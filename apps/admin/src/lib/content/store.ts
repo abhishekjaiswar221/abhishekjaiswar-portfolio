@@ -90,26 +90,28 @@ export async function deleteEntry(
   return rows.length > 0;
 }
 
-/* Swaps an entry with its neighbour and renumbers the list. One statement, so
-   it happens completely or not at all: Neon over HTTP has no transactions. */
-export async function moveEntry(
+/* Puts a hand-ordered list in the order given and renumbers it. The ids must be
+   exactly the list's own: false when it has changed meanwhile. One statement,
+   so it happens completely or not at all: Neon over HTTP has no transactions. */
+export async function orderEntries(
   db: Database,
   resource: Resource,
-  id: number,
-  direction: "up" | "down",
+  ids: number[],
 ) {
   if (!isManual(resource)) return false;
   const { table } = resource;
   const rows = await listEntries(db, resource);
-  const from = rows.findIndex((row) => row.id === id);
-  const to = from + (direction === "up" ? -1 : 1);
-  if (from < 0 || to < 0 || to >= rows.length) return false;
+  const positions = new Map(rows.map((row) => [row.id, row.position]));
+  const same =
+    ids.length === rows.length &&
+    new Set(ids).size === ids.length &&
+    ids.every((id) => positions.has(id));
+  if (!same) return false;
 
-  const order = rows.slice();
-  [order[from], order[to]] = [order[to]!, order[from]!];
-  const changed = order.flatMap((row, position) =>
-    row.position === position ? [] : [{ id: row.id, position }],
+  const changed = ids.flatMap((id, position) =>
+    positions.get(id) === position ? [] : [{ id, position }],
   );
+  if (changed.length === 0) return true;
   const cases = changed.map(
     (row) => sql`when ${row.id}::int then ${row.position}::int`,
   );

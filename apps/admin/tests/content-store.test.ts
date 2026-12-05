@@ -9,7 +9,7 @@ import {
   deleteEntry,
   getEntry,
   listEntries,
-  moveEntry,
+  orderEntries,
   updateEntry,
 } from "../src/lib/content/store";
 
@@ -53,30 +53,28 @@ describe("a hand-ordered list", () => {
     ]);
   });
 
-  test("moves an entry one place at a time", async () => {
-    const [a, , c] = await add("a", "b", "c");
+  test("takes a whole new order", async () => {
+    const [a, b, c] = await add("a", "b", "c");
 
-    expect(await moveEntry(testDb.db, resource, c!, "up")).toBe(true);
-    expect(await order()).toEqual(["a", "c", "b"]);
-    expect(await moveEntry(testDb.db, resource, a!, "down")).toBe(true);
+    expect(await orderEntries(testDb.db, resource, [c!, a!, b!])).toBe(true);
     expect(await order()).toEqual(["c", "a", "b"]);
   });
 
-  test("leaves the ends and unknown entries alone", async () => {
+  test("refuses ids that are not exactly the list's own", async () => {
     const [a, b] = await add("a", "b");
 
-    expect(await moveEntry(testDb.db, resource, a!, "up")).toBe(false);
-    expect(await moveEntry(testDb.db, resource, b!, "down")).toBe(false);
-    expect(await moveEntry(testDb.db, resource, 999, "up")).toBe(false);
+    for (const ids of [[b!], [b!, b!], [b!, 999], [b!, a!, 999]]) {
+      expect(await orderEntries(testDb.db, resource, ids)).toBe(false);
+    }
     expect(await order()).toEqual(["a", "b"]);
   });
 
   test("repairs positions that are tied or have gaps", async () => {
-    const [, b] = await add("a", "b", "c");
+    const [a, b, c] = await add("a", "b", "c");
     const { table } = resource;
     await testDb.db.update(table).set({ position: 5 } as object);
 
-    expect(await moveEntry(testDb.db, resource, b!, "up")).toBe(true);
+    expect(await orderEntries(testDb.db, resource, [b!, a!, c!])).toBe(true);
     const rows = await listEntries(testDb.db, resource);
     expect(rows.map((row) => [row.name, row.position])).toEqual([
       ["b", 0],
@@ -86,11 +84,11 @@ describe("a hand-ordered list", () => {
   });
 
   test("does not count moving as editing", async () => {
-    const [, b] = await add("a", "b");
+    const [a, b] = await add("a", "b");
     const before = (await getEntry(testDb.db, resource, b!))!.updatedAt;
     await new Promise((done) => setTimeout(done, 5));
 
-    await moveEntry(testDb.db, resource, b!, "up");
+    await orderEntries(testDb.db, resource, [b!, a!]);
 
     expect((await getEntry(testDb.db, resource, b!))!.updatedAt).toEqual(
       before,

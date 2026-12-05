@@ -259,7 +259,7 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 
 ### What it does
 
-- **Content:** add, edit and delete projects, repos, products, services, process steps, testimonials, experience, tools, notes, photos, watching, globe pins, social links and links page rows. Lists ordered by hand can be rearranged.
+- **Content:** add, edit and delete projects, repos, products, services, process steps, testimonials, experience, tools, notes, photos, watching, globe pins, social links and links page rows. Lists ordered by hand are rearranged by dragging a row by its handle.
 - **Notes:** the body is Markdown, with a preview beside it and a button that adds an image.
 - **Images:** upload one, or type an address. Large pictures are shrunk to 2400 pixels and saved as WebP, up to 5 MB.
 - **Working with lists:** each is a table with a search box. An entry opens in a sidebar and keeps its own address.

@@ -16,7 +16,7 @@ import {
   brokenConstraint,
   createEntry,
   deleteEntry,
-  moveEntry,
+  orderEntries,
   saveSetting,
   updateEntry,
 } from "./store";
@@ -103,16 +103,25 @@ export async function removeEntry(slug: string, id: number) {
   redirect(`/content/${resource.slug}?deleted=1${staleFlag(told)}`);
 }
 
-export async function reorderEntry(
+/* the whole list's ids, in their new order */
+export async function reorderEntries(
   slug: string,
-  id: number,
-  direction: "up" | "down",
-) {
+  ids: unknown,
+): Promise<{ problem?: string }> {
   await requireAdmin();
   const resource = resourceFor(slug);
-  const rowId = parseId(id);
-  if (rowId === null || (direction !== "up" && direction !== "down")) return;
-  await moveEntry(getDb(), resource, rowId, direction);
-  if (!(await publish())) redirect(`/content/${resource.slug}?site=stale`);
+  const wanted = Array.isArray(ids) ? ids.map(parseId) : [];
+  const saved =
+    wanted.every((id) => id !== null) &&
+    (await orderEntries(getDb(), resource, wanted));
+  if (!saved) {
+    refresh();
+    return {
+      problem:
+        "This list has changed since it was loaded, so the order wasn't saved.",
+    };
+  }
+  const told = await publish();
   refresh();
+  return told ? {} : { problem: siteBehind };
 }

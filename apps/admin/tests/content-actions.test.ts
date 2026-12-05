@@ -4,7 +4,7 @@ import { createTestDb } from "@repo/db/testing";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
   removeEntry,
-  reorderEntry,
+  reorderEntries,
   saveEntry,
 } from "../src/lib/content/actions";
 import { testimonialsResource } from "../src/lib/content/resources/work";
@@ -141,25 +141,29 @@ describe("deleting and ordering", () => {
     expect(await rows()).toHaveLength(0);
   });
 
-  test("moves the entry and refreshes the screen", async () => {
-    await createEntry(testDb.db, resource, good);
+  test("saves the new order and refreshes the screen", async () => {
+    const first = await createEntry(testDb.db, resource, good);
     const id = await createEntry(testDb.db, resource, {
       ...good,
       name: "Ravi",
     });
 
-    await reorderEntry("testimonials", id, "up");
+    expect(await reorderEntries("testimonials", [id, first])).toEqual({});
 
     expect((await rows()).map((row) => row.name)).toEqual(["Ravi", "Asha"]);
     expect(mocks.refresh).toHaveBeenCalled();
   });
 
-  test("ignores a direction it does not know", async () => {
-    const id = await createEntry(testDb.db, resource, good);
+  test("changes nothing for ids it cannot use", async () => {
+    await createEntry(testDb.db, resource, good);
 
-    await reorderEntry("testimonials", id, "sideways" as "up");
+    for (const ids of [["sideways"], [], "1"]) {
+      expect(await reorderEntries("testimonials", ids)).toHaveProperty(
+        "problem",
+      );
+    }
 
-    expect(mocks.refresh).not.toHaveBeenCalled();
+    expect(mocks.refreshSite).not.toHaveBeenCalled();
   });
 });
 
@@ -169,8 +173,11 @@ describe("the public site", () => {
     await expect(
       saveEntry("testimonials", null, {}, form({ ...good, name: "Ravi" })),
     ).rejects.toThrow("redirect");
-    const [, second] = await rows();
-    await reorderEntry("testimonials", second!.id as number, "up");
+    const [first, second] = await rows();
+    await reorderEntries("testimonials", [
+      second!.id as number,
+      first!.id as number,
+    ]);
     await expect(
       removeEntry("testimonials", second!.id as number),
     ).rejects.toThrow("redirect");
@@ -190,9 +197,9 @@ describe("the public site", () => {
     });
 
     mocks.refreshSite.mockResolvedValueOnce(false);
-    await expect(reorderEntry("testimonials", second, "up")).rejects.toThrow(
-      "redirect /content/testimonials?site=stale",
-    );
+    expect(
+      await reorderEntries("testimonials", [second, first!.id as number]),
+    ).toEqual({ problem: expect.stringContaining("did not update") });
 
     mocks.refreshSite.mockResolvedValueOnce(false);
     await expect(
@@ -217,7 +224,7 @@ describe("who may call them", () => {
       () => saveEntry("testimonials", null, {}, form(good)),
       () => saveEntry("testimonials", first, {}, form(good)),
       () => removeEntry("testimonials", first),
-      () => reorderEntry("testimonials", second, "up"),
+      () => reorderEntries("testimonials", [second, first]),
     ]) {
       await expect(call()).rejects.toThrow("redirect /sign-in");
     }
