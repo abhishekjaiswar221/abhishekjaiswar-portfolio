@@ -52,7 +52,7 @@ Counted in the live database on 2026-12-05.
 
 - [ ] Set up the enquiry email, using the steps at the top of [apps-script/contact-email.gs](apps-script/contact-email.gs). Both `CONTACT_EMAIL` settings are empty
 - [ ] Confirm these are your profiles, since search engines are told they are: `github.com/abhishekjaiswar221`, `linkedin.com/in/abhishekjai221`, `x.com/abhishekjai221`
-- [ ] Under Settings, GitHub, leave out practice repos (none are left out yet)
+- [ ] Under Repos, From GitHub, switch off practice repos
 - [ ] On GitHub, give repos the topic `client`, `product` or `tool` so the filters fill. The links page's Quick Quote row points at the products filter
 - [ ] Press play on your uploaded track on the site
 - [ ] Open Settings, Unused files, and delete one file you don't need, to prove your R2 token can delete

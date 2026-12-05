@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { TableCell, TableHead } from "@/components/ui/table";
+import { setEntryActive } from "@/lib/content/actions";
 import type { Resource, Row } from "@/lib/content/resource";
 import { isManual } from "@/lib/content/store";
 import { formatDate } from "@/lib/format";
@@ -91,10 +92,9 @@ export function EntryList({
             {switchable && (
               <TableCell>
                 <ActiveSwitch
-                  slug={resource.slug}
-                  id={row.id}
                   title={title}
                   active={!hidden}
+                  save={setEntryActive.bind(null, resource.slug, row.id)}
                 />
               </TableCell>
             )}

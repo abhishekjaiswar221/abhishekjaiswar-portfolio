@@ -145,5 +145,5 @@ export const githubSchema = z.object({
   commits: checkbox(),
   commitCount: wholeNumber(1, 10),
   repoList: checkbox(),
-  hidden: commaList({ max: 100 }),
+  hidden: commaList({ max: 500 }),
 });

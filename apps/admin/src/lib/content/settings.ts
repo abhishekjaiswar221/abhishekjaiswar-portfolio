@@ -244,7 +244,7 @@ export const settingForms: SettingForm[] = [
         label: "Repos to leave out",
         kind: "list",
         optional: true,
-        help: "Repo names, separated by commas. They are left out of the projects page, languages and recent commits. Private repos are never listed.",
+        help: "Repo names, separated by commas, or use the switches under Repos. They are left out of the projects page, languages and recent commits. Private repos are never listed.",
       },
     ],
     toValues: (stored) => {

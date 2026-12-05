@@ -2,6 +2,7 @@
 
 /* Anyone can POST to a server action, so each one checks who is asking and
    treats every argument as untrusted. */
+import { GITHUB_DEFAULTS, type GithubSettings } from "@repo/db";
 import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/dal";
@@ -16,6 +17,7 @@ import {
   brokenConstraint,
   createEntry,
   deleteEntry,
+  getSetting,
   orderEntries,
   saveSetting,
   updateEntry,
@@ -121,6 +123,34 @@ export async function setEntryActive(
     refresh();
     return { problem: gone };
   }
+  const told = await publish();
+  refresh();
+  return told ? {} : { problem: siteBehind };
+}
+
+/* shows or leaves out one GitHub repo, by its name */
+export async function setRepoShown(
+  name: unknown,
+  shown: unknown,
+): Promise<{ problem?: string }> {
+  await requireAdmin();
+  if (
+    typeof name !== "string" ||
+    !/^[\w.-]{1,100}$/.test(name) ||
+    typeof shown !== "boolean"
+  ) {
+    throw new Error("That is not a repo that can be hidden or shown.");
+  }
+  const stored = (await getSetting(getDb(), "github"))?.value;
+  const github = {
+    ...GITHUB_DEFAULTS,
+    ...(stored as GithubSettings | undefined),
+  };
+  const others = github.hidden.filter(
+    (other) => other.toLowerCase() !== name.toLowerCase(),
+  );
+  const hidden = shown ? others : [...others, name];
+  await saveSetting(getDb(), "github", { ...github, hidden });
   const told = await publish();
   refresh();
   return told ? {} : { problem: siteBehind };

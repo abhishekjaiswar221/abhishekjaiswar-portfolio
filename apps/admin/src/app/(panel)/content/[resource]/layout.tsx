@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { EntryDrawer } from "@/components/content/EntryDrawer";
 import { EntryList } from "@/components/content/EntryList";
+import { GithubRepos } from "@/components/content/GithubRepos";
 import { ListSkeleton } from "@/components/content/ListSkeleton";
 import { PageHeader } from "@/components/content/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -34,8 +35,22 @@ export default async function ResourceLayout({
       <Suspense key={`list-${resource.slug}`} fallback={<ListSkeleton />}>
         <List resource={resource} />
       </Suspense>
+      {resource.slug === "repos" && (
+        <Suspense fallback={<ListSkeleton />}>
+          <WithGithub resource={resource} />
+        </Suspense>
+      )}
     </>
   );
+}
+
+/* under the entries added by hand, everything GitHub lists */
+async function WithGithub({ resource }: { resource: Resource }) {
+  const rows = await listEntries(getDb(), resource);
+  const written = rows
+    .filter((row) => row.active !== false)
+    .map((row) => resource.summary(row).title);
+  return <GithubRepos written={written} />;
 }
 
 async function List({ resource }: { resource: Resource }) {
