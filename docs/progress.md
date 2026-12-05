@@ -6,6 +6,25 @@ As of 2026-12-05
 
 The home page's GitHub activity section and the projects page now read live data from GitHub on this PC. Next: tidy the [repo list](#live-repos) in the admin, then the running week from Strava and booking with Cal.com.
 
+## Empty states and the seed
+
+A database with tables but no content, or with no tables yet, now gives a working site: the hero and contact form show, empty sections are left out, and the projects and notes pages say there is nothing yet. A database that can't be reached still fails, so a build never publishes a blank site; a visitor then sees “This page didn't load” with a button to try again.
+
+The seed stays, to try the site with every section filled: `pnpm --filter @repo/db migrate`, then `pnpm --filter web seed`. It was trimmed to three repos and three notes. Its pictures are in `apps/web/public/seed`; `public/img` holds only the site's own images. On 2026-12-05 the 20 picture addresses in the live database were changed from `/img/` to `/seed/`.
+
+| Where an image or file is uploaded | What to know                                 |
+| ---------------------------------- | -------------------------------------------- |
+| Projects: screenshot               | One per project                              |
+| Experience: company logo           | Also set its width and height by hand        |
+| Photos                             | One per travel photo                         |
+| Globe pins: photo                  | Four seed pins share one placeholder picture |
+| Notes: pictures in the body        | Added with the button beside the editor      |
+| Settings, Listening: music         | An MP3                                       |
+
+An upload goes to R2 and changes only that entry. The seed picture stays in the repo, and a replaced upload stays in the bucket.
+
+Checked with typecheck, lint, tests, builds against a throwaway database with and without tables, the built empty site in the browser, and the live site's pictures after the move.
+
 ## GitHub activity
 
 Added on 2026-12-05, under your own products: contributions and public repositories, most used languages, a year of days with the longest streak and best day, and recent commits. The admin's Settings, GitHub page shows or hides the section and each block, sets the username and the number of commits, and leaves named repos out of languages and commits.
@@ -36,7 +55,7 @@ Checked with typecheck, lint, tests (45 web, 128 admin with 9 skipped) and the l
 
 ## Earlier
 
-Images and music can now be uploaded from the admin. Next: [let the site read them](#4-images-and-outside-services) by adding the R2 settings to `apps/web/.env.local`, then [set up the email copy](#2-make-the-contact-form-work).
+Images and music can be uploaded from the admin. The web app's R2 settings are filled in on this PC; an upload from the signed-in admin showing on the site is still to be confirmed. Then [set up the email copy](#2-make-the-contact-form-work).
 
 To run the apps: `pnpm --filter web dev --port 3000` and `pnpm --filter admin dev --port 3001`.
 
@@ -68,13 +87,13 @@ Music: upload an MP3 (up to 15 MB) under Settings, Listening. Visitors hear it o
 | Contact message drafts                            | Done                                     | In the browser                                                      |
 | Image upload to R2                                | Done, **site not yet set up to read it** | Real bucket with a test image; upload buttons with stand-in storage |
 
-All of it is committed on `dev-v2`. The commits made later on 2026-12-03 have not been pushed.
+All of it is committed on `dev-v2`.
 
 The preview page was temporary and has been removed. None of the admin changes has been tried by the signed-in owner on the live content.
 
 ### Waiting on the owner
 
-- [ ] Make a read-only R2 token, add the four `R2_` settings to `apps/web/.env.local`, and restart the dev servers
+- [x] Add the four `R2_` settings to `apps/web/.env.local`
 - [ ] Upload a picture from the admin and check it on the site
 - [ ] Upload a track under Settings, Listening, and play it on the site
 - [ ] Try search, saving and the sidebar on the real admin
@@ -186,7 +205,7 @@ Content lives in the database, apart from the layout.
 
 ## Database
 
-All content has a table in `packages/db/src/schema`. Values that exist once (hero copy, footer line, contact email, the track on repeat, the running week, the timeline axis) are rows in `settings`. Note bodies are stored as Markdown. The sign-in tables are in `schema/auth.ts`.
+All content has a table in `packages/db/src/schema`. Values that exist once (hero copy, footer line, contact email, the track on repeat, the running week, the timeline axis, the GitHub options) are rows in `settings`. Note bodies are stored as Markdown. The sign-in tables are in `schema/auth.ts`.
 
 | Command                            | What it does                                 |
 | ---------------------------------- | -------------------------------------------- |
@@ -209,18 +228,19 @@ If a command fails to connect with `ENOTFOUND`, check the network's DNS. The hom
 | `apps/web/.env.local`   | `CONTACT_EMAIL_URL`    | The Apps Script web app, optional          |
 | `apps/web/.env.local`   | `CONTACT_EMAIL_SECRET` | The secret that script checks              |
 | `apps/web/.env.local`   | `SITE_URL`             | The public address, set once deployed      |
+| `apps/web/.env.local`   | `GITHUB_TOKEN`         | GitHub activity and repos, also in a build |
 | `apps/web/.env.local`   | `R2_*` (four settings) | Serving uploaded images, a read-only token |
 | `apps/admin/.env.local` | `R2_*` (four settings) | Uploading images                           |
 | `apps/admin/.env.local` | `SITE_URL`             | The site to tell, locally port 3000        |
 | `apps/admin/.env.local` | `REVALIDATE_SECRET`    | The same value as the web app's            |
 
-All but the two `CONTACT_EMAIL` settings and the web app's `SITE_URL` and `R2_*` are filled in on this PC. Without `SITE_URL` the sitemap is empty and share previews point at the local address.
+On 2026-12-05 all but the two `CONTACT_EMAIL` settings were filled in on this PC. Without `SITE_URL` the sitemap is empty and share previews point at the local address.
 
 ### How changes reach the site
 
 Pages are built from the database and cached. After a save, delete or reorder, the admin calls the site, and each page is rebuilt on its next visit. A note published after a build gets its page when first requested.
 
-If the site can't be reached, the change is still saved and the admin says the site is behind. Saving any entry again retries. There is no timed rebuild, so changes made any other way (the seed script, a migration, the database console) show only after the next admin change or a new build.
+If the site can't be reached, the change is still saved and the admin says the site is behind. Saving any entry again retries. The home and projects pages are also rebuilt hourly for the GitHub data. Other pages show changes made any other way (the seed script, a migration, the database console) only after the next admin change or a new build.
 
 ## Admin
 
@@ -309,7 +329,7 @@ Spam protection is a hidden field that only scripts fill in, plus limits per hou
 ### 4. Images and outside services
 
 - [x] Upload images from the admin to Cloudflare R2, and let the site load them
-- [ ] In Cloudflare, make a second R2 token with “Object Read only” on the bucket, and put it in `apps/web/.env.local` with the account ID and bucket name (see `.env.example`). Restart both dev servers
+- [x] Fill in the `R2_` settings in `apps/web/.env.local` (see `.env.example`; the token should be “Object Read only”)
 - [ ] Upload one picture from the real admin and check it shows on the site
 - [x] Show live repos from GitHub on the projects page
 - [ ] Fill the running week from Strava
