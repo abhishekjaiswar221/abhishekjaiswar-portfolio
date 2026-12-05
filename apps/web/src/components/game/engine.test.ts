@@ -33,10 +33,13 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function play(width = 1200) {
+function play(width = 1200, centres: number[] = []) {
   const ctx = new Proxy(
     {
-      arc: (_x: number, y: number, r: number) => heads.push(y - r),
+      arc: (x: number, y: number, r: number) => {
+        centres.push(x);
+        heads.push(y - r);
+      },
       measureText: () => ({ width: 100 }),
     },
     {
@@ -85,11 +88,11 @@ describe("hurdle runner", () => {
 
   it("is won at the line by a runner who clears every hurdle", () => {
     const { game, run, said } = play();
-    const track = game as unknown as { rx: number; obs: { x: number }[] };
+    const track = game as unknown as { obs: { x: number }[] };
     game.act();
     for (let i = 0; i < 20_000 && !/^(Fell|Finished)/.test(said.at(-1)!); i++) {
       /* jump when the next hurdle is a few strides off */
-      if (track.obs.some((o) => o.x > track.rx && o.x < track.rx + 40)) {
+      if (track.obs.some((o) => o.x > 56 && o.x < 96)) {
         game.act();
       }
       run(1);
@@ -97,14 +100,14 @@ describe("hurdle runner", () => {
     expect(said.at(-1)).toMatch(/^Finished 5000 metres in [0-9]+:[0-9]{2}[.]$/);
   });
 
-  it.each([
-    [1200, 600],
-    [600, 240],
-    [320, 56],
-  ])("stands the runner on a %i px track at %i px", (width, at) => {
-    const { game } = play(width);
-    expect((game as unknown as { rx: number }).rx).toBe(at);
-  });
+  it.each([1200, 320])(
+    "stands the runner just in from the start of a %i px track",
+    (width) => {
+      const centres: number[] = [];
+      play(width, centres);
+      expect(centres.at(-1)).toBe(56);
+    },
+  );
 
   it("does not restart on a press that lands right after a fall", () => {
     const { game, run, said } = play();
