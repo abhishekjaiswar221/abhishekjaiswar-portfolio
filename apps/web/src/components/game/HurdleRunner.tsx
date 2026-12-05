@@ -34,7 +34,8 @@ export function HurdleRunner() {
       if (!onScreen()) return;
       if (e.key === " " || e.key === "ArrowUp") {
         e.preventDefault();
-        game.act();
+        /* a held key is one jump, not one after another */
+        if (!e.repeat) game.act();
       } else if (e.key === "Escape") {
         game.pause();
       }

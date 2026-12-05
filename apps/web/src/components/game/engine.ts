@@ -4,10 +4,15 @@
 import { prefersReducedMotion } from "@/lib/reveal";
 
 const KEY = "fn-best";
-const H = 140;
-const GROUND = 112;
+/* tall enough that the runner's head stays inside at the top of a jump */
+const H = 160;
+const GROUND = 132;
 const RX = 56;
 const FONT = '12px "DM Mono", monospace';
+/* pixels a 60Hz frame: past this a hurdle can't be reacted to */
+const MAX_SPEED = 8;
+/* a press still meant as a jump mustn't wipe the result of a fall */
+const RESTART_MS = 600;
 
 type Hurdle = { x: number; w: number; h: number };
 type Colors = Record<"ink" | "muted" | "hl" | "accent", string>;
@@ -55,6 +60,7 @@ export class HurdleGame {
   private next = 70;
   private t = 0;
   private last = 0;
+  private fellAt = 0;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -189,8 +195,25 @@ export class HurdleGame {
     const now = performance.now();
     const k = this.last ? Math.min(3, (now - this.last) / (1000 / 60)) : 1;
     this.last = now;
+    /* a late frame is played in small steps, so no hurdle skips past */
+    const steps = Math.max(1, Math.ceil(k));
+    for (let i = 0; i < steps; i++) {
+      if (this.advance(k / steps)) {
+        this.end();
+        return;
+      }
+    }
+    this.draw();
+    this.raf = requestAnimationFrame(this.step);
+  };
+
+  /* moves the game on by k frames; true when the runner hits a hurdle */
+  private advance(k: number) {
     this.t += k;
-    this.speed = 4 * Math.pow(1.03, Math.floor(this.score / 50));
+    this.speed = Math.min(
+      MAX_SPEED,
+      4 * Math.pow(1.03, Math.floor(this.score / 50)),
+    );
     this.dist += this.speed * k;
     const was = this.score;
     this.score = Math.floor(this.dist / 10);
@@ -214,16 +237,10 @@ export class HurdleGame {
     this.obs = this.obs.filter((o) => o.x > -30);
     /* collision: the runner's feet against the hurdle's bar and posts */
     const feet = GROUND - this.y;
-    const hit = this.obs.some(
+    return this.obs.some(
       (o) => RX + 6 > o.x && RX - 6 < o.x + o.w && feet > GROUND - o.h + 2,
     );
-    if (hit) {
-      this.end();
-      return;
-    }
-    this.draw();
-    this.raf = requestAnimationFrame(this.step);
-  };
+  }
 
   private stopFrame() {
     if (this.raf) cancelAnimationFrame(this.raf);
@@ -263,6 +280,7 @@ export class HurdleGame {
   private end() {
     this.running = false;
     this.over = true;
+    this.fellAt = performance.now();
     this.stopFrame();
     if (this.score > this.best) {
       this.best = this.score;
@@ -277,8 +295,12 @@ export class HurdleGame {
 
   /* Space, ↑ or a tap: start when stopped, jump when running */
   act() {
-    if (!this.running) this.start();
-    else if (this.y === 0) this.vy = 10.5;
+    if (this.running) {
+      if (this.y === 0) this.vy = 10.5;
+      return;
+    }
+    if (this.over && performance.now() - this.fellAt < RESTART_MS) return;
+    this.start();
   }
 
   destroy() {
