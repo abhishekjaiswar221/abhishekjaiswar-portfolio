@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3001",
     "build": "next build",
     "cf:build": "node ../../scripts/cloudflare.mjs build",
     "cf:preview": "node ../../scripts/cloudflare.mjs preview",
     "cf:deploy": "node ../../scripts/cloudflare.mjs deploy",
-    "start": "next start",
+    "start": "next start --port 3001",
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run"
