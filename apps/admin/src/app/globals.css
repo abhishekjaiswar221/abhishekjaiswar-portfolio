@@ -192,3 +192,17 @@ html[data-theme-vt]::view-transition-new(root) {
     @apply text-muted-foreground pt-1 text-sm;
   }
 }
+
+/* Tailwind leaves buttons with the arrow; here anything that can be pressed
+   shows the hand. A cursor utility on the element still wins. */
+@layer base {
+  button:not(:disabled, [aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]),
+  [role^="menuitem"]:not([data-disabled]),
+  select:not(:disabled),
+  summary,
+  input:is([type="checkbox"], [type="radio"], [type="submit"]):not(:disabled),
+  label:has([role="checkbox"], input[type="checkbox"], input[type="radio"]) {
+    cursor: pointer;
+  }
+}
