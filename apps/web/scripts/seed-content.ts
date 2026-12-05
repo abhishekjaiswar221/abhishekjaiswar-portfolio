@@ -1,5 +1,5 @@
-/* Maps the typed content in src/content onto the database tables. This is how
-   the content moves to the database; after that the admin owns it. */
+/* Puts the placeholder content in scripts/content into empty tables, to try the
+   site with every section filled. Its pictures are in public/seed. */
 import { readFileSync } from "node:fs";
 import * as table from "@repo/db/schema";
 import type { Database } from "@repo/db";

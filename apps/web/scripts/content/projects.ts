@@ -9,7 +9,7 @@ export const projects: Project[] = [
     status: "live",
     outcome: { value: 40, suffix: "%", text: "less manual ops work" },
     stack: ["next.js", "node", "postgres", "resend"],
-    shot: "/img/shot-project-one.webp",
+    shot: "/seed/shot-project-one.webp",
     site: "https://opsdesk.example.com",
   },
   {
@@ -19,7 +19,7 @@ export const projects: Project[] = [
     status: "shipping",
     outcome: { value: 1200, suffix: "+", text: "weekly users" },
     stack: ["react", "firebase", "service worker"],
-    shot: "/img/shot-project-two.webp",
+    shot: "/seed/shot-project-two.webp",
     site: "https://taskify-cloud.example.com",
     code: "https://github.com/your-handle/taskify-cloud",
   },
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     status: "archived",
     outcome: { value: 68, suffix: "%", text: "faster page loads" },
     stack: ["react", "redux", "stripe"],
-    shot: "/img/shot-project-three.webp",
+    shot: "/seed/shot-project-three.webp",
     code: "https://github.com/your-handle/the-shopping-booth",
   },
   {
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     status: "live",
     outcome: { value: 55, suffix: "%", text: "shorter waiting-room time" },
     stack: ["next.js", "supabase", "whatsapp api"],
-    shot: "/img/shot-clinic-queue.webp",
+    shot: "/seed/shot-clinic-queue.webp",
     site: "https://clinic-queue.example.com",
   },
 ];

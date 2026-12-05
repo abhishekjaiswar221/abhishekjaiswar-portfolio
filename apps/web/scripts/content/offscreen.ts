@@ -3,22 +3,22 @@ import type { Photo, Show } from "../../src/lib/data/types";
 
 export const photos: Photo[] = [
   {
-    src: "/img/photo-ladakh.webp",
+    src: "/seed/photo-ladakh.webp",
     alt: "Mountains in Ladakh",
     caption: "ladakh · 2024",
   },
   {
-    src: "/img/photo-goa.webp",
+    src: "/seed/photo-goa.webp",
     alt: "Sunset on a beach in Goa",
     caption: "goa · 2023",
   },
   {
-    src: "/img/photo-tokyo.webp",
+    src: "/seed/photo-tokyo.webp",
     alt: "Tokyo skyline at night",
     caption: "tokyo · 2026",
   },
   {
-    src: "/img/photo-varanasi.webp",
+    src: "/seed/photo-varanasi.webp",
     alt: "Ghats in Varanasi at sunrise (placeholder)",
     caption: "varanasi · 2025",
   },

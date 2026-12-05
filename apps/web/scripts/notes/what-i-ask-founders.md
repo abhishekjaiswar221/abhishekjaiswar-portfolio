@@ -22,7 +22,7 @@ export const later = ['payments', 'reports', 'multi-clinic'];
 
 The `later` list is a promise, not a graveyard.
 
-![A scope board with v1 and later columns (placeholder)](/img/shot-project-one.webp "The scope board for OpsDesk after the first call.")
+![A scope board with v1 and later columns (placeholder)](/seed/shot-project-one.webp "The scope board for OpsDesk after the first call.")
 
 ## How will we know it worked?
 

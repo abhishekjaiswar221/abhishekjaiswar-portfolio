@@ -1,7 +1,7 @@
 /* First-time content: places on the globe. Placeholders from the design. */
 import type { Pin } from "../../src/lib/data/types";
 
-const placeholder = "/img/photo-placeholder.webp";
+const placeholder = "/seed/photo-placeholder.webp";
 
 export const pins: Pin[] = [
   {
@@ -9,7 +9,7 @@ export const pins: Pin[] = [
     year: 2024,
     lat: 34.15,
     lon: 77.58,
-    photo: "/img/photo-ladakh.webp",
+    photo: "/seed/photo-ladakh.webp",
     note: "Rode to Khardung La. Laptop stayed shut for a week.",
   },
   {
@@ -17,7 +17,7 @@ export const pins: Pin[] = [
     year: 2023,
     lat: 15.49,
     lon: 73.83,
-    photo: "/img/photo-goa.webp",
+    photo: "/seed/photo-goa.webp",
     note: "Shipped a release from a beach shack. Never again.",
   },
   {
@@ -25,7 +25,7 @@ export const pins: Pin[] = [
     year: 2025,
     lat: 25.32,
     lon: 82.97,
-    photo: "/img/photo-varanasi.webp",
+    photo: "/seed/photo-varanasi.webp",
     note: "Sunrise on the ghats, best photos I have taken.",
   },
   {
@@ -41,7 +41,7 @@ export const pins: Pin[] = [
     year: 2026,
     lat: 35.68,
     lon: 139.69,
-    photo: "/img/photo-tokyo.webp",
+    photo: "/seed/photo-tokyo.webp",
     note: "Anime pilgrimage. Yes, I went to Akihabara.",
   },
   {

@@ -1,5 +1,4 @@
-/* First-time content: every project, shaped like what GitHub returns for a
-   repo. Placeholders from the design. */
+/* Seed content: one repo for each filter. Placeholders. */
 import type { Repo, RepoKind } from "../../src/lib/data/types";
 
 const GH = "https://github.com/your-handle"; // placeholder handle
@@ -37,94 +36,5 @@ export const repos: (Repo & { kind: RepoKind })[] = [
     stars: 87,
     updated: "2026-08-14",
     code: `${GH}/use-upi`,
-  },
-  {
-    name: "quick-quote",
-    description: "Fixed-price estimates in ₹ for freelancers.",
-    kind: "product",
-    topics: ["next.js", "pricing"],
-    language: "TypeScript",
-    stars: 56,
-    updated: "2026-07-09",
-    homepage: "https://quick-quote.example.com",
-    code: `${GH}/quick-quote`,
-  },
-  {
-    name: "founder-mvp-starter",
-    description: "Next.js, auth, payments in ₹ and a dashboard, wired up.",
-    kind: "tool",
-    topics: ["next.js", "template", "razorpay"],
-    language: "TypeScript",
-    stars: 132,
-    updated: "2026-05-02",
-    code: `${GH}/founder-mvp-starter`,
-  },
-  {
-    name: "taskify-cloud",
-    description:
-      "An offline-first task app that syncs across phone, laptop and office machine.",
-    kind: "client",
-    topics: ["react", "firebase", "pwa"],
-    language: "JavaScript",
-    stars: 18,
-    updated: "2025-03-18",
-    homepage: "https://taskify-cloud.example.com",
-    code: `${GH}/taskify-cloud`,
-  },
-  {
-    name: "split-kar",
-    description: "Shared expenses for flatmates, settled over UPI.",
-    kind: "product",
-    topics: ["react-native", "upi"],
-    language: "TypeScript",
-    stars: 41,
-    updated: "2025-01-22",
-    homepage: "https://split-kar.example.com",
-    code: `${GH}/split-kar`,
-  },
-  {
-    name: "the-shopping-booth",
-    description:
-      "A custom storefront the owner runs herself: catalogue, cart and checkout.",
-    kind: "client",
-    topics: ["react", "redux", "stripe"],
-    language: "JavaScript",
-    stars: 9,
-    updated: "2024-08-05",
-    archived: true,
-    code: `${GH}/the-shopping-booth`,
-  },
-  {
-    name: "clinic-queue",
-    description:
-      "A WhatsApp queue that pings patients ten minutes before their turn.",
-    kind: "client",
-    topics: ["next.js", "supabase", "whatsapp"],
-    language: "TypeScript",
-    stars: null,
-    updated: "2023-06-11",
-    homepage: "https://clinic-queue.example.com",
-  },
-  {
-    name: "fee-ledger",
-    description:
-      "A fee ledger with UPI reminders and monthly reports for a coaching centre.",
-    kind: "client",
-    topics: ["spring", "mysql"],
-    language: "Java",
-    stars: null,
-    updated: "2022-02-17",
-    archived: true,
-  },
-  {
-    name: "annapurnas",
-    description: "Restaurant ordering. My first real build.",
-    kind: "product",
-    topics: ["node", "express"],
-    language: "JavaScript",
-    stars: 6,
-    updated: "2022-01-08",
-    archived: true,
-    code: `${GH}/annapurnas`,
   },
 ];

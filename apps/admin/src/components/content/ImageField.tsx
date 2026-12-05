@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { ImageUpload } from "./ImageUpload";
 
-/* /img/ paths are files of the site, which the admin does not have */
+/* other paths are files of the site, which the admin does not have */
 const canShow = (address: string) =>
   address.startsWith(MEDIA_PATH) || address.startsWith("https://");
 
