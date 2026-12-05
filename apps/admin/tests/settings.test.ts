@@ -36,6 +36,7 @@ const typed: Record<string, FormValues> = {
     contactEmail: "hello@example.com",
     linksBio: "Everything in one place.",
   },
+  avatar: { photo: "/media/me-abc123.webp", show: "initials" },
   listening: { track: "Aruarian Dance", artist: "Nujabes", audio: "" },
   running: {
     monday: "5",
@@ -134,6 +135,23 @@ describe("saving a setting", () => {
       values: wrong,
     });
     expect((await track()).track).toBe("Aruarian Dance");
+  });
+
+  test("takes a removed picture out of the stored value", async () => {
+    await saveSettings("avatar", {}, form(typed.avatar!));
+    await saveSettings("avatar", {}, form({ photo: "", show: "photo" }));
+
+    const row = await getSetting(testDb.db, "avatar");
+    expect(row?.value).toEqual({ show: "photo" });
+  });
+
+  test("refuses a picture that is not WebP", async () => {
+    const wrong = { photo: "/img/me.png", show: "photo" };
+
+    const state = await saveSettings("avatar", {}, form(wrong));
+
+    expect(state.errors).toHaveProperty("photo");
+    expect(await listSettings(testDb.db)).toHaveLength(0);
   });
 
   test("is refused to a visitor who is not signed in", async () => {

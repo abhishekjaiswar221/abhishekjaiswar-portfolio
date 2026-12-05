@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteImage } from "@/components/SiteImage";
 import { Ticket } from "@/components/Ticket";
 import { getLinkRows, getSettings, getSocials } from "@/lib/data";
 import type { LinkRow } from "@/lib/data/types";
@@ -51,11 +52,9 @@ function Row({ row }: { row: LinkRow }) {
 }
 
 export default async function LinksPage() {
-  const [linkRows, socials, { hero, site, listening }] = await Promise.all([
-    getLinkRows(),
-    getSocials(),
-    getSettings(),
-  ]);
+  const [linkRows, socials, { hero, site, listening, avatar }] =
+    await Promise.all([getLinkRows(), getSocials(), getSettings()]);
+  const photo = avatar.show === "photo" ? avatar.photo : undefined;
   /* the card shows what's playing and what's on; the run stays on the home page */
   const ticket = hero.ticket.filter((item) => !item.homeOnly);
   /* GitHub has a row above; the rest sit in the small row below */
@@ -70,8 +69,13 @@ export default async function LinksPage() {
     <section className="links-page" aria-labelledby="links-title">
       <div className="wrap links-col">
         <div className="links-card" data-reveal>
+          {/* the name is the heading below, so neither needs reading out */}
           <span className="links-avatar" aria-hidden="true">
-            aj
+            {photo ? (
+              <SiteImage src={photo} alt="" width={176} height={176} priority />
+            ) : (
+              "aj"
+            )}
           </span>
           <h1 id="links-title">Abhishek Jaiswar</h1>
           {site.linksBio && <p>{site.linksBio}</p>}

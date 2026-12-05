@@ -35,6 +35,7 @@ export async function readSettings(db: Database): Promise<Settings> {
     /* so one saved before a newer switch existed still has it */
     github: { ...EMPTY_SETTINGS.github, ...saved.github },
     sections: { ...EMPTY_SETTINGS.sections, ...saved.sections },
+    avatar: { ...EMPTY_SETTINGS.avatar, ...saved.avatar },
   };
   /* a hidden card reads as empty, so nothing on any page shows it */
   if (!all.sections.running) all.runWeek = EMPTY_SETTINGS.runWeek;

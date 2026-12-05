@@ -8,6 +8,7 @@ import {
   email,
   lines,
   optionalMp3,
+  optionalWebpImage,
   text,
   wholeNumber,
 } from "./fields";
@@ -55,6 +56,13 @@ export const siteDetailsSchema = z.object({
   contactEmail: email(),
   linksBio: text(300),
 });
+
+export const avatarSchema = z
+  .object({
+    photo: optionalWebpImage(),
+    show: z.enum(["photo", "initials"], "Choose one of the two."),
+  })
+  .transform(({ photo, show }) => ({ ...(photo && { photo }), show }));
 
 export const listeningSchema = z
   .object({ track: text(120), artist: text(120), audio: optionalMp3() })

@@ -78,6 +78,13 @@ export const SECTION_DEFAULTS: SectionSettings = {
   globe: true,
 };
 
+/* The circle at the top of the links page: the uploaded picture, or the initials
+   of the first and last name. The picture is kept while the initials show. */
+export type AvatarSettings = { photo?: string; show: "photo" | "initials" };
+
+/* initials stand in until there is a picture */
+export const AVATAR_DEFAULTS: AvatarSettings = { show: "photo" };
+
 /* Values that exist once. `listening` and `runWeek` are edited by hand for now;
    Spotify and Strava can fill the same shapes later. */
 export type Settings = {
@@ -91,6 +98,7 @@ export type Settings = {
   timelineAxis: { from: number; to: number; labels: string[] };
   github: GithubSettings;
   sections: SectionSettings;
+  avatar: AvatarSettings;
 };
 
 export type SettingKey = keyof Settings;

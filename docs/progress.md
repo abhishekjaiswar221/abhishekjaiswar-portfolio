@@ -43,6 +43,7 @@ Counted in the live database on 2026-12-05.
 - [ ] **Notes:** 7 are published and 1 has a body. Write the other six or unpublish them, and replace the sample picture in the written one
 - [ ] **Photos and globe pins:** all 4 photos and all 8 pins use seed pictures
 - [ ] **Status line** (Hero): still says “nov 2026”
+- [ ] **Profile picture** (Settings): upload one, or keep your initials on the links page
 - [ ] **Read through** the services, process steps, watching list and running week
 - [ ] **Links page:** add the Spotify playlist and résumé rows once both exist
 - [ ] **Messages:** delete the “Test enquiry”
@@ -270,7 +271,7 @@ Only one GitHub account can get in, matched on its numeric id, which stays the s
 - **Images:** upload one, or type an address. Large pictures are shrunk to 2400 pixels and saved as WebP, up to 5 MB.
 - **Working with lists:** each is a table with a search box. An entry opens in a sidebar and keeps its own address.
 - **Saving:** Ctrl+S or ⌘S saves, and leaving the page with unsaved changes asks first.
-- **Settings:** the hero, footer and contact email, the track on repeat, the running week, the timeline axis and GitHub. Unused files clears old uploads.
+- **Settings:** the hero, footer and contact email, the profile picture, the track on repeat, the running week, the timeline axis and GitHub. Unused files clears old uploads.
 - **Messages:** newest first, with an unread count. Opening one marks it read. The site's contact form fills it.
 
 Each kind of content has one description in `src/lib/content/resources` and one Zod schema in `packages/validators`; the list and form screens are built from those.

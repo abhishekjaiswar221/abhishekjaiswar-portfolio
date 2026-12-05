@@ -139,6 +139,12 @@ export const webpImage = () =>
     "Use a .webp image: a path such as /img/name.webp, or an https:// address.",
   );
 
+export const optionalWebpImage = () =>
+  optionalText(500).refine(
+    (value) => value === null || webpImage().safeParse(value).success,
+    "Use a .webp image: upload one, or give an https:// address.",
+  );
+
 /* may be left empty: the track then has nothing to play */
 export const optionalMp3 = () =>
   optionalText(500).refine(

@@ -1,12 +1,14 @@
 /* The values that exist once: for each, its form and how the stored value reads
    back into it. */
 import {
+  AVATAR_DEFAULTS,
   GITHUB_DEFAULTS,
   SECTION_DEFAULTS,
   type SettingKey,
   type Settings,
 } from "@repo/db";
 import {
+  avatarSchema,
   githubSchema,
   heroSchema,
   listeningSchema,
@@ -99,6 +101,35 @@ export const settingForms: SettingForm[] = [
       },
     ],
     toValues: (value) => ({ ...value }),
+  }),
+  defineSetting({
+    key: "avatar",
+    slug: "avatar",
+    title: "Profile picture",
+    place: "The circle above your name on the links page",
+    schema: avatarSchema,
+    initial: AVATAR_DEFAULTS,
+    fields: [
+      {
+        name: "photo",
+        label: "Picture",
+        kind: "image",
+        optional: true,
+        help: "Upload one, or type a .webp address. It is cut to a circle, so use a square picture with your face in the middle.",
+      },
+      {
+        name: "show",
+        label: "Show in the circle",
+        kind: "select",
+        options: [
+          { value: "photo", label: "The picture" },
+          { value: "initials", label: "Initials of your first and last name" },
+        ],
+        help: "Without a picture the initials show either way.",
+      },
+    ],
+    /* a removed picture is an empty box, not the address that was there before */
+    toValues: (value) => ({ photo: "", ...value }),
   }),
   defineSetting({
     key: "sections",

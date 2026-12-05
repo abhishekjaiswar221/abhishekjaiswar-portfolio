@@ -27,6 +27,14 @@
     color: var(--accent-ink);
     transform: rotate(-4deg);
   }
+  .links-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    /* a gap of paper inside the dashed ring */
+    padding: 3px;
+  }
   .links-card h1 {
     font-size: var(--fs-lg);
     margin-top: var(--space-2);
