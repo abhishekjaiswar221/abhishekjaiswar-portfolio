@@ -23,9 +23,28 @@ All three go through [scripts/cloudflare.mjs](../scripts/cloudflare.mjs), which 
 
 - Developer Mode must be on, so the build can create links.
 - [scripts/windows-links.cjs](../scripts/windows-links.cjs) makes those links as folder links.
-- Smart App Control blocks Cloudflare's local runtime, `workerd.exe`, on this PC. The build works; preview does not, and deploying is expected to need that runtime too. Preview and deploy from Linux.
+- Smart App Control blocks Cloudflare's local runtime, `workerd.exe`, on this PC. The build works; preview does not, and deploying is expected to need that runtime too. Preview and deploy run on GitHub Actions instead.
+
+## GitHub Actions
+
+[The workflow](../.github/workflows/cloudflare.yml) checks every push to `dev-v2` and every pull request, builds both apps, and tries the built site in the local runtime with [scripts/smoke-site.mjs](../scripts/smoke-site.mjs). A push to the `release` branch also deploys both apps.
+
+Add these on GitHub under the repository's Settings, Secrets and variables, Actions.
+
+| Name                                                                     | Kind     | Needed for                                 |
+| ------------------------------------------------------------------------ | -------- | ------------------------------------------ |
+| `DATABASE_URL`                                                           | secret   | building the site                          |
+| `SITE_GITHUB_TOKEN`                                                      | secret   | the GitHub data, as `GITHUB_TOKEN`         |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | secret   | trying uploaded pictures (read-only token) |
+| `REVALIDATE_SECRET`                                                      | secret   | trying the rebuild request                 |
+| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`                          | secret   | deploying                                  |
+| `SITE_URL`                                                               | variable | the site's public address, in the build    |
+
+Make the API token from the "Edit Cloudflare Workers" template, and add permission to edit D1.
 
 ## One-time setup
+
+These commands only call Cloudflare's API, so they should work on this PC too.
 
 1. Create the storage for the site, from `apps/web`:
 

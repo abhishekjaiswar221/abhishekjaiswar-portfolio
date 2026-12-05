@@ -1,0 +1,108 @@
+# Checks every push, builds both apps for Cloudflare, and tries the built site in
+# the local Workers runtime. A push to the release branch also deploys.
+# The secrets it reads are listed in docs/deploy.md.
+name: cloudflare
+
+on:
+  push:
+    branches: [dev-v2, release]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  # a deploy is left to finish
+  cancel-in-progress: ${{ github.ref != 'refs/heads/release' }}
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  WRANGLER_SEND_METRICS: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+
+  admin:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter admin cf:build
+      - if: github.ref == 'refs/heads/release'
+        run: pnpm --filter admin cf:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  web:
+    needs: check
+    runs-on: ubuntu-latest
+    # the site is built from the database, so without its address there is
+    # nothing to build
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      GITHUB_TOKEN: ${{ secrets.SITE_GITHUB_TOKEN }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Look for the database address
+        id: database
+        run: |
+          if [ -n "$DATABASE_URL" ]; then
+            echo "set=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_REF" = refs/heads/release ]; then
+            echo "::error::Add the DATABASE_URL secret before deploying."
+            exit 1
+          else
+            echo "::warning::No DATABASE_URL secret, so the site was not built."
+          fi
+      - if: steps.database.outputs.set == 'true'
+        run: pnpm --filter web cf:build
+      - name: Try the built site
+        if: steps.database.outputs.set == 'true'
+        working-directory: apps/web
+        run: |
+          for name in DATABASE_URL GITHUB_TOKEN REVALIDATE_SECRET \
+            R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET; do
+            printf '%s="%s"\n' "$name" "${!name}" >> .dev.vars
+          done
+          pnpm exec opennextjs-cloudflare preview --port 8787 > preview.log 2>&1 &
+          node ../../scripts/smoke-site.mjs http://127.0.0.1:8787 || {
+            cat preview.log
+            exit 1
+          }
+      - if: github.ref == 'refs/heads/release'
+        run: pnpm --filter web cf:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

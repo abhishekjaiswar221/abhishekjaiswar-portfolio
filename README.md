@@ -34,14 +34,14 @@ docs/
   apps-script/         script that emails contact form enquiries
 ```
 
-| Part      | Uses                                        |
-| --------- | ------------------------------------------- |
-| Database  | Neon Postgres with Drizzle                  |
-| Sign-in   | Better Auth with GitHub, one account        |
-| Files     | Cloudflare R2                               |
-| Live data | GitHub (activity and repos)                 |
-| Email     | Google Apps Script (optional)               |
-| Hosting   | Cloudflare through OpenNext, not set up yet |
+| Part      | Uses                                          |
+| --------- | --------------------------------------------- |
+| Database  | Neon Postgres with Drizzle                    |
+| Sign-in   | Better Auth with GitHub, one account          |
+| Files     | Cloudflare R2                                 |
+| Live data | GitHub (activity and repos)                   |
+| Email     | Google Apps Script (optional)                 |
+| Hosting   | Cloudflare through OpenNext, not deployed yet |
 
 ## First-time setup
 
@@ -247,6 +247,6 @@ Sign in to the admin. Ctrl+S saves, Ctrl+K jumps to a screen.
 
 ## Deployment and what's left
 
-Nothing is deployed yet. The plan is Cloudflare Workers through OpenNext, on a free `workers.dev` address, with the page cache in R2, the tag cache in D1 and a revalidation queue for the hourly refresh. Vercel is for previews. Also still to build: the running week from Strava, booking with Cal.com, browser tests and a CI workflow.
+Nothing is deployed yet. Both apps are set up for Cloudflare Workers through OpenNext, on a free `workers.dev` address; see [docs/deploy.md](docs/deploy.md). Vercel is for previews. Also still to build: the running week from Strava, booking with Cal.com, browser tests and a CI workflow.
 
 Open tasks and the launch checklist are in [docs/progress.md](docs/progress.md).

@@ -12,7 +12,7 @@ As of 2026-12-05
 
 ## Where it stands
 
-The site and the admin are built and work on this PC against the live Neon database, GitHub and R2. **Nothing is deployed, and much of the content is still placeholder.** Those two things stand between here and launch.
+The site and the admin are built and work on this PC against the live Neon database, GitHub and R2. **Nothing is deployed, and much of the content is still placeholder.** The Cloudflare setup is written and both apps build for it. Those two things stand between here and launch.
 
 | Area                         | State                             |
 | ---------------------------- | --------------------------------- |
@@ -22,11 +22,11 @@ The site and the admin are built and work on this PC against the live Neon datab
 | Search and AI visibility     | Built; takes effect once deployed |
 | Real content                 | **Waiting on you**                |
 | Enquiry email                | Code ready, **waiting on you**    |
-| Deployment                   | Not started                       |
+| Deployment                   | Set up, **waiting on you**        |
 | Strava running week, Cal.com | Not started                       |
-| Browser tests, CI            | Not started                       |
+| Browser tests, CI            | CI written; no browser tests      |
 
-All work is on `dev-v2`. It has been pushed up to `765ee48`; later commits are only on this PC.
+All work is on `dev-v2`.
 
 ## Waiting on you
 
@@ -60,9 +60,8 @@ Counted in the live database on 2026-12-05.
 
 ### 3. Decide
 
-- [ ] **Push `dev-v2` to GitHub?** I don't push without your go-ahead
 - [ ] **Your three uncommitted files:** fixed ports in both `package.json` files, and an emptied `SITE_URL` in `apps/admin/.env.example`. Commit them or drop them
-- [ ] **Start deploying?** It needs your Cloudflare account, see [Deploying](#deploying)
+- [ ] **Deploy:** add the repository secrets and create the Cloudflare storage, see [deploy.md](deploy.md)
 - [ ] **Strava and Cal.com:** each needs an account of yours, and for Strava an API app
 
 ## Left to build
@@ -111,10 +110,11 @@ On 2026-12-05, typecheck, lint, tests (39 validator, 6 database, 18 storage, 67 
 
 ## Deploying
 
-The site starts on a free `workers.dev` address with no domain of its own.
+The site starts on a free `workers.dev` address with no domain of its own. Setup steps are in [deploy.md](deploy.md). On 2026-12-05 the site's Worker measured 1.7 MiB compressed and the admin's 2.7 MiB. Smart App Control blocks Cloudflare's runtime on this PC, so preview and deploy run on GitHub Actions.
 
-- [ ] Deploy to Cloudflare with OpenNext, with the page cache in R2 and the tag cache in D1
-- [ ] Add the revalidation queue for the hourly rebuild of the home and projects pages
+- [x] Set up OpenNext, with the page cache in R2, the tag cache in D1 and a queue for the hourly rebuild
+- [ ] See the GitHub Actions run try the built site
+- [ ] Create the R2 bucket and D1 database, then push to `release`
 - [ ] Set the [settings](#settings-the-apps-need) on both deployed apps, with a new `REVALIDATE_SECRET`. The web build needs `DATABASE_URL` and `GITHUB_TOKEN`, and `SITE_URL` must be the public address
 - [ ] Create a second GitHub OAuth app for the deployed admin
 - [ ] Check that an admin change reaches the site, that a new note gets a page, and that the headers are sent
