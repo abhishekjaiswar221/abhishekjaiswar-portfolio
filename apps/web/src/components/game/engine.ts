@@ -1,6 +1,6 @@
 /* Hurdle runner, ported from design/js/game.js. A stick runner on a track
-   jumps the hurdles; the score is distance in metres. It never starts on its
-   own, and all state lives here, outside React, so frames never re-render. */
+   jumps the hurdles; the score is distance in metres, and the run is won at
+   the finish line, one lap of a running track. It never starts on its own, and all state lives here, outside React, so frames never re-render. */
 import { prefersReducedMotion } from "@/lib/reveal";
 
 const KEY = "fn-best";
@@ -8,6 +8,11 @@ const KEY = "fn-best";
 const H = 160;
 const GROUND = 132;
 const RX = 56;
+const FINISH_M = 400;
+/* the track is drawn at 10 pixels a metre */
+const FINISH = FINISH_M * 10;
+/* clear ground between the last hurdle and the line */
+const RUN_IN = 160;
 const FONT = '12px "DM Mono", monospace';
 /* pixels a 60Hz frame: past this a hurdle can't be reacted to */
 const MAX_SPEED = 8;
@@ -25,7 +30,8 @@ export type GameHooks = {
 function readBest() {
   try {
     const v = parseInt(localStorage.getItem(KEY) ?? "", 10);
-    return Number.isFinite(v) && v > 0 ? v : 0;
+    /* a best from when the run had no end is held to the lap */
+    return Number.isFinite(v) && v > 0 ? Math.min(v, FINISH_M) : 0;
   } catch {
     return 0;
   }
@@ -50,6 +56,7 @@ export class HurdleGame {
   };
   private running = false;
   private over = false;
+  private won = false;
   private dist = 0;
   private score = 0;
   private best = readBest();
@@ -143,6 +150,25 @@ export class HurdleGame {
     ctx.strokeRect(o.x - 2, GROUND - o.h - 3, o.w + 4, 6);
   }
 
+  /* a chequered post, with its name under the track */
+  private finishLine(x: number) {
+    const { ctx } = this;
+    for (let row = 0; row < 12; row++) {
+      ctx.fillStyle = row % 2 ? this.C.hl : this.C.ink;
+      ctx.fillRect(x, GROUND - 72 + row * 6, 6, 6);
+      ctx.fillStyle = row % 2 ? this.C.ink : this.C.hl;
+      ctx.fillRect(x + 6, GROUND - 72 + row * 6, 6, 6);
+    }
+    ctx.fillStyle = this.C.ink;
+    ctx.fillText("finish", x - 15, GROUND + 20);
+    ctx.fillStyle = this.C.muted;
+  }
+
+  /* time on the track in 60Hz frames, so pauses don't count */
+  private seconds() {
+    return (this.t / 60).toFixed(1);
+  }
+
   private draw() {
     const { ctx, W } = this;
     ctx.clearRect(0, 0, W, H);
@@ -156,23 +182,29 @@ export class HurdleGame {
     ctx.fillStyle = this.C.muted;
     ctx.font = FONT;
     const step = 120;
-    for (let x = -(this.dist % step); x < W; x += step) {
+    /* marks are measured from the runner, so they agree with the score */
+    for (let x = ((RX - this.dist) % step) - step; x < W; x += step) {
+      const m = Math.round((this.dist + x - RX) / 10);
+      /* the marks stop short of the line, which has its own name */
+      if (m < 0 || m > FINISH_M - 8) continue;
       ctx.fillRect(Math.round(x), GROUND + 4, 14, 2);
-      const m = Math.floor((this.dist + x) / 10);
-      if (m >= 0) ctx.fillText(`${m} m`, Math.round(x) + 2, GROUND + 20);
+      ctx.fillText(`${m} m`, Math.round(x) + 2, GROUND + 20);
     }
+    /* drawn a little back, so the winner stands clear of it */
+    const line = RX - 24 + FINISH - this.dist;
+    if (line < W) this.finishLine(line);
     this.obs.forEach((o) => this.hurdle(o));
     const still = !this.running || prefersReducedMotion();
     this.runner(
       RX,
       GROUND - this.y,
       still ? 0 : Math.floor(this.t / 6) % 2,
-      this.over,
+      this.over && !this.won,
     );
     if (this.running) return;
     ctx.fillStyle = this.C.ink;
     const msg = this.over
-      ? `fell at ${this.score} m · space or tap to go again`
+      ? `${this.won ? `finished ${FINISH_M} m in ${this.seconds()} s` : `fell at ${this.score} m`} · space or tap to go again`
       : this.t
         ? "paused · space or tap to resume"
         : "space or tap to start running";
@@ -198,8 +230,9 @@ export class HurdleGame {
     /* a late frame is played in small steps, so no hurdle skips past */
     const steps = Math.max(1, Math.ceil(k));
     for (let i = 0; i < steps; i++) {
-      if (this.advance(k / steps)) {
-        this.end();
+      const hit = this.advance(k / steps);
+      if (hit || this.dist >= FINISH) {
+        this.end(!hit);
         return;
       }
     }
@@ -222,7 +255,9 @@ export class HurdleGame {
     this.y = Math.max(0, this.y + this.vy * k);
     if (this.y === 0) this.vy = 0;
     this.next -= k;
-    if (this.next <= 0) {
+    /* a new hurdle starts off screen; none so late that it crowds the line */
+    const place = this.dist + this.W + 10 - RX;
+    if (this.next <= 0 && place < FINISH - RUN_IN) {
       this.obs.push({
         x: this.W + 10,
         w: 12,
@@ -251,6 +286,7 @@ export class HurdleGame {
     if (this.running) return;
     if (this.over || !this.t) {
       this.over = false;
+      this.won = false;
       this.dist = 0;
       this.score = 0;
       this.obs = [];
@@ -277,9 +313,17 @@ export class HurdleGame {
     this.draw();
   }
 
-  private end() {
+  private end(won: boolean) {
     this.running = false;
     this.over = true;
+    this.won = won;
+    if (won) {
+      this.dist = FINISH;
+      this.score = FINISH_M;
+      /* shown standing at the line, even if it was crossed mid-jump */
+      this.y = 0;
+      this.vy = 0;
+    }
     this.fellAt = performance.now();
     this.stopFrame();
     if (this.score > this.best) {
@@ -288,7 +332,9 @@ export class HurdleGame {
     }
     this.paintScore();
     this.hooks.onAnnounce(
-      `Fell at ${this.score} metres. Best ${this.best} metres.`,
+      won
+        ? `Finished ${FINISH_M} metres in ${this.seconds()} seconds.`
+        : `Fell at ${this.score} metres. Best ${this.best} metres.`,
     );
     this.draw();
   }
