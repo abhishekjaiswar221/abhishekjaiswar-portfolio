@@ -10,7 +10,7 @@ export function ProductName() {
         aj
       </span>
       <span className="leading-tight">
-        <span className="block text-sm font-semibold">Notebook admin</span>
+        <span className="block text-sm font-semibold">Abhishek Jaiswar</span>
         <span className="text-muted-foreground block text-xs">
           Portfolio content
         </span>

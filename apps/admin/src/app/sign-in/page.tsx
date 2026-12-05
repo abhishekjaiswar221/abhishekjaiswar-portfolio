@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { GitHubMark } from "@/components/GitHubMark";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { Button } from "@/components/ui/button";
 import { signInWithGitHub } from "@/lib/auth/actions";
@@ -31,7 +32,8 @@ export default async function SignInPage({
         </p>
       )}
       <form action={signInWithGitHub} className="mt-6">
-        <Button type="submit" className="h-11 w-full">
+        <Button type="submit" className="h-11 w-full gap-2.5">
+          <GitHubMark className="size-5" />
           Sign in with GitHub
         </Button>
       </form>
