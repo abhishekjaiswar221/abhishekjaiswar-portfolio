@@ -2,6 +2,7 @@ import { getTestimonials } from "@/lib/data";
 
 export async function Testimonials() {
   const testimonials = await getTestimonials();
+  if (testimonials.length === 0) return null;
 
   return (
     <section

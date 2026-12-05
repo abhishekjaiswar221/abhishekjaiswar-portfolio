@@ -18,6 +18,7 @@ import { socials } from "../../../scripts/content/site";
 import { stack } from "../../../scripts/content/stack";
 import { testimonials } from "../../../scripts/content/testimonials";
 import { seedContent } from "../../../scripts/seed-content";
+import { EMPTY_SETTINGS } from "./empty";
 import * as query from "./queries";
 
 let test: Awaited<ReturnType<typeof createTestDb>>;
@@ -102,10 +103,10 @@ describe("queries", () => {
   });
 
   /* last, because it empties a setting */
-  it("says which setting is missing", async () => {
+  it("reads a setting that is not there as empty", async () => {
     await test.db.delete(settings).where(eq(settings.key, "runWeek"));
-    await expect(query.readSettings(test.db)).rejects.toThrow(
-      "no runWeek setting",
-    );
+    const read = await query.readSettings(test.db);
+    expect(read.runWeek).toEqual(EMPTY_SETTINGS.runWeek);
+    expect(read.hero.ticket).toEqual(heroTicket);
   });
 });

@@ -2,6 +2,7 @@ import { getProducts } from "@/lib/data";
 
 export async function OwnProducts() {
   const products = await getProducts();
+  if (products.length === 0) return null;
 
   return (
     <section className="section" id="products" aria-labelledby="products-title">

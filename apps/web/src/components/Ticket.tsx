@@ -17,8 +17,11 @@ export function Ticket({
   items: TicketItem[];
   listening: Settings["listening"];
 } & HTMLAttributes<HTMLParagraphElement>) {
-  const lines = withTrack(items, listening);
+  /* a "now playing" line with no track saved has nothing to say */
+  const lines = withTrack(items, listening).filter((item) => item.value);
   const track = lines.some(isTrackLine) ? playable(listening) : undefined;
+
+  if (lines.length === 0) return null;
 
   return (
     <p className={className ? `ticket ${className}` : "ticket"} {...rest}>

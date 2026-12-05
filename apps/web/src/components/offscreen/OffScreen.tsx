@@ -27,6 +27,11 @@ export async function OffScreen() {
   const track = playable(listening);
   /* a full bar is 9 km, or the longest run when one goes past that */
   const chartTop = Math.max(9, ...runWeek.km);
+  /* a week of rest still shows once a pace has been saved */
+  const ran = total > 0 || runWeek.pace !== "";
+  if (!photos.length && !watching.length && !ran && !listening.track) {
+    return null;
+  }
 
   return (
     <section
@@ -45,82 +50,90 @@ export async function OffScreen() {
           </p>
         </header>
         <div className="off-grid">
-          <div className="off-block off-travel" data-reveal>
-            <h3 className="mono">travel · photos</h3>
-            <div className="photo-row">
-              {photos.map((photo) => (
-                <figure key={photo.src} className="photo taped">
-                  <SiteImage
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={1200}
-                    height={800}
-                    sizes="(max-width: 859px) 50vw, 280px"
-                  />
-                  <figcaption className="mono">{photo.caption}</figcaption>
-                </figure>
-              ))}
+          {photos.length > 0 && (
+            <div className="off-block off-travel" data-reveal>
+              <h3 className="mono">travel · photos</h3>
+              <div className="photo-row">
+                {photos.map((photo) => (
+                  <figure key={photo.src} className="photo taped">
+                    <SiteImage
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={1200}
+                      height={800}
+                      sizes="(max-width: 859px) 50vw, 280px"
+                    />
+                    <figcaption className="mono">{photo.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className="off-block ticket-card" data-reveal data-delay="60">
-            <h3 className="mono">watching</h3>
-            <ul className="watch-list">
-              {watching.map((show) => (
-                <li key={show.title}>
-                  <span>{show.title}</span>
-                  <span className="mono">{show.note}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {watching.length > 0 && (
+            <div className="off-block ticket-card" data-reveal data-delay="60">
+              <h3 className="mono">watching</h3>
+              <ul className="watch-list">
+                {watching.map((show) => (
+                  <li key={show.title}>
+                    <span>{show.title}</span>
+                    <span className="mono">{show.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-          <div className="off-block ticket-card" data-reveal data-delay="120">
-            <h3 className="mono">this week · running</h3>
-            <p className="week-total">
-              <b>{total} km</b>{" "}
-              <span className="mono">
-                {runs} runs · {runWeek.pace}
-              </span>
-            </p>
-            <ol
-              className="week-chart"
-              aria-label="Kilometres per day this week"
-            >
-              {runWeek.km.map((km, i) => (
-                <li
-                  key={days[i]}
-                  className="bar"
-                  style={{ "--v": km / chartTop } as CSSProperties}
-                >
-                  <span className="visually-hidden">
-                    {days[i]} {km ? `${km} km` : "rest"}
-                  </span>
-                  <span className="mono" aria-hidden="true">
-                    {days[i]?.[0]}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
+          {ran && (
+            <div className="off-block ticket-card" data-reveal data-delay="120">
+              <h3 className="mono">this week · running</h3>
+              <p className="week-total">
+                <b>{total} km</b>{" "}
+                <span className="mono">
+                  {runs} runs · {runWeek.pace}
+                </span>
+              </p>
+              <ol
+                className="week-chart"
+                aria-label="Kilometres per day this week"
+              >
+                {runWeek.km.map((km, i) => (
+                  <li
+                    key={days[i]}
+                    className="bar"
+                    style={{ "--v": km / chartTop } as CSSProperties}
+                  >
+                    <span className="visually-hidden">
+                      {days[i]} {km ? `${km} km` : "rest"}
+                    </span>
+                    <span className="mono" aria-hidden="true">
+                      {days[i]?.[0]}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
 
-          <div className="off-block ticket-card" data-reveal data-delay="180">
-            <h3 className="mono">listening</h3>
-            <p className="now-track">
-              {track ? <PlayButton track={track} /> : <Equaliser />}
-              <span className="now-title">
-                <b>{listening.track}</b>
-                <span className="mono">{listening.artist}</span>
-              </span>
-              {track && <Equaliser src={track.src} />}
-            </p>
-            <p className="mono">
-              on repeat while I code ·{" "}
-              <Link className="link" href="/links">
-                the playlist
-              </Link>
-            </p>
-          </div>
+          {listening.track && (
+            <div className="off-block ticket-card" data-reveal data-delay="180">
+              <h3 className="mono">listening</h3>
+              <p className="now-track">
+                {track ? <PlayButton track={track} /> : <Equaliser />}
+                <span className="now-title">
+                  <b>{listening.track}</b>
+                  <span className="mono">{listening.artist}</span>
+                </span>
+                {track && <Equaliser src={track.src} />}
+              </p>
+              <p className="mono">
+                on repeat while I code ·{" "}
+                <Link className="link" href="/links">
+                  the playlist
+                </Link>
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>

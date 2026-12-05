@@ -1,9 +1,10 @@
 /* Reads the content the public pages show. Each takes the database, so tests can
    pass a throwaway one. */
-import { type Database, GITHUB_DEFAULTS, type SettingKey } from "@repo/db";
+import type { Database } from "@repo/db";
 import * as table from "@repo/db/schema";
 import { and, asc, desc, eq, ne } from "drizzle-orm";
 import { formatMonth } from "../format";
+import { EMPTY_SETTINGS } from "./empty";
 import type {
   Job,
   LinkRow,
@@ -22,27 +23,18 @@ import type {
   ToolGroup,
 } from "./types";
 
-const SETTING_KEYS: SettingKey[] = [
-  "hero",
-  "site",
-  "listening",
-  "runWeek",
-  "timelineAxis",
-];
-
+/* a value never saved reads as empty */
 export async function readSettings(db: Database): Promise<Settings> {
   const rows = await db.select().from(table.settings);
-  const values = new Map(rows.map((row) => [row.key, row.value]));
-  const missing = SETTING_KEYS.filter((key) => !values.has(key));
-  if (missing.length > 0) {
-    throw new Error(
-      `The database has no ${missing.join(", ")} setting. Load the content with: pnpm --filter web seed`,
-    );
-  }
-  const settings = Object.fromEntries(values) as Settings;
-  /* github came later and has defaults, so a database without it, or without
-     one of its newer switches, still builds */
-  return { ...settings, github: { ...GITHUB_DEFAULTS, ...settings.github } };
+  const saved = Object.fromEntries(
+    rows.map((row) => [row.key, row.value]),
+  ) as Partial<Settings>;
+  return {
+    ...EMPTY_SETTINGS,
+    ...saved,
+    /* so one saved before a newer switch existed still has it */
+    github: { ...EMPTY_SETTINGS.github, ...saved.github },
+  };
 }
 
 export function listSocials(db: Database): Promise<Social[]> {

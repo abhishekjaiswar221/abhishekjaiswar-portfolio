@@ -86,6 +86,7 @@ function Entry({ project: p, delay }: { project: Project; delay?: number }) {
 
 export async function FieldEntries() {
   const projects = await getProjects();
+  if (projects.length === 0) return null;
 
   return (
     <section className="section" id="entries" aria-labelledby="entries-title">

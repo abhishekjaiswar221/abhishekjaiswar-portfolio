@@ -4,6 +4,7 @@
 import "server-only";
 import { createDb } from "@repo/db";
 import { cache } from "react";
+import { EMPTY_SETTINGS, orEmpty } from "./empty";
 import * as query from "./queries";
 
 export const getDb = cache(() => {
@@ -14,20 +15,28 @@ export const getDb = cache(() => {
   return createDb(url);
 });
 
-export const getSettings = cache(() => query.readSettings(getDb()));
-export const getSocials = cache(() => query.listSocials(getDb()));
-export const getLinkRows = cache(() => query.listLinkRows(getDb()));
-export const getProjects = cache(() => query.listProjects(getDb()));
-export const getRepos = cache(() => query.listRepos(getDb()));
-export const getProducts = cache(() => query.listProducts(getDb()));
-export const getServices = cache(() => query.listServices(getDb()));
-export const getSteps = cache(() => query.listSteps(getDb()));
-export const getTestimonials = cache(() => query.listTestimonials(getDb()));
-export const getJobs = cache(() => query.listJobs(getDb()));
-export const getStack = cache(() => query.listStack(getDb()));
-export const getPhotos = cache(() => query.listPhotos(getDb()));
-export const getWatching = cache(() => query.listWatching(getDb()));
-export const getPins = cache(() => query.listPins(getDb()));
-export const getNotes = cache(() => query.listNotes(getDb()));
-export const getWrittenNotes = cache(() => query.listWrittenNotes(getDb()));
-export const getNote = cache((slug: string) => query.findNote(getDb(), slug));
+/* one read of the database; one with no tables yet reads as empty */
+const reader = <T>(
+  list: (db: ReturnType<typeof getDb>) => Promise<T>,
+  empty: NoInfer<T>,
+) => cache(() => orEmpty(() => list(getDb()), empty));
+
+export const getSettings = reader(query.readSettings, EMPTY_SETTINGS);
+export const getSocials = reader(query.listSocials, []);
+export const getLinkRows = reader(query.listLinkRows, []);
+export const getProjects = reader(query.listProjects, []);
+export const getRepos = reader(query.listRepos, []);
+export const getProducts = reader(query.listProducts, []);
+export const getServices = reader(query.listServices, []);
+export const getSteps = reader(query.listSteps, []);
+export const getTestimonials = reader(query.listTestimonials, []);
+export const getJobs = reader(query.listJobs, []);
+export const getStack = reader(query.listStack, []);
+export const getPhotos = reader(query.listPhotos, []);
+export const getWatching = reader(query.listWatching, []);
+export const getPins = reader(query.listPins, []);
+export const getNotes = reader(query.listNotes, []);
+export const getWrittenNotes = reader(query.listWrittenNotes, []);
+export const getNote = cache((slug: string) =>
+  orEmpty(() => query.findNote(getDb(), slug), undefined),
+);

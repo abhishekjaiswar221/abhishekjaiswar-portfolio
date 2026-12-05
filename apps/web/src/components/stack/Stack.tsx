@@ -3,6 +3,7 @@ import { StackTile } from "./StackTile";
 
 export async function Stack() {
   const stack = await getStack();
+  if (stack.length === 0) return null;
 
   return (
     <section className="section" id="stack" aria-labelledby="stack-title">

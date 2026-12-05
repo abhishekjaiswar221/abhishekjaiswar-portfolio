@@ -30,7 +30,7 @@ export default async function Home() {
       <Experience jobs={jobs} timelineAxis={timelineAxis} />
       <Stack />
       <OffScreen />
-      <Globe pins={pins} />
+      {pins.length > 0 && <Globe pins={pins} />}
       <Notes />
       <Contact />
     </>

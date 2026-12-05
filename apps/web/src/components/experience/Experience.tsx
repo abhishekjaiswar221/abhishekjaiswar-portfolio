@@ -12,7 +12,7 @@ type Axis = Settings["timelineAxis"];
 
 /* position of a year on the axis, 0 to 1 */
 function at(year: number, { from, to }: Axis) {
-  return Math.min(1, Math.max(0, (year - from) / (to - from)));
+  return Math.min(1, Math.max(0, (year - from) / (to - from || 1)));
 }
 
 export function Experience({
@@ -23,6 +23,9 @@ export function Experience({
   timelineAxis: Axis;
 }) {
   const [view, setView] = useState<View>("list");
+  if (jobs.length === 0) return null;
+  /* a timeline needs the years under it, saved in the admin */
+  const hasTimeline = timelineAxis.labels.length > 0;
 
   return (
     <section
@@ -36,22 +39,24 @@ export function Experience({
             <h2 id="experience-title">Where I&apos;ve been working</h2>
             <p>The companies and teams I&apos;ve built with.</p>
           </div>
-          <div
-            className="fn-exp-toggle"
-            role="group"
-            aria-label="Experience view"
-          >
-            {VIEWS.map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={view === v}
-                onClick={() => setView(v)}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
+          {hasTimeline && (
+            <div
+              className="fn-exp-toggle"
+              role="group"
+              aria-label="Experience view"
+            >
+              {VIEWS.map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+          )}
         </header>
         <div className="fn-exp" data-view={view} data-reveal>
           <ol className="exp-list">

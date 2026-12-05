@@ -153,11 +153,16 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
             {problem && (
               <>
                 {problem === "limited"
-                  ? "That’s a lot of messages in a short time. Try again later, or write to "
-                  : "That didn’t send. Try again, or write to "}
-                <a className="link" href={`mailto:${contactEmail}`}>
-                  {contactEmail}
-                </a>
+                  ? "That’s a lot of messages in a short time. Try again later"
+                  : "That didn’t send. Try again"}
+                {contactEmail && (
+                  <>
+                    , or write to{" "}
+                    <a className="link" href={`mailto:${contactEmail}`}>
+                      {contactEmail}
+                    </a>
+                  </>
+                )}
                 .
               </>
             )}

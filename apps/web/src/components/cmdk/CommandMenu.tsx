@@ -37,8 +37,18 @@ export function CommandMenu({
   const [query, setQuery] = useState("");
   const [sel, setSel] = useState(0);
 
-  const commands = useMemo(() => buildCommands(socials), [socials]);
-  const results = filterCommands(query, commands);
+  const commands = useMemo(
+    () => buildCommands(socials, contactEmail),
+    [socials, contactEmail],
+  );
+  /* an empty section is left off the home page, so don't offer to go there */
+  const results = filterCommands(query, commands).filter(
+    ({ action }) =>
+      !open ||
+      pathname !== "/" ||
+      action.kind !== "section" ||
+      document.getElementById(action.id) !== null,
+  );
   const active = Math.min(sel, Math.max(0, results.length - 1));
   const activeId = results[active]
     ? `cmdk-opt-${results[active].id}`

@@ -17,7 +17,8 @@ export async function Footer() {
               abhishek jaiswar · <Clock />
             </p>
             <p className="mono">
-              {site.footerLine} · © {new Date().getFullYear()}
+              {site.footerLine && `${site.footerLine} · `}©{" "}
+              {new Date().getFullYear()}
             </p>
           </div>
         </div>

@@ -18,19 +18,23 @@ export async function Contact() {
         <div className="contact-grid">
           <ContactForm contactEmail={site.contactEmail} />
           <aside className="contact-side" data-reveal data-delay="100">
-            <div className="contact-card">
-              <p className="mono">fastest</p>
-              <a
-                className="btn btn--primary"
-                href={bookCallHref(site.contactEmail)}
-              >
-                Book a 30-min call ↗
-              </a>
-            </div>
-            <div className="contact-card">
-              <p className="mono">email</p>
-              <CopyEmail email={site.contactEmail} />
-            </div>
+            {site.contactEmail && (
+              <>
+                <div className="contact-card">
+                  <p className="mono">fastest</p>
+                  <a
+                    className="btn btn--primary"
+                    href={bookCallHref(site.contactEmail)}
+                  >
+                    Book a 30-min call ↗
+                  </a>
+                </div>
+                <div className="contact-card">
+                  <p className="mono">email</p>
+                  <CopyEmail email={site.contactEmail} />
+                </div>
+              </>
+            )}
             <ul className="contact-socials">
               {socials.map(({ label, href }) => (
                 <li key={href}>

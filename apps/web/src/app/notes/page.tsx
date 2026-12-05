@@ -32,7 +32,11 @@ export default async function NotesPage() {
       />
       <section className="section section--tight" aria-label="All notes">
         <div className="wrap">
-          <PostList notes={notes} showCategory />
+          {notes.length > 0 ? (
+            <PostList notes={notes} showCategory />
+          ) : (
+            <p className="lede">No notes yet.</p>
+          )}
         </div>
       </section>
     </>

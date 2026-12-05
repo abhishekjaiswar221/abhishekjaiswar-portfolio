@@ -50,7 +50,10 @@ const elsewhere = (socials: Social[], label: string): Command[] =>
       action: { kind: "external", href: s.href },
     }));
 
-export const buildCommands = (socials: Social[]): Command[] => [
+export const buildCommands = (
+  socials: Social[],
+  contactEmail: string,
+): Command[] => [
   section("entries", "Field entries", ["work", "projects", "lab"]),
   section("products", "Own products", ["started", "ventures"]),
   section("services", "Services", ["hire", "process", "pricing"]),
@@ -68,13 +71,17 @@ export const buildCommands = (socials: Social[]): Command[] => [
   page("projects", "All projects", "/projects", ["archive", "entries"]),
   page("notes", "Notes", "/notes", ["blog", "writing", "posts"]),
   page("links", "Links", "/links", ["socials", "link in bio"]),
-  {
-    id: "copy-email",
-    group: "Actions",
-    label: "Copy email",
-    keywords: ["mail", "contact"],
-    action: { kind: "copy-email" },
-  },
+  ...(contactEmail
+    ? [
+        {
+          id: "copy-email",
+          group: "Actions",
+          label: "Copy email",
+          keywords: ["mail", "contact"],
+          action: { kind: "copy-email" },
+        } satisfies Command,
+      ]
+    : []),
   {
     id: "theme",
     group: "Actions",

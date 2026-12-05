@@ -4,6 +4,7 @@ import { PostList } from "./PostList";
 
 export async function Notes() {
   const notes = await getNotes();
+  if (notes.length === 0) return null;
 
   return (
     <section className="section" id="notes" aria-labelledby="notes-title">

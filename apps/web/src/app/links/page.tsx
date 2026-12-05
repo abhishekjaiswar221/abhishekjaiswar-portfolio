@@ -59,7 +59,9 @@ export default async function LinksPage() {
   /* GitHub has a row above; the rest sit in the small row below */
   const linkSocials = [
     ...socials.filter((s) => s.label !== "GitHub"),
-    { label: "Email", href: `mailto:${site.contactEmail}` },
+    ...(site.contactEmail
+      ? [{ label: "Email", href: `mailto:${site.contactEmail}` }]
+      : []),
   ];
 
   return (
@@ -70,7 +72,7 @@ export default async function LinksPage() {
             aj
           </span>
           <h1 id="links-title">Abhishek Jaiswar</h1>
-          <p>{site.linksBio}</p>
+          {site.linksBio && <p>{site.linksBio}</p>}
           <Ticket items={ticket} listening={listening} />
         </div>
         <ul className="link-list">

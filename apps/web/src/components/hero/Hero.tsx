@@ -9,9 +9,11 @@ export async function Hero() {
     <section className="fn-hero" id="hero" aria-labelledby="hero-title">
       <div className="wrap">
         <div className="hero-copy">
-          <p className="stamp" data-reveal>
-            {hero.status}
-          </p>
+          {hero.status && (
+            <p className="stamp" data-reveal>
+              {hero.status}
+            </p>
+          )}
           <h1 id="hero-title" data-reveal-lines>
             <span className="line">
               <span>
@@ -24,9 +26,11 @@ export async function Hero() {
               </span>
             </span>
           </h1>
-          <p className="lede" data-reveal data-delay="300">
-            {hero.lede}
-          </p>
+          {hero.lede && (
+            <p className="lede" data-reveal data-delay="300">
+              {hero.lede}
+            </p>
+          )}
           <div className="hero-ctas" data-reveal data-delay="450">
             <a className="btn btn--primary" href="#contact">
               Let&apos;s build yours

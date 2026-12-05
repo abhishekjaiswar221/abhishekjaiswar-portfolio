@@ -36,7 +36,11 @@ export default async function ProjectsPage() {
       />
       <section className="section section--tight" aria-label="All projects">
         <div className="wrap">
-          <RepoList repos={repos} />
+          {repos.length > 0 ? (
+            <RepoList repos={repos} />
+          ) : (
+            <p className="lede">No projects to show yet.</p>
+          )}
         </div>
       </section>
     </>
