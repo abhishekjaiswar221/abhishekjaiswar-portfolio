@@ -58,10 +58,13 @@ export function EntryForm({
         unsaved.touch();
         setChanged(state);
       }}
-      /* a checkbox that is not a native one sends no input event */
+      /* a checkbox or switch that is not a native one sends no input event */
       onClick={(event) => {
-        if ((event.target as Element).closest('[role="checkbox"]'))
+        const tick = '[role="checkbox"], [role="switch"]';
+        if ((event.target as Element).closest(tick)) {
           unsaved.touch();
+          setChanged(state);
+        }
       }}
       onSubmit={(event) => {
         event.preventDefault();

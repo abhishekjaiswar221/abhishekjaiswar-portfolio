@@ -108,6 +108,14 @@ export const timelineAxisSchema = z
     message: "Use a year after the first one.",
   });
 
+/* a switch sends "on" like a ticked box */
+export const sectionsSchema = z.object({
+  offscreen: checkbox(),
+  running: checkbox(),
+  listening: checkbox(),
+  globe: checkbox(),
+});
+
 export const githubSchema = z.object({
   show: checkbox(),
   username: text(39).regex(

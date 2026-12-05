@@ -17,11 +17,8 @@ const days = [
 ];
 
 export async function OffScreen() {
-  const [photos, watching, { runWeek, listening }] = await Promise.all([
-    getPhotos(),
-    getWatching(),
-    getSettings(),
-  ]);
+  const [photos, watching, { runWeek, listening, sections }] =
+    await Promise.all([getPhotos(), getWatching(), getSettings()]);
   const total = runWeek.km.reduce((sum, km) => sum + km, 0);
   const runs = runWeek.km.filter(Boolean).length;
   const track = playable(listening);
@@ -29,7 +26,8 @@ export async function OffScreen() {
   const chartTop = Math.max(9, ...runWeek.km);
   /* a week of rest still shows once a pace has been saved */
   const ran = total > 0 || runWeek.pace !== "";
-  if (!photos.length && !watching.length && !ran && !listening.track) {
+  const empty = !photos.length && !watching.length && !ran && !listening.track;
+  if (!sections.offscreen || empty) {
     return null;
   }
 

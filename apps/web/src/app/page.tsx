@@ -26,13 +26,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { alternates: canonical("/") };
 
 export default async function Home() {
-  const [jobs, pins, { timelineAxis }, services, projects] = await Promise.all([
-    getJobs(),
-    getPins(),
-    getSettings(),
-    getServices(),
-    getProjects(),
-  ]);
+  const [jobs, pins, { timelineAxis, sections }, services, projects] =
+    await Promise.all([
+      getJobs(),
+      getPins(),
+      getSettings(),
+      getServices(),
+      getProjects(),
+    ]);
   const address = siteUrl();
 
   return (
@@ -47,7 +48,7 @@ export default async function Home() {
       <Experience jobs={jobs} timelineAxis={timelineAxis} />
       <Stack />
       <OffScreen />
-      {pins.length > 0 && <Globe pins={pins} />}
+      {sections.globe && pins.length > 0 && <Globe pins={pins} />}
       <Notes />
       <Contact />
     </>

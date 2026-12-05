@@ -1,6 +1,6 @@
 /* What the pages read from a database that holds nothing yet: every part is
    empty, and the page leaves out whatever is empty. */
-import { GITHUB_DEFAULTS } from "@repo/db";
+import { GITHUB_DEFAULTS, SECTION_DEFAULTS } from "@repo/db";
 import type { Settings } from "./types";
 
 export const EMPTY_SETTINGS: Settings = {
@@ -10,6 +10,7 @@ export const EMPTY_SETTINGS: Settings = {
   runWeek: { km: [0, 0, 0, 0, 0, 0, 0], pace: "" },
   timelineAxis: { from: 0, to: 1, labels: [] },
   github: GITHUB_DEFAULTS,
+  sections: SECTION_DEFAULTS,
 };
 
 /* Postgres's code for a table that does not exist */

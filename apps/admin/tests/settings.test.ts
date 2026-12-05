@@ -58,6 +58,7 @@ const typed: Record<string, FormValues> = {
     repoList: "on",
     hidden: "old-course, scratch",
   },
+  sections: { offscreen: "on", running: "", listening: "on", globe: "" },
   timeline: { from: "2019", to: "2026", labels: "2019, 2023, now" },
 };
 

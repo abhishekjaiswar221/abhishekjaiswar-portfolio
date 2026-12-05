@@ -29,12 +29,17 @@ export async function readSettings(db: Database): Promise<Settings> {
   const saved = Object.fromEntries(
     rows.map((row) => [row.key, row.value]),
   ) as Partial<Settings>;
-  return {
+  const all: Settings = {
     ...EMPTY_SETTINGS,
     ...saved,
     /* so one saved before a newer switch existed still has it */
     github: { ...EMPTY_SETTINGS.github, ...saved.github },
+    sections: { ...EMPTY_SETTINGS.sections, ...saved.sections },
   };
+  /* a hidden card reads as empty, so nothing on any page shows it */
+  if (!all.sections.running) all.runWeek = EMPTY_SETTINGS.runWeek;
+  if (!all.sections.listening) all.listening = EMPTY_SETTINGS.listening;
+  return all;
 }
 
 export function listSocials(db: Database): Promise<Social[]> {

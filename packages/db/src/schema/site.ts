@@ -61,6 +61,23 @@ export const GITHUB_DEFAULTS: GithubSettings = {
   hidden: [],
 };
 
+/* The parts of the home page that can be hidden with their content kept:
+   the whole off-screen section, two cards in it, and the globe. */
+export type SectionSettings = {
+  offscreen: boolean;
+  running: boolean;
+  listening: boolean;
+  globe: boolean;
+};
+
+/* all shown until the setting is first saved */
+export const SECTION_DEFAULTS: SectionSettings = {
+  offscreen: true,
+  running: true,
+  listening: true,
+  globe: true,
+};
+
 /* Values that exist once. `listening` and `runWeek` are edited by hand for now;
    Spotify and Strava can fill the same shapes later. */
 export type Settings = {
@@ -73,6 +90,7 @@ export type Settings = {
   /* the experience timeline's axis */
   timelineAxis: { from: number; to: number; labels: string[] };
   github: GithubSettings;
+  sections: SectionSettings;
 };
 
 export type SettingKey = keyof Settings;

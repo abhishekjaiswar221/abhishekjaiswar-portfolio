@@ -20,6 +20,8 @@ export type Field = Base &
     | { kind: "markdown" }
     | { kind: "select"; options: readonly Option[] }
     | { kind: "checkbox" }
+    /* a switch for whether part of the website is shown */
+    | { kind: "shown" }
     /* an image's address, with a button that uploads one */
     | { kind: "image" }
     /* an MP3's address, with a button that uploads one */

@@ -1,11 +1,17 @@
 /* The values that exist once: for each, its form and how the stored value reads
    back into it. */
-import { GITHUB_DEFAULTS, type SettingKey, type Settings } from "@repo/db";
+import {
+  GITHUB_DEFAULTS,
+  SECTION_DEFAULTS,
+  type SettingKey,
+  type Settings,
+} from "@repo/db";
 import {
   githubSchema,
   heroSchema,
   listeningSchema,
   runWeekSchema,
+  sectionsSchema,
   siteDetailsSchema,
   timelineAxisSchema,
   weekDays,
@@ -93,6 +99,37 @@ export const settingForms: SettingForm[] = [
       },
     ],
     toValues: (value) => ({ ...value }),
+  }),
+  defineSetting({
+    key: "sections",
+    slug: "sections",
+    title: "Sections",
+    place: "Parts of the home page you can hide. Their content is kept",
+    schema: sectionsSchema,
+    initial: SECTION_DEFAULTS,
+    fields: [
+      {
+        name: "offscreen",
+        label: "Off-screen section",
+        kind: "shown",
+        help: "Photos, watching, running and listening together.",
+      },
+      { name: "running", label: "Running chart", kind: "shown" },
+      {
+        name: "listening",
+        label: "Listening card",
+        kind: "shown",
+        help: "Hiding it also drops the now playing line from the tickets.",
+      },
+      { name: "globe", label: "Globe", kind: "shown" },
+    ],
+    toValues: (stored) =>
+      Object.fromEntries(
+        Object.entries({ ...SECTION_DEFAULTS, ...stored }).map(([name, on]) => [
+          name,
+          on ? "on" : "",
+        ]),
+      ),
   }),
   defineSetting({
     key: "listening",

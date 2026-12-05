@@ -10,6 +10,7 @@ import type { Field, FormState } from "@/lib/content/fields";
 import { AudioField } from "./AudioField";
 import { ImageField } from "./ImageField";
 import { MarkdownField } from "./MarkdownField";
+import { ShownField } from "./ShownField";
 
 const height = "h-11 sm:h-9";
 
@@ -31,6 +32,8 @@ function control(
       return <ImageField {...shared} value={value} />;
     case "audio":
       return <AudioField {...shared} value={value} />;
+    case "shown":
+      return <ShownField {...shared} defaultShown={value === "on"} />;
     case "textarea":
     case "lines": {
       const rows = field.rows ?? 4;

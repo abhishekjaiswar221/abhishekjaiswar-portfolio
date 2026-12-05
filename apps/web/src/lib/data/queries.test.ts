@@ -60,6 +60,33 @@ describe("queries", () => {
     await own.close();
   });
 
+  it("reads a hidden card as empty and keeps what was saved", async () => {
+    const own = await createTestDb();
+    await seedContent(own.db);
+    const before = await query.readSettings(own.db);
+    expect(before.sections.running).toBe(true);
+    expect(before.listening.track).not.toBe("");
+
+    await own.db.insert(settings).values({
+      key: "sections",
+      value: {
+        offscreen: true,
+        running: false,
+        listening: false,
+        globe: true,
+      },
+    });
+    const after = await query.readSettings(own.db);
+    expect(after.runWeek).toEqual(EMPTY_SETTINGS.runWeek);
+    expect(after.listening).toEqual(EMPTY_SETTINGS.listening);
+    expect(after.hero).toEqual(before.hero);
+    const saved = await own.db.select().from(settings);
+    expect(saved.find((row) => row.key === "listening")?.value).toEqual(
+      before.listening,
+    );
+    await own.close();
+  });
+
   it("dates each main page by its own content", async () => {
     const changed = await query.lastChanges(test.db);
     for (const path of ["/", "/projects", "/notes", "/links"] as const) {
