@@ -25,6 +25,10 @@ An upload goes to R2 and changes only that entry. The seed picture stays in the 
 
 Checked with typecheck, lint, tests, builds against a throwaway database with and without tables, the built empty site in the browser, and the live site's pictures after the move.
 
+## Runner and cursors
+
+Changed on 2026-12-05. The footer's hurdle runner now ends at a 400 m finish line, stays inside its box at the top of a jump, stops speeding up at 8 pixels a frame (before, a very long run let hurdles pass through the runner), ignores a held key, and waits a moment after a fall before a press restarts it. A clean run always takes about 15 seconds, since speed depends only on distance. In the admin, everything that can be pressed shows the hand cursor; on the site the links and buttons already did.
+
 ## Unused files
 
 Added on 2026-12-05: the admin's Settings, Unused files screen lists uploads that nothing in the database refers to, and deletes the ticked ones after a confirmation. It reads every table, leaves out uploads from the last day, checks again at the moment of deleting, deletes nothing if the bucket or database can't be read, and warns when the database uses none of the files. It judges only by the database it is connected to.
