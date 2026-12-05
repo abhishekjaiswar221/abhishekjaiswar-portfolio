@@ -55,6 +55,7 @@ const typed: Record<string, FormValues> = {
     graph: "on",
     commits: "on",
     commitCount: "4",
+    repoList: "on",
     hidden: "old-course, scratch",
   },
   timeline: { from: "2019", to: "2026", labels: "2019, 2023, now" },

@@ -39,11 +39,10 @@ export async function readSettings(db: Database): Promise<Settings> {
       `The database has no ${missing.join(", ")} setting. Load the content with: pnpm --filter web seed`,
     );
   }
-  /* github came later and has a default, so a database without it still builds */
-  return {
-    github: GITHUB_DEFAULTS,
-    ...Object.fromEntries(values),
-  } as Settings;
+  const settings = Object.fromEntries(values) as Settings;
+  /* github came later and has defaults, so a database without it, or without
+     one of its newer switches, still builds */
+  return { ...settings, github: { ...GITHUB_DEFAULTS, ...settings.github } };
 }
 
 export function listSocials(db: Database): Promise<Social[]> {

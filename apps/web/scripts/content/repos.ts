@@ -1,10 +1,11 @@
 /* First-time content: every project, shaped like what GitHub returns for a
    repo. Placeholders from the design. */
-import type { Repo } from "../../src/lib/data/types";
+import type { Repo, RepoKind } from "../../src/lib/data/types";
 
 const GH = "https://github.com/your-handle"; // placeholder handle
 
-export const repos: Repo[] = [
+/* entries kept in the admin always sit under a filter */
+export const repos: (Repo & { kind: RepoKind })[] = [
   {
     name: "opsdesk",
     description:

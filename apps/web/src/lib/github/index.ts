@@ -1,5 +1,5 @@
-/* Reads GitHub for the activity section. The answer is kept for an hour; if a
-   later read fails, the last good one stays on the page. */
+/* Reads GitHub for the activity section and the projects page. The answer is
+   kept for an hour; if a later read fails, the last good one stays up. */
 import "server-only";
 import type { GithubSettings } from "@repo/db";
 import { unstable_cache } from "next/cache";
@@ -9,6 +9,7 @@ import {
   type RawUser,
   toActivity,
 } from "./activity";
+import { toRepos } from "./repos";
 
 const HOUR = 60 * 60;
 
@@ -36,20 +37,30 @@ const readUser = unstable_cache(
     if (!data?.user) throw new Error(`GitHub has no user ${username}.`);
     return data.user;
   },
-  ["github-activity"],
+  /* renamed when the query asks for more, so an older answer is not reused */
+  ["github-user-2"],
   { revalidate: HOUR },
 );
 
-/* null when there is no token or GitHub can't be read: the page then leaves the
-   section out rather than failing */
-export async function getActivity(
-  settings: GithubSettings,
-): Promise<Activity | null> {
+/* null when there is no token or GitHub can't be read: the pages then do
+   without it rather than failing */
+async function fromGithub<T>(
+  username: string,
+  shape: (user: RawUser) => T,
+): Promise<T | null> {
   if (!process.env.GITHUB_TOKEN?.trim()) return null;
   try {
-    return toActivity(await readUser(settings.username), settings);
+    return shape(await readUser(username));
   } catch (error) {
-    console.error("The GitHub activity could not be read:", error);
+    console.error("GitHub could not be read:", error);
     return null;
   }
 }
+
+export const getActivity = (
+  settings: GithubSettings,
+): Promise<Activity | null> =>
+  fromGithub(settings.username, (user) => toActivity(user, settings));
+
+export const getGithubRepos = (settings: GithubSettings) =>
+  fromGithub(settings.username, (user) => toRepos(user, settings));

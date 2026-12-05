@@ -105,7 +105,7 @@ export const reposResource = defineResource({
   slug: "repos",
   title: "Repos",
   noun: "repo",
-  place: "Projects page, latest push first",
+  place: "Projects page, beside your GitHub repos, latest push first",
   table: repos,
   schema: repoSchema,
   sort: [desc(repos.pushedOn), asc(repos.name)],

@@ -24,6 +24,14 @@ query ($login: String!) {
       totalCount
       nodes {
         name
+        description
+        url
+        homepageUrl
+        stargazerCount
+        isArchived
+        pushedAt
+        primaryLanguage { name color }
+        repositoryTopics(first: 20) { nodes { topic { name } } }
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges { size node { name color } }
         }
@@ -93,6 +101,14 @@ export type RawUser = {
     totalCount: number;
     nodes: {
       name: string;
+      description: string | null;
+      url: string;
+      homepageUrl: string | null;
+      stargazerCount: number;
+      isArchived: boolean;
+      pushedAt: string | null;
+      primaryLanguage: { name: string; color: string | null } | null;
+      repositoryTopics: { nodes: { topic: { name: string } }[] };
       languages: {
         edges: { size: number; node: { name: string; color: string | null } }[];
       } | null;
@@ -140,7 +156,7 @@ const NAMED_LANGUAGES = 4;
 const PER_REPO = 3;
 const IST_OFFSET = 5.5 * 60 * 60 * 1000;
 
-const indianDay = (instant: string) =>
+export const indianDay = (instant: string) =>
   new Date(Date.parse(instant) + IST_OFFSET).toISOString().slice(0, 10);
 
 function longestStreak(days: Day[]) {

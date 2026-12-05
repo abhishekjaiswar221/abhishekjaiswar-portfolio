@@ -12,6 +12,14 @@ const day = (date: string, contributionCount: number) => ({
 
 const repo = (name: string, sizes: Record<string, number>) => ({
   name,
+  description: null,
+  url: `https://github.com/octocat/${name}`,
+  homepageUrl: null,
+  stargazerCount: 0,
+  isArchived: false,
+  pushedAt: "2026-11-01T08:00:00Z",
+  primaryLanguage: null,
+  repositoryTopics: { nodes: [] },
   languages: {
     edges: Object.entries(sizes).map(([language, size]) => ({
       size,

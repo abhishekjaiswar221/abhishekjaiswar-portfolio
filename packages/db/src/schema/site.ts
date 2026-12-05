@@ -30,9 +30,10 @@ export type TicketItem = {
   homeOnly?: boolean;
 };
 
-/* The GitHub activity section: whether it shows, whose it is, which blocks,
-   and the repos left out of languages and commits. The token that reads GitHub
-   is an environment variable, never stored here. */
+/* What the site reads from GitHub: whether the activity section shows, whose
+   account it is, which blocks, whether the projects page lists its repos, and
+   the repos left out of all of them. The token that reads GitHub is an
+   environment variable, never stored here. */
 export type GithubSettings = {
   show: boolean;
   username: string;
@@ -41,6 +42,7 @@ export type GithubSettings = {
   graph: boolean;
   commits: boolean;
   commitCount: number;
+  repoList: boolean;
   hidden: string[];
 };
 
@@ -53,6 +55,7 @@ export const GITHUB_DEFAULTS: GithubSettings = {
   graph: true,
   commits: true,
   commitCount: 5,
+  repoList: true,
   hidden: [],
 };
 

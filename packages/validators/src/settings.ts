@@ -119,5 +119,6 @@ export const githubSchema = z.object({
   graph: checkbox(),
   commits: checkbox(),
   commitCount: wholeNumber(1, 10),
-  hidden: commaList({ max: 40 }),
+  repoList: checkbox(),
+  hidden: commaList({ max: 100 }),
 });

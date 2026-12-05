@@ -143,17 +143,17 @@ export const settingForms: SettingForm[] = [
   defineSetting({
     key: "github",
     slug: "github",
-    title: "GitHub activity",
-    place: "The GitHub section on the home page, under your own products",
+    title: "GitHub",
+    place: "The activity section on the home page, and the projects page",
     schema: githubSchema,
     initial: GITHUB_DEFAULTS,
     fields: [
-      { name: "show", label: "Show the section", kind: "checkbox" },
+      { name: "show", label: "Show the activity section", kind: "checkbox" },
       {
         name: "username",
         label: "GitHub username",
         kind: "text",
-        help: "The site also needs GITHUB_TOKEN in its settings. Without it the section stays hidden.",
+        help: "The site also needs GITHUB_TOKEN in its settings. Without it nothing is read from GitHub.",
       },
       { name: "stats", label: "Totals", kind: "checkbox" },
       { name: "languages", label: "Most used languages", kind: "checkbox" },
@@ -166,14 +166,22 @@ export const settingForms: SettingForm[] = [
         help: "From 1 to 10. Merges and bot commits are never listed.",
       },
       {
+        name: "repoList",
+        label: "List my repos on the projects page",
+        kind: "checkbox",
+        help: "Public repos, forks aside. Entries under Repos show beside them. Give a repo the topic client, product or tool on GitHub to file it under that filter.",
+      },
+      {
         name: "hidden",
         label: "Repos to leave out",
         kind: "list",
         optional: true,
-        help: "Repo names, separated by commas. They are left out of languages and recent commits. Private repos are never listed.",
+        help: "Repo names, separated by commas. They are left out of the projects page, languages and recent commits. Private repos are never listed.",
       },
     ],
-    toValues: (value) => {
+    toValues: (stored) => {
+      /* a value saved before a switch existed takes its default */
+      const value = { ...GITHUB_DEFAULTS, ...stored };
       const tick = (on: boolean) => (on ? "on" : "");
       return {
         show: tick(value.show),
@@ -183,6 +191,7 @@ export const settingForms: SettingForm[] = [
         graph: tick(value.graph),
         commits: tick(value.commits),
         commitCount: String(value.commitCount),
+        repoList: tick(value.repoList),
         hidden: value.hidden.join(", "),
       };
     },

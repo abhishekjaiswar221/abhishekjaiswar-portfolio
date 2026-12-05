@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
 import { RepoList } from "@/components/projects/RepoList";
-import { getRepos } from "@/lib/data";
+import { getRepos, getSettings } from "@/lib/data";
+import { getGithubRepos } from "@/lib/github";
+import { mergeRepos } from "@/lib/github/repos";
 import { shareImages } from "@/lib/share-image";
 
 const description =
@@ -18,7 +20,9 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const repos = await getRepos();
+  const [manual, { github }] = await Promise.all([getRepos(), getSettings()]);
+  const live = github.repoList ? await getGithubRepos(github) : null;
+  const repos = mergeRepos(live ?? [], manual);
 
   return (
     <>

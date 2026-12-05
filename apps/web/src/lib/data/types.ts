@@ -31,9 +31,13 @@ export type RepoKind = "client" | "product" | "tool";
 export type Repo = {
   name: string;
   description: string;
-  kind: RepoKind;
+  /* the filter it sits under, besides "all" */
+  kind?: RepoKind;
   topics: string[];
+  /* empty when there is none */
   language: string;
+  /* GitHub's colour for it, when it came from there */
+  color?: string;
   /* null for a private repo: no stars and no code link to show */
   stars: number | null;
   /* ISO date of the last push */
