@@ -215,6 +215,8 @@ Sign in to the admin. Ctrl+S saves, Ctrl+K jumps to a screen.
 
 **GitHub.** Settings, GitHub shows or hides the activity section and each block, turns the repo list off, and leaves named repos out. Give a repo the topic `client`, `product` or `tool` on GitHub to file it under that filter.
 
+**Search and AI.** Once `SITE_URL` is set, the site adds canonical addresses and structured data, and serves `/sitemap.xml` and `/llms.txt`, all written from the same content. After deploying, check a page with Google's [Rich Results Test](https://search.google.com/test/rich-results) and submit the sitemap in Search Console.
+
 **How changes reach the site.** After a save, the admin asks the site to rebuild, and each page is rebuilt on its next visit. The home and projects pages also refresh hourly. After seeding or editing the database directly, save any entry in the admin to refresh the site.
 
 ## Checks and commits

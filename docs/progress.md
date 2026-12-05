@@ -31,16 +31,19 @@ Added on 2026-12-05: both apps have an “aj” icon (`icon.svg`, `favicon.ico`,
 
 A scan of the local site the same day found one `h1` and a title and description on every page tried, content rendered on the server, working `robots.txt` and `sitemap.xml`, and a real 404. Missing:
 
-- [ ] Canonical address on every page
-- [ ] Structured data: `Person` and `WebSite` sitewide, `BlogPosting` and breadcrumbs on notes
-- [ ] `/llms.txt` built from the database (cheap, though no major engine has said it relies on it)
+- [x] Canonical address on every page
+- [x] Structured data: `Person` and `WebSite` sitewide, services and projects on the home page, the repo list, `BlogPosting` and breadcrumbs on notes
+- [x] `/llms.txt` built from the database (cheap, though no major engine has said it relies on it)
+- [x] Last-changed dates for the four main pages in the sitemap
 - [ ] An RSS feed for notes
 - [ ] A share picture for each note (all pages use one card)
 - [ ] A web app manifest, and a theme colour for dark mode
-- [ ] Security headers (framing, content type, referrer), and `poweredByHeader: false`
+- [x] Security headers (framing, content type, referrer) on both apps, and `poweredByHeader: false`
 - [ ] A short privacy page covering the contact form and the globe's two outside services
 - [ ] After deploying: `SITE_URL`, Google Search Console and Bing Webmaster Tools, analytics
 - [ ] Links to the site from the GitHub profile, LinkedIn and other profiles
+
+Canonical addresses, structured data, `/llms.txt` and the sitemap need `SITE_URL`; without it they are left out. Testimonials are in neither the structured data nor `/llms.txt`. A sitemap date moves when something is saved, not when a row is deleted or GitHub changes. Checked with tests and a local production build with a sample address; not yet with Google's Rich Results Test, which needs the deployed site. On Cloudflare, check the headers are still sent.
 
 Placeholder content still showing: the contact email, three testimonials, `your-handle` links, `#` and sample links, seed pictures, sample jobs and products, and the “nov 2026” status line. See [Before launch](#before-launch).
 
