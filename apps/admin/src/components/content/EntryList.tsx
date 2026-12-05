@@ -43,12 +43,12 @@ export function EntryList({
             <TableHead className="hidden w-28 sm:table-cell">Tag</TableHead>
           )}
           <TableHead className="hidden w-28 lg:table-cell">Edited</TableHead>
-          {switchable && <TableHead className="w-20">On site</TableHead>}
+          {switchable && <TableHead className="w-28">Visibility</TableHead>}
         </>
       }
       rows={entries.map(({ row, title, detail, tag }) => {
         const href = `/content/${resource.slug}/${row.id}`;
-        const off = row.active === false;
+        const hidden = row.active === false;
         const cells = (
           <>
             <TableCell>
@@ -58,7 +58,7 @@ export function EntryList({
                 className="flex min-h-9 flex-col justify-center rounded-sm underline-offset-4 hover:underline"
               >
                 <span
-                  className={`line-clamp-2 break-words font-medium sm:line-clamp-1 ${off ? "text-muted-foreground" : ""}`}
+                  className={`line-clamp-2 break-words font-medium sm:line-clamp-1 ${hidden ? "text-muted-foreground" : ""}`}
                 >
                   {title}
                 </span>
@@ -94,7 +94,7 @@ export function EntryList({
                   slug={resource.slug}
                   id={row.id}
                   title={title}
-                  active={!off}
+                  active={!hidden}
                 />
               </TableCell>
             )}
@@ -103,8 +103,10 @@ export function EntryList({
         return {
           id: row.id,
           title,
-          /* so a search for "off" finds what is switched off */
-          text: [title, detail, tag, off && "off"].filter(Boolean).join(" "),
+          /* so a search for "hidden" finds what is hidden */
+          text: [title, detail, tag, hidden && "hidden"]
+            .filter(Boolean)
+            .join(" "),
           row: manual ? (
             <SortableRow key={row.id} id={row.id} href={href} title={title}>
               {cells}

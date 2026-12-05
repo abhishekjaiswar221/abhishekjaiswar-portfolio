@@ -211,7 +211,7 @@ Sign in to the admin. Ctrl+S saves, Ctrl+K jumps to a screen.
 
 **Order.** Drag a row by its handle in any list you order by hand.
 
-**On and off.** The switch in each list's **On site** column takes an entry off the site and keeps it in the admin. Notes use draft and published instead. A switched-off entry under Repos no longer stands in for the GitHub repo of the same name, so that repo shows again; to hide a GitHub repo, use Settings, GitHub.
+**Hiding.** The switch in each list's **Visibility** column shows or hides an entry. A hidden entry stays in the admin and leaves the website. Notes use draft and published instead. A hidden entry under Repos no longer stands in for the GitHub repo of the same name, so that repo shows again; to hide a GitHub repo, use Settings, GitHub.
 
 **Images and music.** Uploads are available for project screenshots, company logos, photos, globe pin photos, pictures in notes, and the track under Settings, Listening. Pictures become WebP (up to 5 MB); music is an MP3 (up to 15 MB). A logo's width and height are set by hand.
 

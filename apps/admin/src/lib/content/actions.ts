@@ -103,7 +103,7 @@ export async function removeEntry(slug: string, id: number) {
   redirect(`/content/${resource.slug}?deleted=1${staleFlag(told)}`);
 }
 
-/* off keeps the entry here and leaves it off the site */
+/* a hidden entry stays here and is left off the website */
 export async function setEntryActive(
   slug: string,
   id: unknown,
@@ -112,7 +112,7 @@ export async function setEntryActive(
   await requireAdmin();
   const resource = resourceFor(slug);
   if (!resource.table.active || typeof active !== "boolean") {
-    throw new Error("This can't be switched on or off.");
+    throw new Error("This can't be hidden or shown.");
   }
   const rowId = parseId(id);
   const found =

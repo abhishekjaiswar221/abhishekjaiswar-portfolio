@@ -41,8 +41,8 @@ export default async function ResourceLayout({
 async function List({ resource }: { resource: Resource }) {
   const rows = await listEntries(getDb(), resource);
   const newHref = `/content/${resource.slug}/new`;
-  const off = rows.filter((row) => row.active === false).length;
-  const tally = `${countOf(rows.length, resource.noun)}${off ? `, ${off} off` : ""}`;
+  const hidden = rows.filter((row) => row.active === false).length;
+  const tally = `${countOf(rows.length, resource.noun)}${hidden ? `, ${hidden} hidden` : ""}`;
 
   return (
     <>

@@ -40,12 +40,17 @@ export function ActiveSwitch({
 
   return (
     <>
-      <Switch
-        checked={on}
-        onCheckedChange={change}
-        aria-label={`Show ${title} on the site`}
-        title={on ? "On the site" : "Off: not on the site"}
-      />
+      <div className="flex items-center gap-2">
+        <Switch
+          checked={on}
+          onCheckedChange={change}
+          aria-label={`Show ${title} on the website`}
+        />
+        {/* the switch already says this to a screen reader */}
+        <span aria-hidden="true" className={on ? "" : "text-muted-foreground"}>
+          {on ? "Shown" : "Hidden"}
+        </span>
+      </div>
       {problem && <Toast key={problem.turn} message={problem.text} stays />}
     </>
   );

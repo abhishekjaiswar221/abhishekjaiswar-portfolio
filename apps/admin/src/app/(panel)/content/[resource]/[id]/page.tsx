@@ -30,7 +30,7 @@ export default async function EditEntryPage({ params }: Props) {
   return (
     <DrawerPanel
       title={title}
-      note={`${row.active === false ? "Off: not on the site. " : ""}Last edited ${formatDate(row.updatedAt)}`}
+      note={`${row.active === false ? "Hidden from the website. " : ""}Last edited ${formatDate(row.updatedAt)}`}
     >
       <EntryForm
         key={row.id}
