@@ -80,7 +80,13 @@ export const SECTION_DEFAULTS: SectionSettings = {
 
 /* The circle at the top of the links page: the uploaded picture, or the initials
    of the first and last name. The picture is kept while the initials show. */
-export type AvatarSettings = { photo?: string; show: "photo" | "initials" };
+/* `icon` is the PNG made when a picture is uploaded; while the picture shows,
+   it is also the site's tab and home-screen icon */
+export type AvatarSettings = {
+  photo?: string;
+  icon?: string;
+  show: "photo" | "initials";
+};
 
 /* initials stand in until there is a picture */
 export const AVATAR_DEFAULTS: AvatarSettings = { show: "photo" };

@@ -7,6 +7,7 @@ import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/nav/Nav";
 import { NowPlaying } from "@/components/player/NowPlaying";
 import { getSettings, getSocials } from "@/lib/data";
+import { siteIcons } from "@/lib/icons";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 import { identity } from "@/lib/structured-data";
 import { shareImages } from "@/lib/share-image";
@@ -25,7 +26,7 @@ const dmMono = DM_Mono({
   weight: ["400", "500"],
 });
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: siteUrl(),
   title: {
     default:
@@ -40,6 +41,12 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: shareImages },
 };
+
+/* the icons follow the profile picture, which is set in the admin */
+export async function generateMetadata(): Promise<Metadata> {
+  const { avatar } = await getSettings();
+  return { ...metadata, icons: siteIcons(avatar) };
+}
 
 export const viewport: Viewport = {
   themeColor: "#EFEBE3",

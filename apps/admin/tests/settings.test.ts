@@ -36,7 +36,7 @@ const typed: Record<string, FormValues> = {
     contactEmail: "hello@example.com",
     linksBio: "Everything in one place.",
   },
-  avatar: { photo: "/media/me-abc123.webp", show: "initials" },
+  avatar: { photo: "/media/portrait-abc123.webp", show: "initials" },
   listening: { track: "Aruarian Dance", artist: "Nujabes", audio: "" },
   running: {
     monday: "5",
@@ -135,6 +135,20 @@ describe("saving a setting", () => {
       values: wrong,
     });
     expect((await track()).track).toBe("Aruarian Dance");
+  });
+
+  test("keeps the icon beside an uploaded profile picture", async () => {
+    await saveSettings("avatar", {}, form(typed.avatar!));
+    const uploaded = await getSetting(testDb.db, "avatar");
+    expect(uploaded?.value).toHaveProperty(
+      "icon",
+      "/media/portrait-abc123.png",
+    );
+
+    const address = { photo: "/img/me.webp", show: "photo" };
+    await saveSettings("avatar", {}, form(address));
+    const given = await getSetting(testDb.db, "avatar");
+    expect(given?.value).toEqual(address);
   });
 
   test("takes a removed picture out of the stored value", async () => {

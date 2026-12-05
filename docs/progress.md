@@ -43,7 +43,7 @@ Counted in the live database on 2026-12-05.
 - [ ] **Notes:** 7 are published and 1 has a body. Write the other six or unpublish them, and replace the sample picture in the written one
 - [ ] **Photos and globe pins:** all 4 photos and all 8 pins use seed pictures
 - [ ] **Status line** (Hero): still says “nov 2026”
-- [ ] **Profile picture** (Settings): upload one, or keep your initials on the links page
+- [ ] **Profile picture** (Settings): upload one, which also becomes the site's icon, or keep your initials
 - [ ] **Read through** the services, process steps, watching list and running week
 - [ ] **Links page:** add the Spotify playlist and résumé rows once both exist
 - [ ] **Messages:** delete the “Test enquiry”

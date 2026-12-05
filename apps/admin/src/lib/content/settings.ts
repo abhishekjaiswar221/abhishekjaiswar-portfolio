@@ -106,16 +106,16 @@ export const settingForms: SettingForm[] = [
     key: "avatar",
     slug: "avatar",
     title: "Profile picture",
-    place: "The circle above your name on the links page",
+    place: "The circle on the links page, and the site's icons",
     schema: avatarSchema,
     initial: AVATAR_DEFAULTS,
     fields: [
       {
         name: "photo",
         label: "Picture",
-        kind: "image",
+        kind: "portrait",
         optional: true,
-        help: "Upload one, or type a .webp address. It is cut to a circle, so use a square picture with your face in the middle.",
+        help: "An upload is cut to a square from the middle and also becomes the site's tab and home-screen icon. A typed address changes only the links page.",
       },
       {
         name: "show",
@@ -125,11 +125,11 @@ export const settingForms: SettingForm[] = [
           { value: "photo", label: "The picture" },
           { value: "initials", label: "Initials of your first and last name" },
         ],
-        help: "Without a picture the initials show either way.",
+        help: "In the circle and the icons. Without a picture the initials show either way. Browsers can take a while to change a tab icon.",
       },
     ],
     /* a removed picture is an empty box, not the address that was there before */
-    toValues: (value) => ({ photo: "", ...value }),
+    toValues: ({ photo = "", show }) => ({ photo, show }),
   }),
   defineSetting({
     key: "sections",

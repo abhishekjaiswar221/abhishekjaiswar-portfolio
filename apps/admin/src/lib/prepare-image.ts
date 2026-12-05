@@ -50,3 +50,59 @@ export async function prepareImage(file: File): Promise<File> {
     picture.close();
   }
 }
+
+export const PORTRAIT_EDGE = 800;
+export const ICON_EDGE = 192;
+
+/* the largest square in the middle of a picture */
+export function middleSquare(width: number, height: number) {
+  const side = Math.min(width, height);
+  return {
+    x: Math.floor((width - side) / 2),
+    y: Math.floor((height - side) / 2),
+    side,
+  };
+}
+
+/* The middle of a picture as a square of the given type. A WebP is never made
+   larger than its source; an icon is always the size asked for. Throws an Error
+   whose message can be shown. */
+export async function prepareSquare(
+  file: File,
+  edge: number,
+  type: "image/webp" | "image/png",
+): Promise<File> {
+  const picture = await createImageBitmap(file).catch(() => {
+    throw new Error("That file can't be read as a picture.");
+  });
+  try {
+    const from = middleSquare(picture.width, picture.height);
+    const size = type === "image/webp" ? Math.min(edge, from.side) : edge;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
+    context?.drawImage(
+      picture,
+      from.x,
+      from.y,
+      from.side,
+      from.side,
+      0,
+      0,
+      size,
+      size,
+    );
+    const made = await new Promise<Blob | null>((done) =>
+      canvas.toBlob(done, type, QUALITY),
+    );
+    if (!context || made?.type !== type) {
+      throw new Error(
+        "This browser can't make that image. Use Chrome, Edge or Firefox.",
+      );
+    }
+    return new File([made], file.name, { type });
+  } finally {
+    picture.close();
+  }
+}

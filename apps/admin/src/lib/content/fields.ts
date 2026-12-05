@@ -24,6 +24,8 @@ export type Field = Base &
     | { kind: "shown" }
     /* an image's address, with a button that uploads one */
     | { kind: "image" }
+    /* the profile picture's address; an upload also makes the site's icon */
+    | { kind: "portrait" }
     /* an MP3's address, with a button that uploads one */
     | { kind: "audio" }
   );

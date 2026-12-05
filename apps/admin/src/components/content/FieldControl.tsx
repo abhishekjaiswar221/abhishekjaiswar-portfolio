@@ -27,6 +27,8 @@ function control(
       return <MarkdownField {...shared} value={value} attempt={attempt} />;
     case "image":
       return <ImageField {...shared} value={value} />;
+    case "portrait":
+      return <ImageField {...shared} value={value} portrait />;
     case "audio":
       return <AudioField {...shared} value={value} />;
     case "shown":

@@ -6,6 +6,7 @@ import { MEDIA_PATH } from "@repo/storage/media";
 import { useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { ImageUpload } from "./ImageUpload";
+import { PortraitUpload } from "./PortraitUpload";
 
 /* other paths are files of the site, which the admin does not have */
 const canShow = (address: string) =>
@@ -13,9 +14,12 @@ const canShow = (address: string) =>
 
 export function ImageField({
   value,
+  portrait = false,
   ...shared
 }: {
   value: string;
+  /* the profile picture, which is uploaded its own way */
+  portrait?: boolean;
   id: string;
   name: string;
   "aria-invalid": boolean;
@@ -45,7 +49,11 @@ export function ImageField({
           spellCheck={false}
           className="h-11 min-w-52 flex-1 sm:h-9"
         />
-        <ImageUpload label="Upload" onUploaded={fill} />
+        {portrait ? (
+          <PortraitUpload onUploaded={fill} />
+        ) : (
+          <ImageUpload label="Upload" onUploaded={fill} />
+        )}
       </div>
       {canShow(address) && (
         /* any host that was typed, so next/image cannot be used */
